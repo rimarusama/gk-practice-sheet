@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GK Practice Sheet</title>
-<meta name="claude:search" content="A general knowledge quiz site for Indian competitive exams: SSC, Banking, RRB and MBA entrances. Pick an exam and a set (a daily ten, the week's current affairs, a topic, or your past mistakes) and answer multiple-choice questions with instant explanations. Styled like an OMR answer sheet with pink print and blue pen marks. Also called a GK quiz, MCQ practice or current affairs quiz.">
+<meta name="claude:search" content="A general knowledge quiz site for Indian competitive exams: SSC, Banking, RRB and MBA entrances. Pick an exam and a set (a daily ten, the latest current affairs by day, a topic, or your past mistakes) and answer multiple-choice questions with instant explanations. Styled like an OMR answer sheet with pink print and blue pen marks. Also called a GK quiz, MCQ practice or current affairs quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
@@ -45,7 +45,7 @@ button,select{font:inherit;color:inherit}
 <div class="wrap">
 <div>
 <h1>GK Practice Sheet</h1>
-<p>General knowledge and current affairs for SSC, Banking, RRB and MBA entrance exams. New current affairs are added every Sunday; last update <span id="upd">8 Dec 2026</span>.</p>
+<p>General knowledge and current affairs for SSC, Banking, RRB and MBA entrance exams. New current affairs are added every morning; last update <span id="upd">8 Dec 2026</span>.</p>
 </div>
 <fieldset class="exam" id="exam">
 <legend class="cd">Exam</legend>
@@ -165,9 +165,10 @@ select{width:100%;min-height:46px;font-size:16px;padding:0 12px;border:1.5px sol
 </section>
 <section class="blk">
 <h3>Current affairs</h3>
-<label for="wk" class="lab" style="margin-bottom:6px">Week</label>
+<button class="set" data-set="ca7" id="b-ca7" style="margin:0 0 12px">Last 7 days <small id="ca7c"></small></button>
+<label for="wk" class="lab" style="margin-bottom:6px">Day</label>
 <select id="wk"></select>
-<button class="set" data-set="ca" id="b-ca">Start this week's set <small id="cac"></small></button>
+<button class="set" data-set="ca" id="b-ca">Start this day's set <small id="cac"></small></button>
 </section>
 <section class="blk wide">
 <h3>Revise mistakes</h3>
@@ -352,6 +353,7 @@ const rng=seed=>{let s=seed%2147483647;if(s<=0)s+=2147483646;return()=>(s=s*1680
 const hash=str=>{let h=7;for(const c of str)h=(h*31+c.charCodeAt(0))%2147483647;return h};
 const shuffle=(a,r=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
+const cutoff=()=>{if(!WEEKS[0])return "9999";const p=WEEKS[0].id.split("-").map(Number);const d=new Date(p[0],p[1]-1,p[2]-6);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 const sheet=$("#sheet"),body=$("#body"),grid=$("#grid"),meta=$("#meta"),setname=$("#setname");
 let run=null;
 
@@ -359,6 +361,7 @@ const build=(kind,arg)=>{
   const st=BANK.filter(fit);
   if(kind==="daily"){const r=rng(hash(today+exam));const ca=WEEKS[0]?shuffle(WEEKS[0].qs.filter(fit),r).slice(0,3):[];return{name:"Daily 10",sub:fmt(today),qs:shuffle([...ca,...shuffle(st,r).slice(0,10-ca.length)],r)}}
   if(kind==="mix")return{name:"Mixed 25",qs:shuffle([...st,...CA.filter(fit)]).slice(0,25)};
+  if(kind==="ca7"){const cut=cutoff();return{name:"Current affairs",sub:"last 7 days",qs:WEEKS.filter(w=>w.id>=cut).flatMap(w=>w.qs).filter(fit)}}
   if(kind==="ca"){const w=WEEKS.find(x=>x.id===arg)||WEEKS[0];return{name:"Current affairs",sub:w?w.label:"",qs:w?w.qs.filter(fit):[]}}
   if(kind==="mis")return{name:"Revise mistakes",qs:shuffle(mem.m.map(id=>BYID.get(id)).filter(Boolean))};
   if(kind==="topic"){const pool=arg==="ca"?CA.filter(fit):st.filter(q=>q.t===arg);return{name:TOP[arg]||"Topic",qs:shuffle(pool).slice(0,10)}}
@@ -434,6 +437,7 @@ const renderRail=()=>{
   const w=WEEKS.find(x=>x.id===wk.value)||WEEKS[0];
   const cn=w?w.qs.filter(fit).length:0;
   $("#cac").textContent=`${cn} questions`;$("#b-ca").disabled=!cn;
+  const c7=WEEKS.filter(x=>x.id>=cutoff()).flatMap(x=>x.qs).filter(fit).length;$("#ca7c").textContent=`${c7} questions`;$("#b-ca7").disabled=!c7;
   $("#mcount").textContent=mem.m.length;
   $("#b-mis").disabled=!mem.m.length;
   $("#mtext").textContent=mem.m.length?`${mem.m.length} question${mem.m.length===1?"":"s"} waiting. Each leaves the list once you answer it right.`:"Questions you get wrong come back here until you answer them right.";
