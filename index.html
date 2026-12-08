@@ -4,188 +4,247 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GK Practice Sheet</title>
-<meta name="claude:search" content="A general knowledge quiz site for Indian competitive exams: SSC, Banking, RRB and MBA entrances. Pick an exam and a set (a daily ten, the latest current affairs by day, a topic, or your past mistakes) and answer multiple-choice questions with instant explanations. Styled like an OMR answer sheet with pink print and blue pen marks. Also called a GK quiz, MCQ practice or current affairs quiz.">
+<meta name="claude:search" content="A general knowledge quiz site for Indian competitive exams: SSC, Banking, RRB and MBA entrances. Pick an exam and a set (a daily ten, the latest current affairs by day, a topic, or your past mistakes) and answer multiple-choice questions with instant explanations. Styled like an OMR answer sheet turned into a phone app, with rose and blue colour cards and a streak counter. Also called a GK quiz, MCQ practice or current affairs quiz.">
+<meta name="description" content="Free daily GK and current affairs quiz for SSC, Banking, RRB and MBA entrance exams. New questions every morning, instant explanations, and a mistakes list that brings back what you got wrong.">
+<meta property="og:title" content="GK Practice Sheet">
+<meta property="og:description" content="Free daily GK and current affairs quiz for SSC, Banking, RRB and MBA aspirants. New questions every morning.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#d6335a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23d6335a'/%3E%3Ccircle cx='13' cy='13' r='5.5' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3Ccircle cx='27' cy='13' r='6' fill='%23fff'/%3E%3Ccircle cx='13' cy='27' r='5.5' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3Ccircle cx='27' cy='27' r='5.5' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
-/* VOICE everyday study tool: brisk, clear, no fuss
-   IDEA an OMR answer sheet: pink drop-out print, black timing marks, blue ballpoint fills, examiner red for misses
-   PICTURE the live answer-grid row of numbered bubbles above the question being answered
-   COLOUR white paper, OMR pink for print, ballpoint blue for your marks, red for wrong
-   TYPE Barlow Condensed for form headings + Barlow for questions
-   LAYOUT laptop: sheet two-thirds left, set rail right; phone: title, sheet, sets */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131417);--ink:light-dark(#1a1b20,#ebe8e4);--mut:light-dark(#5a5d66,#a9abb2);--pk:light-dark(#cc2f53,#ff8aa0);--pkl:light-dark(#f0a7b7,#6e3442);--pkt:light-dark(#fdf1f4,#22171a);--pen:light-dark(#1f3fc6,#8ea7ff);--pent:light-dark(#eaefff,#1a2142);--bad:light-dark(#b0122d,#ff6b7f);--badt:light-dark(#fdebee,#2e1519);--line:light-dark(#efd6dc,#3a2a2f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE everyday study app: brisk, bright, encouraging without fuss
+   IDEA an OMR answer sheet turned into a phone app: bubbles, pink print, blue ballpoint fills
+   PICTURE the question card with its live row of answer bubbles, under swipeable colour set cards
+   COLOUR white paper, OMR rose band, ballpoint blue for your marks and actions, red for misses
+   TYPE Barlow Condensed for headings and numbers + Barlow for questions
+   LAYOUT phone: band, exam pills, card strip, question, panels, topics; laptop: question left, panels right, topics full width */
+:root{--paper:#ffffff;--ink:#17181d;--mut:#5d606b;--rose:#d6335a;--rs:#fff0f3;--pen:#2442d4;--onpen:#ffffff;--ps:#edf1ff;--bad:#c0172f;--bs:#fdecef;--line:#ecdfe3;--card:#ffffff;--band:#d6335a;--bandink:#ffffff;--mix:#17181d;--shadow:0 1px 0 rgba(23,24,29,.05),0 10px 26px -14px rgba(23,24,29,.22)}
+@media (prefers-color-scheme:dark){:root{--paper:#111216;--ink:#eceae6;--mut:#a5a7af;--rose:#ff7f99;--rs:#2a1820;--pen:#93a8ff;--onpen:#0d1230;--ps:#1b2246;--bad:#ff6b80;--bs:#2e161b;--line:#2d2b31;--card:#18191e;--band:#6b1630;--bandink:#ffe6ec;--mix:#2c2e36;--shadow:none}}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.cd{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0}
 button,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--pen);outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(16px,4vw)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<header class="top">
+<header class="band">
 <style>
-.top{border-bottom:2px solid var(--pk)}
-.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 32px;align-items:end;padding-block:22px 18px}
-.top h1{font-size:clamp(34px,5vw,48px);font-weight:700;text-wrap:balance}
-.top p{margin:6px 0 0;color:var(--mut);max-width:60ch}
-.exam{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;margin:0;border:1.5px solid var(--pk);border-radius:10px;padding:2px 14px;background:var(--pkt)}
-.exam legend{float:left;padding:0;margin-right:4px;color:var(--pk);font-size:18px}
-.exam label{display:inline-flex;align-items:center;gap:7px;min-height:44px;cursor:pointer;font-weight:500;white-space:nowrap}
-.exam input{appearance:none;-webkit-appearance:none;margin:0;width:22px;height:22px;border:1.5px solid var(--pk);border-radius:50%;background:var(--bg);cursor:pointer;transition:background .15s}
-.exam input:checked{background:var(--pen);border-color:var(--pen);box-shadow:inset 0 0 0 3px var(--bg)}
-@media(max-width:760px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
+.band{background:var(--band);color:var(--bandink)}
+.hb{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px 20px}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{width:46px;height:46px;flex:none}
+.band h1{font-size:clamp(28px,4.4vw,42px)}
+.band p{margin:4px 0 0;font-size:15px;opacity:.92;max-width:54ch}
+.streak{flex:none;display:grid;justify-items:center;min-width:76px;padding:6px 12px;border-radius:14px;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.4);line-height:1.1}
+.streak b{font:700 30px/1 "Barlow Condensed",sans-serif}
+.streak span{font-size:13px;font-weight:600;white-space:nowrap}
+@media(max-width:520px){.hb{padding-block:12px 14px;gap:10px}.brand{gap:10px}.logo{width:36px;height:36px}.band h1{font-size:26px;white-space:nowrap}.band p{font-size:14px;margin-top:2px}.band .long{display:none}.streak{min-width:60px;padding:4px 8px}.streak b{font-size:24px}.streak span{font-size:12px}}
 </style>
-<div class="wrap">
+<div class="wrap hb">
+<div class="brand">
+<svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#fff"/><circle cx="13" cy="13" r="5.5" fill="none" stroke="#d6335a" stroke-width="2.2"/><circle cx="27" cy="13" r="6" fill="#2442d4"/><circle cx="13" cy="27" r="5.5" fill="none" stroke="#d6335a" stroke-width="2.2"/><circle cx="27" cy="27" r="5.5" fill="none" stroke="#d6335a" stroke-width="2.2"/></svg>
 <div>
 <h1>GK Practice Sheet</h1>
-<p>General knowledge and current affairs for SSC, Banking, RRB and MBA entrance exams. New current affairs are added every morning; last update <span id="upd">8 Dec 2026</span>.</p>
+<p><span class="long">GK and current affairs for SSC, Banking, RRB and MBA. </span>New questions every morning; last update <span id="upd">8 Dec 2026</span>.</p>
 </div>
-<fieldset class="exam" id="exam">
-<legend class="cd">Exam</legend>
+</div>
+<div class="streak" title="Days in a row you have practised"><b id="sk">0</b><span>day streak</span></div>
+</div>
+</header>
+
+<style>
+.exams{display:flex;align-items:center;gap:8px;overflow-x:auto;padding-block:14px 2px;margin:0;border:0;scrollbar-width:none}
+.exams::-webkit-scrollbar{display:none}
+.exams legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.exams label{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:1.5px solid var(--line);border-radius:99px;font-weight:600;cursor:pointer;white-space:nowrap;background:var(--card)}
+.exams input{appearance:none;-webkit-appearance:none;margin:0;width:18px;height:18px;border:1.5px solid var(--rose);border-radius:50%;cursor:pointer}
+.exams input:checked{background:var(--pen);border-color:var(--pen);box-shadow:inset 0 0 0 3px var(--card)}
+.exams label:has(input:checked){border-color:var(--pen);background:var(--ps);color:var(--pen)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-block:12px 4px}
+.card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:108px;padding:14px 16px;border:0;border-radius:18px;text-align:left;cursor:pointer;color:#fff;box-shadow:var(--shadow);transition:transform .15s}
+.card::after{content:"";position:absolute;right:14px;top:17px;width:38px;height:10px;background:radial-gradient(circle at 5px 5px,currentColor 0 4px,transparent 4.6px) 0 0/14px 10px;opacity:.45}
+.card:hover:not(:disabled){transform:translateY(-2px)}
+.card .cs{font-size:14px;font-weight:600;opacity:.92;padding-right:38px}
+.card .ct{font:700 25px/1 "Barlow Condensed",sans-serif}
+.card.on{outline:3px solid var(--ink);outline-offset:3px}
+.card:disabled{opacity:.5;cursor:default}
+.c-daily{background:#d6335a}
+.c-ca{background:#2442d4}
+.c-mix{background:var(--mix)}
+.c-mis{background:var(--card);color:var(--bad);box-shadow:inset 0 0 0 1.5px var(--bad)}
+.c-mis .ct{color:var(--ink)}
+@media(max-width:760px){.cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * max(16px,4vw));padding-inline:max(16px,4vw);scroll-padding-inline:max(16px,4vw);padding-bottom:8px;scrollbar-width:none}.cards::-webkit-scrollbar{display:none}.card{flex:0 0 164px;scroll-snap-align:start}}
+</style>
+<div class="wrap">
+<fieldset class="exams" id="exam">
+<legend>Exam</legend>
 <label><input type="radio" name="exam" id="ex-all" value="" checked>All</label>
 <label><input type="radio" name="exam" id="ex-s" value="S">SSC</label>
 <label><input type="radio" name="exam" id="ex-b" value="B">Banking</label>
 <label><input type="radio" name="exam" id="ex-r" value="R">RRB</label>
 <label><input type="radio" name="exam" id="ex-m" value="M">MBA</label>
 </fieldset>
+<div class="cards" id="cards" role="group" aria-label="Choose a set">
+<button class="card c-daily" data-set="daily" id="b-daily"><span class="cs" id="dd">Today</span><span class="ct">Daily 10</span></button>
+<button class="card c-ca" data-set="ca7" id="b-ca7"><span class="cs" id="ca7c">Last 7 days</span><span class="ct">Current affairs</span></button>
+<button class="card c-mix" data-set="mix" id="b-mix"><span class="cs">All topics</span><span class="ct">Mixed 25</span></button>
+<button class="card c-mis" data-set="mis" id="b-mis"><span class="cs" id="mcs">Nothing yet</span><span class="ct">Mistakes</span></button>
 </div>
-</header>
+</div>
 
 <main class="wrap main">
 <style>
-.main{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:28px;padding-block:24px 40px;align-items:start}
-@media(max-width:899px){.main{grid-template-columns:minmax(0,1fr)}}
-.sheet{position:relative;border:1.5px solid var(--pk);border-radius:6px;padding:18px 22px 24px 44px;background:var(--bg);scroll-margin-top:12px}
-.sheet::before{content:"";position:absolute;left:14px;top:18px;bottom:18px;width:11px;background:repeating-linear-gradient(var(--ink) 0 6px,transparent 6px 28px)}
-.shd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 16px}
-.lab{display:block;color:var(--pk);font-size:15px;font-weight:500}
-.shd h2{font-size:clamp(26px,3.4vw,34px)}
-.shd h2 small{font-size:18px;font-weight:500;color:var(--mut);margin-left:8px}
-.meta{font:600 18px "Barlow Condensed",sans-serif;color:var(--pk);white-space:nowrap}
-.grid{display:flex;flex-wrap:wrap;gap:8px 4px;padding:14px 0 16px;margin-bottom:18px;border-bottom:1px dashed var(--pkl)}
-.cell{display:grid;justify-items:center;gap:2px;width:30px}
-.cell i{font:500 13px "Barlow Condensed",sans-serif;font-style:normal;color:var(--pk)}
-.cell b{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--pkl);transition:background .25s,border-color .25s}
-.cell.now b{border:2.5px solid var(--pk)}
-.cell.ok b{background:var(--pen);border-color:var(--pen)}
-.cell.no b{background:var(--bad);border-color:var(--bad)}
-.cell.sk b{background:repeating-linear-gradient(45deg,var(--pkl) 0 2px,transparent 2px 5px)}
-@media(max-width:480px){.sheet{padding:16px 14px 20px 34px}.sheet::before{left:10px;width:9px}.grid{gap:8px 3px}.cell{width:26px}.cell b{width:20px;height:20px}.opt{gap:10px;padding:9px 10px}}
+.main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;padding-block:18px 8px;align-items:start}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.sheet{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:20px 22px 22px;box-shadow:var(--shadow);scroll-margin-top:12px}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.kick{display:block;font-size:14px;font-weight:600;color:var(--rose);margin-bottom:2px}
+.sh h2{font-size:clamp(26px,3.2vw,32px)}
+.count{font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--mut);white-space:nowrap}
+.count b{color:var(--ink)}
+.grid{display:flex;flex-wrap:wrap;gap:7px;padding:14px 0 16px;margin-bottom:16px;border-bottom:1.5px dashed var(--line)}
+.cell{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--rose);opacity:.5;transition:background .25s,border-color .25s,opacity .25s}
+.cell.now{opacity:1;border-width:3px}
+.cell.ok{background:var(--pen);border-color:var(--pen);opacity:1}
+.cell.no{background:var(--bad);border-color:var(--bad);opacity:1}
+.cell.sk{opacity:.8;background:repeating-linear-gradient(45deg,var(--rose) 0 1.5px,transparent 1.5px 5px)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.tags span{font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;border:1px solid var(--pkl);color:var(--pk);white-space:nowrap}
-.tags .tp{background:var(--pk);border-color:var(--pk);color:var(--bg)}
-.q{font-size:clamp(19px,2.3vw,23px);font-weight:500;line-height:1.35;margin:0 0 16px;text-wrap:pretty}
+.tags span{font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--rs);color:var(--rose);white-space:nowrap}
+.tags .tp{background:var(--rose);color:var(--card)}
+.q{font-size:clamp(19px,2.3vw,23px);font-weight:600;line-height:1.35;margin:0 0 18px;text-wrap:pretty}
 .opts{display:grid;gap:10px}
-.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:54px;padding:9px 14px;text-align:left;font-size:17px;line-height:1.3;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;cursor:pointer}
-.opt:hover:not(:disabled){border-color:var(--pk);background:var(--pkt)}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:9px 14px;text-align:left;font-size:17px;line-height:1.3;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:16px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--rose);background:var(--rs)}
 .opt:disabled{cursor:default;color:var(--ink);opacity:1}
-.opt .bub{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--pk);display:grid;place-items:center;color:var(--pk);font:600 17px "Barlow Condensed",sans-serif;transition:background .2s,color .2s}
-.opt em{margin-left:auto;padding-left:8px;font-style:normal;font-size:13px;font-weight:600;white-space:nowrap;color:var(--pen)}
-.opt.right{border-color:var(--pen);background:var(--pent)}
-.opt.right .bub{background:var(--pen);border-color:var(--pen);color:var(--bg)}
-.opt.wrong{border-color:var(--bad);background:var(--badt)}
-.opt.wrong .bub{background:var(--bad);border-color:var(--bad);color:var(--bg)}
+.opt .bub{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--rose);display:grid;place-items:center;color:var(--rose);font:700 18px "Barlow Condensed",sans-serif;transition:background .2s,color .2s,transform .2s}
+.opt em{margin-left:auto;padding-left:8px;font-style:normal;font-size:13px;font-weight:700;white-space:nowrap;color:var(--pen)}
+.opt.right{border-color:var(--pen);background:var(--ps)}
+.opt.right .bub{background:var(--pen);border-color:var(--pen);color:var(--onpen);transform:scale(1.06)}
+.opt.wrong{border-color:var(--bad);background:var(--bs)}
+.opt.wrong .bub{background:var(--bad);border-color:var(--bad);color:var(--card)}
 .opt.wrong em{color:var(--bad)}
-.opt.dim{opacity:.6}
-.fb{margin-top:16px;padding:14px 16px;border-radius:10px;border-left:5px solid var(--pen);background:var(--pent)}
-.fb.no{border-left-color:var(--bad);background:var(--badt)}
-.fb.sk{border-left-color:var(--pkl);background:var(--pkt)}
-.fb strong{display:block;font:600 20px "Barlow Condensed",sans-serif;margin-bottom:2px}
+.opt.dim{opacity:.55}
+.fb{margin-top:16px;padding:14px 16px;border-radius:16px;background:var(--ps)}
+.fb.no{background:var(--bs)}
+.fb.sk{background:var(--rs)}
+.fb strong{display:block;font:700 21px/1.2 "Barlow Condensed",sans-serif;margin-bottom:4px;color:var(--pen)}
+.fb.no strong{color:var(--bad)}
+.fb.sk strong{color:var(--rose)}
 .fb p{margin:0}
 .fb .src{margin-top:6px;font-size:14px;color:var(--mut)}
-.fb a{color:var(--pen)}
+.fb a{color:var(--pen);font-weight:600}
 .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.pri,.sec{min-height:46px;padding:0 20px;border-radius:99px;font-weight:600;cursor:pointer;border:1.5px solid var(--pen)}
-.pri{background:var(--pen);color:var(--bg)}
-.sec{background:transparent;color:var(--pen)}
-.pri:hover{filter:brightness(1.1)}
-.sec:hover{background:var(--pent)}
-.kb{margin:14px 0 0;font-size:13px;color:var(--mut)}
-.res .big{font:700 clamp(64px,10vw,96px)/1 "Barlow Condensed",sans-serif;color:var(--pen);margin:4px 0 6px}
-.res .big span{font-size:.45em;color:var(--mut);font-weight:500}
-.res h3{font-size:22px;margin:22px 0 8px}
-.miss{margin:0;padding-left:22px;display:grid;gap:10px}
-.miss li::marker{color:var(--pk);font-weight:600}
+.pri{flex:1 1 auto;min-height:52px;padding:0 22px;border:0;border-radius:16px;background:var(--pen);color:var(--onpen);font-weight:700;font-size:17px;cursor:pointer}
+.pri:hover{filter:brightness(1.08)}
+.sec{min-height:52px;padding:0 22px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);font-weight:600;cursor:pointer}
+.sec:hover{border-color:var(--pen);color:var(--pen)}
+.kb{display:none;margin:14px 0 0;font-size:13px;color:var(--mut)}
+@media(min-width:901px){.kb{display:block}}
+@media(max-width:600px){.sheet{padding:16px 16px 0;border-radius:20px}.act{position:sticky;bottom:0;margin:16px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);border-radius:0 0 20px 20px}.sec{flex:1 1 auto}.opt{gap:12px;padding:9px 12px}.empty,.res{padding-bottom:16px}}
+.res{display:grid;gap:4px}
+.rtop{display:flex;flex-wrap:wrap;align-items:center;gap:18px 24px}
+.ringw{position:relative;width:148px;height:148px;flex:none}
+.ring{width:100%;height:100%;transform:rotate(-90deg)}
+.rt{fill:none;stroke:var(--line);stroke-width:12}
+.rf{fill:none;stroke:var(--pen);stroke-width:12;stroke-linecap:round;transition:stroke-dasharray .6s}
+.rv{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.rv b{font:700 46px/1 "Barlow Condensed",sans-serif}
+.rv span{font-size:14px;color:var(--mut)}
+.rsum h3{font-size:28px;margin-bottom:4px}
+.rsum p{margin:0;color:var(--mut)}
+.res h4{font:700 21px "Barlow Condensed",sans-serif;margin:20px 0 8px}
+.miss{margin:0;padding-left:22px;display:grid;gap:12px}
+.miss li::marker{color:var(--rose);font-weight:700}
 .miss .a{display:block;font-size:15px;color:var(--mut)}
 .miss .a b{color:var(--pen)}
-.empty{padding:24px 0;color:var(--mut)}
-.empty strong{display:block;font:600 24px "Barlow Condensed",sans-serif;color:var(--ink);margin-bottom:4px}
+.empty{padding:8px 0 4px;color:var(--mut)}
+.empty strong{display:block;font:700 26px "Barlow Condensed",sans-serif;color:var(--ink);margin-bottom:4px}
 </style>
 <section class="sheet" id="sheet" aria-labelledby="setname">
-<div class="shd">
-<div><span class="lab">Set</span><h2 id="setname">Daily 10</h2></div>
-<div class="meta" id="meta" aria-live="polite"></div>
+<div class="sh">
+<div><span class="kick" id="setsub">Today</span><h2 id="setname">Daily 10</h2></div>
+<div class="count" id="meta" aria-live="polite"></div>
 </div>
-<div class="grid" id="grid" aria-label="Answer grid"></div>
+<div class="grid" id="grid" aria-hidden="true"></div>
 <div id="body" aria-live="polite"><p class="empty">Loading questions…</p></div>
 </section>
 
-<aside class="rail" aria-label="Choose a set">
+<aside class="side">
 <style>
-.rail{display:grid;gap:0}
-.blk{padding:16px 0;border-top:1px dashed var(--pkl)}
-.blk:first-child{border-top:0;padding-top:0}
-.blk h3{font-size:24px;margin-bottom:8px}
-.blk p{margin:0 0 10px;color:var(--mut);font-size:15px}
-.set{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 14px;margin-top:8px;border:1.5px solid var(--pk);border-radius:10px;background:var(--bg);font-weight:600;text-align:left;cursor:pointer}
-.set small{font-weight:500;color:var(--mut);white-space:nowrap}
-.set:hover:not(:disabled){background:var(--pkt)}
-.set:disabled{opacity:.5;cursor:default}
-.set.on{border-color:var(--pen);background:var(--pent)}
-select{width:100%;min-height:46px;font-size:16px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
-.trows{display:grid;gap:6px}
-.trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-align:left;cursor:pointer}
-.trow:hover:not(:disabled){border-color:var(--pk);background:var(--pkt)}
-.trow:disabled{opacity:.5;cursor:default}
-.trow.on{border-color:var(--pen);background:var(--pent)}
-.trow .tn{font-weight:600}
-.trow .tc{font-size:14px;color:var(--mut);white-space:nowrap}
-.trow .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
-.trow .bar i{display:block;height:100%;background:var(--pen)}
-.trow .acc{font-size:13px;color:var(--mut);white-space:nowrap}
-.note{font-size:14px!important}
-.lnk{background:none;border:0;padding:0;min-height:44px;color:var(--bad);font-weight:600;cursor:pointer;text-decoration:underline}
-.conf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px}
-.conf[hidden]{display:none}
-.conf button{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--bad);background:var(--bad);color:var(--bg);font-weight:600;cursor:pointer}
-.conf button+button{background:transparent;color:var(--ink);border-color:var(--line)}
-@media(min-width:600px) and (max-width:899px){.rail{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px}.rail .wide{grid-column:1/-1}.blk:nth-child(2){border-top:0;padding-top:0}}
+.side{display:grid;gap:16px}
+@media(min-width:901px){.side{position:sticky;top:16px}}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:18px 20px}
+.panel h3{font-size:23px;margin-bottom:12px}
+.panel p{margin:0 0 12px;color:var(--mut);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--rs);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font:700 28px/1.05 "Barlow Condensed",sans-serif;white-space:nowrap}
+.stat span{font-size:13px;color:var(--mut)}
+.lab{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:6px}
+select{width:100%;min-height:48px;font-size:16px;padding:0 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--card)}
+.go{width:100%;margin-top:10px;color:var(--pen);border-color:var(--pen)}
+.go:disabled{opacity:.5;cursor:default}
+@media(min-width:601px) and (max-width:900px){.side{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 </style>
-<section class="blk">
-<h3>Today</h3>
-<button class="set" data-set="daily" id="b-daily">Daily 10 <small id="dd"></small></button>
-<button class="set" data-set="mix" id="b-mix">Mixed 25 <small>static + current affairs</small></button>
+<section class="panel">
+<h3>Your progress</h3>
+<div class="stats">
+<div class="stat"><b id="s-ans">0</b><span>answered</span></div>
+<div class="stat"><b id="s-acc">–</b><span>accuracy</span></div>
+<div class="stat"><b id="s-mis">0</b><span>to revise</span></div>
+</div>
 </section>
-<section class="blk">
-<h3>Current affairs</h3>
-<button class="set" data-set="ca7" id="b-ca7" style="margin:0 0 12px">Last 7 days <small id="ca7c"></small></button>
-<label for="wk" class="lab" style="margin-bottom:6px">Day</label>
+<section class="panel">
+<h3>Current affairs by day</h3>
+<label for="wk" class="lab">Day</label>
 <select id="wk"></select>
-<button class="set" data-set="ca" id="b-ca">Start this day's set <small id="cac"></small></button>
-</section>
-<section class="blk wide">
-<h3>Revise mistakes</h3>
-<p id="mtext">Questions you get wrong come back here until you answer them right.</p>
-<button class="set" data-set="mis" id="b-mis">Revise mistakes <small id="mcount">0</small></button>
-</section>
-<section class="blk wide">
-<h3>By topic</h3>
-<div class="trows" id="topics"></div>
-</section>
-<section class="blk wide">
-<p class="note">Current affairs questions are checked against at least two news reports and link to one of them. Your mistakes and topic scores are saved in this browser only.</p>
-<button class="lnk" id="reset">Reset my progress</button>
-<div class="conf" id="rconf" hidden>Erase saved mistakes and scores? <button id="ryes">Erase</button><button id="rno">Keep</button></div>
+<button class="sec go" id="b-ca">Start <span id="cac"></span></button>
 </section>
 </aside>
 </main>
+
+<section class="wrap topics" aria-labelledby="th">
+<style>
+.topics{padding-block:24px 8px}
+.topics h2{font-size:30px;margin-bottom:14px}
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{display:grid;align-content:space-between;gap:10px;min-height:118px;padding:14px 16px;border:1.5px solid var(--line);border-radius:18px;background:var(--card);text-align:left;cursor:pointer;transition:border-color .15s}
+.tile:hover:not(:disabled){border-color:var(--rose)}
+.tile:disabled{opacity:.5;cursor:default}
+.tile.on{border-color:var(--pen);background:var(--ps)}
+.tile .tn{display:block;font:700 21px/1.1 "Barlow Condensed",sans-serif}
+.tile .tc{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--pen)}
+.tile .acc{font-size:13px;color:var(--mut)}
+</style>
+<h2 id="th">Practise by topic</h2>
+<div class="tgrid" id="topics"></div>
+</section>
+
+<footer class="wrap foot">
+<style>
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;margin-top:28px;padding-block:20px 40px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+.foot p{margin:0;max-width:70ch}
+.lnk{background:none;border:0;padding:0;min-height:44px;color:var(--bad);font-weight:600;cursor:pointer;text-decoration:underline}
+.conf{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.conf[hidden]{display:none}
+.conf button{min-height:40px;padding:0 16px;border-radius:99px;border:1.5px solid var(--bad);background:var(--bad);color:var(--card);font-weight:600;cursor:pointer}
+.conf button+button{background:transparent;color:var(--ink);border-color:var(--line)}
+</style>
+<p>Current affairs questions are checked against at least two news reports and link to one of them. Your streak, scores and mistakes are saved on this device only.</p>
+<div><button class="lnk" id="reset">Reset my progress</button><div class="conf" id="rconf" hidden>Erase streak, scores and mistakes? <button id="ryes">Erase</button><button id="rno">Keep</button></div></div>
+</footer>
 
 <script type="application/json" id="ca-data">[
 {"id":"2026-12-08","label":"28 Nov – 8 Dec 2026","qs":[
@@ -332,89 +391,93 @@ const TOP={his:"History",pol:"Polity",geo:"Geography",eco:"Economy & Banking",sc
 const EX={S:"SSC",B:"Banking",R:"RRB",M:"MBA"};
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const fmt=d=>{const p=String(d).split("-");return p.length===3?`${+p[2]} ${MON[+p[1]-1]} ${p[0]}`:String(d)};
+const pad=n=>String(n).padStart(2,"0");
+const ds=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const shift=(iso,n)=>{const p=iso.split("-").map(Number);return ds(new Date(p[0],p[1]-1,p[2]+n))};
+const today=ds(new Date());
 const load=id=>{try{const v=JSON.parse(document.getElementById(id).textContent);return Array.isArray(v)?v:[]}catch(e){return []}};
 const ok4=q=>q&&q.id&&q.q&&Array.isArray(q.o)&&q.o.length===4&&q.a>=0&&q.a<4;
 const BANK=load("bank").filter(ok4);
-const WEEKS=load("ca-data").filter(w=>w&&Array.isArray(w.qs));
-WEEKS.forEach(w=>{w.qs=w.qs.filter(ok4);w.qs.forEach(q=>{q.t="ca";q.x=q.x||"SBRM"})});
-const CA=WEEKS.flatMap(w=>w.qs);
+const DAYS=load("ca-data").filter(w=>w&&w.id&&Array.isArray(w.qs));
+DAYS.forEach(w=>{w.qs=w.qs.filter(ok4);w.qs.forEach(q=>{q.t="ca";q.x=q.x||"SBRM"})});
+const CA=DAYS.flatMap(w=>w.qs);
 const BYID=new Map([...BANK,...CA].map(q=>[q.id,q]));
+const cutoff=DAYS[0]?shift(DAYS[0].id,-6):"9999";
+const recent=()=>DAYS.filter(w=>w.id>=cutoff).flatMap(w=>w.qs);
+
 const KEY="gkps.v1";
-let mem={m:[],st:{}};
-try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&Array.isArray(r.m))mem={m:r.m,st:r.st&&typeof r.st==="object"?r.st:{}}}catch(e){}
+let mem={m:[],st:{},d:[]};
+try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&Array.isArray(r.m))mem={m:r.m,st:r.st&&typeof r.st==="object"?r.st:{},d:Array.isArray(r.d)?r.d:[]}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}};
 let exam="";
 try{exam=localStorage.getItem("gkps.exam")||""}catch(e){}
 if(!EX[exam])exam="";
 const fit=q=>!exam||String(q.x).includes(exam);
-const now=new Date();
-const today=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
 const rng=seed=>{let s=seed%2147483647;if(s<=0)s+=2147483646;return()=>(s=s*16807%2147483647)/2147483647};
 const hash=str=>{let h=7;for(const c of str)h=(h*31+c.charCodeAt(0))%2147483647;return h};
 const shuffle=(a,r=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const streak=()=>{const s=new Set(mem.d);let d=s.has(today)?today:shift(today,-1),n=0;while(s.has(d)){n++;d=shift(d,-1)}return n};
 
-const cutoff=()=>{if(!WEEKS[0])return "9999";const p=WEEKS[0].id.split("-").map(Number);const d=new Date(p[0],p[1]-1,p[2]-6);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
-const sheet=$("#sheet"),body=$("#body"),grid=$("#grid"),meta=$("#meta"),setname=$("#setname");
+const sheet=$("#sheet"),body=$("#body"),grid=$("#grid"),meta=$("#meta");
 let run=null;
 
 const build=(kind,arg)=>{
   const st=BANK.filter(fit);
-  if(kind==="daily"){const r=rng(hash(today+exam));const ca=WEEKS[0]?shuffle(WEEKS[0].qs.filter(fit),r).slice(0,3):[];return{name:"Daily 10",sub:fmt(today),qs:shuffle([...ca,...shuffle(st,r).slice(0,10-ca.length)],r)}}
-  if(kind==="mix")return{name:"Mixed 25",qs:shuffle([...st,...CA.filter(fit)]).slice(0,25)};
-  if(kind==="ca7"){const cut=cutoff();return{name:"Current affairs",sub:"last 7 days",qs:WEEKS.filter(w=>w.id>=cut).flatMap(w=>w.qs).filter(fit)}}
-  if(kind==="ca"){const w=WEEKS.find(x=>x.id===arg)||WEEKS[0];return{name:"Current affairs",sub:w?w.label:"",qs:w?w.qs.filter(fit):[]}}
-  if(kind==="mis")return{name:"Revise mistakes",qs:shuffle(mem.m.map(id=>BYID.get(id)).filter(Boolean))};
-  if(kind==="topic"){const pool=arg==="ca"?CA.filter(fit):st.filter(q=>q.t===arg);return{name:TOP[arg]||"Topic",qs:shuffle(pool).slice(0,10)}}
-  return{name:"",qs:[]};
+  if(kind==="daily"){const r=rng(hash(today+exam));const ca=shuffle(recent().filter(fit),r).slice(0,3);return{name:"Daily 10",sub:fmt(today),qs:shuffle([...ca,...shuffle(st,r).slice(0,10-ca.length)],r)}}
+  if(kind==="mix")return{name:"Mixed 25",sub:"All topics",qs:shuffle([...st,...CA.filter(fit)]).slice(0,25)};
+  if(kind==="ca7")return{name:"Current affairs",sub:"Last 7 days",qs:recent().filter(fit)};
+  if(kind==="ca"){const w=DAYS.find(x=>x.id===arg)||DAYS[0];return{name:"Current affairs",sub:w?w.label:"",qs:w?w.qs.filter(fit):[]}}
+  if(kind==="mis")return{name:"Revise mistakes",sub:"Until you get them right",qs:shuffle(mem.m.map(id=>BYID.get(id)).filter(Boolean))};
+  if(kind==="topic"){const pool=arg==="ca"?CA.filter(fit):st.filter(q=>q.t===arg);return{name:TOP[arg]||"Topic",sub:"10 random questions",qs:shuffle(pool).slice(0,10)}}
+  return{name:"",sub:"",qs:[]};
 };
 const start=(kind,arg)=>{
   const s=build(kind,arg);
   run={kind,arg:arg||"",name:s.name,sub:s.sub||"",ids:s.qs.map(q=>q.id),ord:s.qs.map(()=>shuffle([0,1,2,3])),i:0,picks:[]};
-  render();renderRail();
+  render();renderSide();
 };
 
-const renderGrid=()=>{
-  grid.innerHTML=run.ids.map((id,i)=>{const p=run.picks[i],q=BYID.get(id);let c="";if(p===-1)c="sk";else if(p!=null)c=p===q.a?"ok":"no";if(i===run.i)c+=" now";return `<span class="cell ${c}"><i>${i+1}</i><b></b></span>`}).join("");
-  grid.hidden=!run.ids.length;
-};
 const tagHtml=q=>`<div class="tags"><span class="tp">${esc(TOP[q.t]||"")}</span>${[...String(q.x)].filter(k=>EX[k]).map(k=>`<span>${EX[k]}</span>`).join("")}${q.d?`<span>${esc(fmt(q.d))}</span>`:""}</div>`;
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}};
 
 const render=()=>{
-  setname.innerHTML=`${esc(run.name)}${run.sub?`<small>${esc(run.sub)}</small>`:""}`;
-  renderGrid();
+  $("#setname").textContent=run.name;$("#setsub").textContent=run.sub||"";
   const n=run.ids.length;
+  grid.innerHTML=run.ids.map((id,i)=>{const p=run.picks[i],q=BYID.get(id);let c="cell";if(p===-1)c+=" sk";else if(p!=null)c+=p===q.a?" ok":" no";if(i===run.i)c+=" now";return `<span class="${c}"></span>`}).join("");
+  grid.hidden=!n;
   if(!n){
     meta.textContent="";
     body.innerHTML=run.kind==="mis"
       ?`<div class="empty"><strong>No mistakes saved</strong>Questions you get wrong in any set land here, and leave once you answer them right.</div><div class="act"><button class="pri" data-go="daily">Start Daily 10</button></div>`
-      :`<div class="empty"><strong>No questions for this choice</strong>Try another exam filter or set.</div>`;
+      :`<div class="empty"><strong>No questions here yet</strong>Try another exam or set.</div>`;
     return;
   }
   if(run.i>=n)return renderResult();
   const q=BYID.get(run.ids[run.i]),p=run.picks[run.i],done=p!=null,ord=run.ord[run.i];
-  meta.textContent=`Question ${run.i+1} of ${n}`;
+  meta.innerHTML=`<b>${run.i+1}</b> / ${n}`;
   const opts=ord.map((k,pos)=>{
-    let c="opt",tag="";
-    if(done){if(k===q.a){c+=" right";tag="Correct answer"}else if(k===p){c+=" wrong";tag="Your answer"}else c+=" dim"}
-    return `<button class="${c}" data-k="${k}" id="opt-${pos}"${done?" disabled":""}><b class="bub">${"ABCD"[pos]}</b><span>${esc(q.o[k])}</span>${tag?`<em>${tag}</em>`:""}</button>`;
+    let c="opt",tag="",mark="ABCD"[pos];
+    if(done){if(k===q.a){c+=" right";tag="Correct";mark="✓"}else if(k===p){c+=" wrong";tag="Your answer";mark="✕"}else c+=" dim"}
+    return `<button class="${c}" data-k="${k}" id="opt-${pos}"${done?" disabled":""} aria-label="Option ${"ABCD"[pos]}: ${esc(q.o[k])}${tag?", "+tag:""}"><b class="bub" aria-hidden="true">${mark}</b><span>${esc(q.o[k])}</span>${tag?`<em aria-hidden="true">${tag}</em>`:""}</button>`;
   }).join("");
   let fb="";
   if(done){
     const right=p===q.a,letter="ABCD"[ord.indexOf(q.a)];
-    const head=p===-1?`Skipped. The answer is ${letter}.`:right?"Correct.":`Not quite. The answer is ${letter}.`;
+    const head=p===-1?`Skipped. The answer is ${letter}.`:right?"Correct!":`Not quite. The answer is ${letter}.`;
     fb=`<div class="fb ${p===-1?"sk":right?"":"no"}"><strong>${head}</strong><p>${esc(q.e||"")}</p>${q.s?`<p class="src">Source: <a href="${esc(q.s)}" target="_blank" rel="noopener noreferrer">${esc(host(q.s)||"news report")}</a></p>`:""}</div>`;
   }
   const last=run.i===n-1;
-  body.innerHTML=`${tagHtml(q)}<p class="q">${esc(q.q)}</p><div class="opts" role="group" aria-label="Options">${opts}</div>${fb}<div class="act">${done?`<button class="pri" data-act="next" id="next">${last?"See score":"Next question"}</button>`:`<button class="sec" data-act="skip">Skip</button>`}</div><p class="kb">Keys: 1–4 or A–D to answer, Enter for next.</p>`;
+  body.innerHTML=`${tagHtml(q)}<p class="q">${esc(q.q)}</p><div class="opts" role="group" aria-label="Options">${opts}</div>${fb}<div class="act">${done?`<button class="pri" data-act="next" id="next">${last?"See my score":"Next question"}</button>`:`<button class="sec" data-act="skip">Skip this one</button>`}</div><p class="kb">Keys: 1–4 or A–D to answer, Enter for next.</p>`;
 };
 
 const renderResult=()=>{
   const n=run.ids.length;let c=0,w=0,s=0;const wrong=[];
   run.ids.forEach((id,i)=>{const q=BYID.get(id),p=run.picks[i];if(p===-1||p==null)s++;else if(p===q.a)c++;else{w++;wrong.push([q,p])}});
-  const att=c+w,pct=att?Math.round(c/att*100):0;
-  meta.textContent="Finished";
-  body.innerHTML=`<div class="res"><span class="lab">Score</span><div class="big">${c}<span> / ${n}</span></div><p>${c} right, ${w} wrong${s?`, ${s} skipped`:""}. Accuracy on attempted questions: ${pct}%.</p>${wrong.length?`<h3>Review your misses</h3><ol class="miss">${wrong.map(([q,p])=>`<li>${esc(q.q)}<span class="a">Answer: <b>${esc(q.o[q.a])}</b>. You chose ${esc(q.o[p])}.</span></li>`).join("")}</ol>`:""}<div class="act">${mem.m.length?`<button class="pri" data-go="mis">Revise mistakes (${mem.m.length})</button>`:""}<button class="${mem.m.length?"sec":"pri"}" data-go="again">${run.kind==="daily"||run.kind==="ca"||run.kind==="mis"?"Try a mixed set":"New set"}</button></div></div>`;
+  const att=c+w,pct=att?Math.round(c/att*100):0,C=2*Math.PI*52,f=n?c/n:0;
+  const head=pct>=80&&att?"Strong set":pct>=50?"Decent, keep going":"Worth another round";
+  meta.textContent="Done";
+  grid.innerHTML=grid.innerHTML.replace(/ now/g,"");
+  body.innerHTML=`<div class="res"><div class="rtop"><div class="ringw"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="rt" cx="60" cy="60" r="52"/><circle class="rf" cx="60" cy="60" r="52" style="stroke-dasharray:${(C*f).toFixed(1)} ${C.toFixed(1)}"/></svg><div class="rv"><b>${c}</b><span>of ${n}</span></div></div><div class="rsum"><h3>${head}</h3><p>${c} right, ${w} wrong${s?`, ${s} skipped`:""}. Accuracy on attempted questions: ${pct}%.</p></div></div>${wrong.length?`<h4>Review your misses</h4><ol class="miss">${wrong.map(([q,p])=>`<li>${esc(q.q)}<span class="a">Answer: <b>${esc(q.o[q.a])}</b>. You chose ${esc(q.o[p])}.</span></li>`).join("")}</ol>`:""}<div class="act">${mem.m.length?`<button class="pri" data-go="mis">Revise mistakes (${mem.m.length})</button>`:""}<button class="${mem.m.length?"sec":"pri"}" data-go="again">${run.kind==="topic"?"Another 10 on this topic":"Try a mixed set"}</button></div></div>`;
 };
 
 const answer=k=>{
@@ -423,32 +486,34 @@ const answer=k=>{
   const right=k===q.a,s=Array.isArray(mem.st[q.t])?mem.st[q.t]:(mem.st[q.t]=[0,0]);
   s[0]++;if(right)s[1]++;
   if(right)mem.m=mem.m.filter(id=>id!==q.id);else if(!mem.m.includes(q.id))mem.m.push(q.id);
-  save();render();renderRail();
+  if(!mem.d.includes(today)){mem.d.push(today);mem.d=mem.d.slice(-120)}
+  save();render();renderSide();
   const nx=$("#next");if(nx)nx.focus({preventScroll:true});
 };
+const toSheet=()=>{if(sheet.getBoundingClientRect().top<0||sheet.getBoundingClientRect().top>window.innerHeight*.6)sheet.scrollIntoView({block:"start"})};
 const next=()=>{if(!run)return;run.i++;render();if(sheet.getBoundingClientRect().top<0)sheet.scrollIntoView({block:"start"})};
 
-const renderRail=()=>{
+const renderSide=()=>{
   const st=BANK.filter(fit);
-  $("#dd").textContent=fmt(today);
+  $("#sk").textContent=streak();
+  if(DAYS[0])$("#upd").textContent=fmt(DAYS[0].id);
+  $("#dd").textContent=fmt(today).replace(/ \d{4}$/,"");
+  const c7=recent().filter(fit).length;$("#ca7c").textContent="Last 7 days";$("#b-ca7").title=`${c7} questions`;$("#b-ca7").disabled=!c7;
+  $("#mcs").textContent=mem.m.length?`${mem.m.length} to revise`:"Nothing yet";$("#b-mis").disabled=!mem.m.length;
+  document.querySelectorAll(".card[data-set]").forEach(b=>b.classList.toggle("on",!!run&&run.kind===b.dataset.set));
+  let a=0,c=0;Object.values(mem.st).forEach(v=>{if(Array.isArray(v)){a+=v[0]||0;c+=v[1]||0}});
+  $("#s-ans").textContent=a;$("#s-acc").textContent=a?Math.round(c/a*100)+"%":"–";$("#s-mis").textContent=mem.m.length;
   const wk=$("#wk"),cur=wk.value;
-  wk.innerHTML=WEEKS.map(w=>`<option value="${esc(w.id)}">${esc(w.label)}</option>`).join("")||`<option>No weeks yet</option>`;
-  if(cur&&WEEKS.some(w=>w.id===cur))wk.value=cur;
-  const w=WEEKS.find(x=>x.id===wk.value)||WEEKS[0];
-  const cn=w?w.qs.filter(fit).length:0;
-  $("#cac").textContent=`${cn} questions`;$("#b-ca").disabled=!cn;
-  const c7=WEEKS.filter(x=>x.id>=cutoff()).flatMap(x=>x.qs).filter(fit).length;$("#ca7c").textContent=`${c7} questions`;$("#b-ca7").disabled=!c7;
-  $("#mcount").textContent=mem.m.length;
-  $("#b-mis").disabled=!mem.m.length;
-  $("#mtext").textContent=mem.m.length?`${mem.m.length} question${mem.m.length===1?"":"s"} waiting. Each leaves the list once you answer it right.`:"Questions you get wrong come back here until you answer them right.";
+  wk.innerHTML=DAYS.map(w=>`<option value="${esc(w.id)}">${esc(w.label)}</option>`).join("")||`<option>No days yet</option>`;
+  if(cur&&DAYS.some(w=>w.id===cur))wk.value=cur;
+  const w=DAYS.find(x=>x.id===wk.value)||DAYS[0],cn=w?w.qs.filter(fit).length:0;
+  $("#cac").textContent=`(${cn} questions)`;$("#b-ca").disabled=!cn;
   $("#topics").innerHTML=Object.keys(TOP).map(t=>{
     const cnt=t==="ca"?CA.filter(fit).length:st.filter(q=>q.t===t).length;
     const s=Array.isArray(mem.st[t])?mem.st[t]:[0,0],pct=s[0]?Math.round(s[1]/s[0]*100):0;
     const on=run&&run.kind==="topic"&&run.arg===t;
-    return `<button class="trow${on?" on":""}" data-t="${t}"${cnt?"":" disabled"}><span class="tn">${TOP[t]}</span><span class="tc">${cnt} question${cnt===1?"":"s"}</span><span class="bar"><i style="width:${pct}%"></i></span><span class="acc">${s[0]?`${pct}% of ${s[0]} right`:"Not tried yet"}</span></button>`;
+    return `<button class="tile${on?" on":""}" data-t="${t}"${cnt?"":" disabled"}><span><span class="tn">${TOP[t]}</span><span class="tc">${cnt} question${cnt===1?"":"s"}</span></span><span class="bar"><i style="width:${pct}%"></i></span><span class="acc">${s[0]?`${pct}% of ${s[0]} right`:"Not tried yet"}</span></button>`;
   }).join("");
-  document.querySelectorAll(".set[data-set]").forEach(b=>b.classList.toggle("on",!!run&&run.kind===b.dataset.set));
-  if(WEEKS[0])$("#upd").textContent=fmt(WEEKS[0].id);
 };
 
 body.addEventListener("click",e=>{
@@ -456,40 +521,30 @@ body.addEventListener("click",e=>{
   const a=e.target.closest("[data-act]");
   if(a){if(a.dataset.act==="next")next();else if(a.dataset.act==="skip"){run.picks[run.i]=-1;next()}return}
   const g=e.target.closest("[data-go]");
-  if(g){const v=g.dataset.go;start(v==="again"?(run.kind==="topic"?"topic":"mix"):v,v==="again"&&run.kind==="topic"?run.arg:undefined)}
+  if(g){const v=g.dataset.go;if(v==="again")start(run.kind==="topic"?"topic":"mix",run.kind==="topic"?run.arg:undefined);else start(v);toSheet()}
 });
-const fromRail=()=>{if(window.innerWidth<900)sheet.scrollIntoView({block:"start"})};
-document.querySelector(".rail").addEventListener("click",e=>{
-  const b=e.target.closest(".set[data-set]");
-  if(b&&!b.disabled){start(b.dataset.set,b.dataset.set==="ca"?$("#wk").value:undefined);fromRail();return}
-  const t=e.target.closest(".trow");
-  if(t&&!t.disabled){start("topic",t.dataset.t);fromRail()}
-});
-$("#wk").addEventListener("change",renderRail);
-document.querySelectorAll('#exam input').forEach(r=>{
+$("#cards").addEventListener("click",e=>{const b=e.target.closest(".card");if(b&&!b.disabled){start(b.dataset.set);toSheet()}});
+$("#topics").addEventListener("click",e=>{const t=e.target.closest(".tile");if(t&&!t.disabled){start("topic",t.dataset.t);toSheet()}});
+$("#b-ca").addEventListener("click",()=>{start("ca",$("#wk").value);toSheet()});
+$("#wk").addEventListener("change",renderSide);
+document.querySelectorAll("#exam input").forEach(r=>{
   r.checked=r.value===exam;
-  r.addEventListener("change",()=>{exam=r.value;try{localStorage.setItem("gkps.exam",exam)}catch(e){}if(run&&run.kind!=="mis")start(run.kind,run.arg);else renderRail()});
+  r.addEventListener("change",()=>{exam=r.value;try{localStorage.setItem("gkps.exam",exam)}catch(e){}if(run&&run.kind!=="mis")start(run.kind,run.arg);else renderSide()});
 });
 $("#reset").addEventListener("click",()=>{$("#rconf").hidden=false;$("#reset").hidden=true;$("#ryes").focus()});
 $("#rno").addEventListener("click",()=>{$("#rconf").hidden=true;$("#reset").hidden=false});
-$("#ryes").addEventListener("click",()=>{mem={m:[],st:{}};save();$("#rconf").hidden=true;$("#reset").hidden=false;if(run&&run.kind==="mis")start("daily");else{render();renderRail()}});
+$("#ryes").addEventListener("click",()=>{mem={m:[],st:{},d:[]};save();$("#rconf").hidden=true;$("#reset").hidden=false;if(run&&run.kind==="mis")start("daily");else{render();renderSide()}});
 document.addEventListener("keydown",e=>{
   if(!run||e.metaKey||e.ctrlKey||e.altKey)return;
   const tg=e.target.tagName;if(tg==="INPUT"||tg==="SELECT"||tg==="TEXTAREA")return;
   const done=run.picks[run.i]!=null,k=e.key.toLowerCase();
   const pos="1234".indexOf(k)>=0?"1234".indexOf(k):"abcd".indexOf(k);
   if(!done&&pos>=0&&run.i<run.ids.length){const b=$("#opt-"+pos);if(b){e.preventDefault();b.click()}}
-  else if(done&&k==="enter"&&e.target.id!=="next"&&!e.target.closest("button")){e.preventDefault();next()}
+  else if(done&&k==="enter"&&!e.target.closest("button")){e.preventDefault();next()}
 });
 
-window.claude?.hot?.snapshot?.(()=>({run,exam}));
-const boot=d=>{
-  if(!BANK.length){body.innerHTML=`<div class="empty"><strong>Questions failed to load</strong>Please reload the page.</div>`;return}
-  const r=d&&d.run;
-  if(r&&Array.isArray(r.ids)&&Array.isArray(r.ord)&&r.ids.every(id=>BYID.has(id))){run=r;render();renderRail()}
-  else start("daily");
-};
-if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data??{});
+if(!BANK.length){body.innerHTML=`<div class="empty"><strong>Questions failed to load</strong>Please reload the page.</div>`}
+else start("daily");
 }
 </script>
 </body>
