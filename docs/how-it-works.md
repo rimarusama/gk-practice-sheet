@@ -1,0 +1,51 @@
+# How the app works
+
+Everything runs in the visitor's browser. There's no server, database or account system.
+
+## Sets
+
+| Set | How questions are picked |
+|---|---|
+| **Daily 10** | Up to 3 current affairs questions from the last 7 days of entries, plus standard GK to make 10. The pick is seeded by the date and the chosen exam, so everyone on the same exam gets the same set that day. It changes at local midnight. |
+| **Current affairs: last 7 days** | Every current affairs question from entries dated within 7 days of the newest entry. |
+| **Current affairs by day** | Every question in the chosen dated entry. |
+| **Mixed 25** | 25 random questions from the whole bank plus all current affairs. |
+| **Topic** | 10 random questions from that topic. |
+| **Mistakes** | Every question you've got wrong and not yet answered correctly, in random order. |
+
+All sets respect the **exam filter**. The one exception is Mistakes, which always shows your own mistakes. Option order is shuffled for every question, so the answer isn't always in the same position.
+
+## Answering
+
+- Tapping an option locks it in, marks the correct option (✓) and your wrong pick (✕), and shows the explanation.
+- **Skip** moves on without counting the question.
+- A wrong answer adds the question to Mistakes; a right answer to the same question later removes it.
+
+## Progress and streak
+
+| Shown as | Meaning |
+|---|---|
+| **Day streak** | Consecutive days with at least one answer, counting today or, if you haven't practised yet today, up to yesterday. |
+| **Answered** | Total questions answered, skips excluded. |
+| **Accuracy** | Correct answers ÷ answered. |
+| **To revise** | Questions currently in Mistakes. |
+| **Topic bars** | Accuracy within each topic. |
+
+## Saved data
+
+Progress is stored in the browser's `localStorage`, so it stays on that device and browser only. Clearing site data or switching phones starts fresh.
+
+| Key | Contents |
+|---|---|
+| `gkps.v1` | `m`: IDs of questions in Mistakes; `st`: per-topic `[answered, correct]`; `d`: dates practised (last 120) |
+| `gkps.exam` | The chosen exam filter (`S`, `B`, `R`, `M`, or empty for all) |
+
+**Reset my progress**, at the bottom of the page, clears all of it after a confirmation. Because saved mistakes refer to question IDs, an existing question's ID must never be changed or reused.
+
+## Accessibility and devices
+
+- Works from small phones (360px wide) up to desktop, with the question visible on the first screen of a phone.
+- On phones, the Next button stays pinned to the bottom of the screen.
+- Dark mode follows the device setting.
+- All controls work with a keyboard. On a computer, `1`–`4` or `A`–`D` answer and `Enter` moves on.
+- Animations are turned off when the device asks for reduced motion.
