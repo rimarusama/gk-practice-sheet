@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GK Practice Sheet</title>
-<meta name="claude:search" content="A general knowledge quiz site for Indian competitive exams: SSC, Banking, RRB and MBA entrances. Pick an exam and a set (a daily ten, the latest current affairs by day, a topic, or your past mistakes) and answer multiple-choice questions with instant explanations. Styled like an OMR answer sheet turned into a phone app, with rose and blue colour cards and a streak counter. Also called a GK quiz, MCQ practice or current affairs quiz.">
-<meta name="description" content="Free daily GK and current affairs quiz for SSC, Banking, RRB and MBA entrance exams. New questions every morning, instant explanations, and a mistakes list that brings back what you got wrong.">
+<meta name="claude:search" content="A general knowledge quiz site for Indian competitive exams: SSC, Banking, RRB and MBA entrances. Pick an exam and a set (a daily ten, current affairs by month, day or category, 13 GK topics, a timed mock test with negative marking, or past mistakes) and answer multiple-choice questions with instant explanations. A quick-revision list shows every question as a one-liner and can be saved as a PDF. Styled like an OMR answer sheet turned into a phone app, with rose and blue colour cards and a streak counter. Also called a GK quiz, MCQ practice or current affairs quiz.">
+<meta name="description" content="Free daily GK and current affairs quiz for SSC, Banking, RRB and MBA entrance exams. New questions every morning, 13 GK topics, timed mock tests with negative marking, one-liner revision you can save as PDF, and a mistakes list.">
 <meta property="og:title" content="GK Practice Sheet">
 <meta property="og:description" content="Free daily GK and current affairs quiz for SSC, Banking, RRB and MBA aspirants. New questions every morning.">
 <meta property="og:type" content="website">
@@ -69,9 +69,9 @@ button,select{font:inherit;color:inherit}
 .exams input{appearance:none;-webkit-appearance:none;margin:0;width:18px;height:18px;border:1.5px solid var(--rose);border-radius:50%;cursor:pointer}
 .exams input:checked{background:var(--pen);border-color:var(--pen);box-shadow:inset 0 0 0 3px var(--card)}
 .exams label:has(input:checked){border-color:var(--pen);background:var(--ps);color:var(--pen)}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-block:12px 4px}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding-block:12px 4px}
 .card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:108px;padding:14px 16px;border:0;border-radius:18px;text-align:left;cursor:pointer;color:#fff;box-shadow:var(--shadow);transition:transform .15s}
-.card::after{content:"";position:absolute;right:14px;top:17px;width:38px;height:10px;background:radial-gradient(circle at 5px 5px,currentColor 0 4px,transparent 4.6px) 0 0/14px 10px;opacity:.45}
+.card::after{content:"";position:absolute;right:14px;top:17px;width:32px;height:10px;background:radial-gradient(circle at 5px 5px,currentColor 0 4px,transparent 4.6px) 0 0/14px 10px;opacity:.45}
 .card:hover:not(:disabled){transform:translateY(-2px)}
 .card .cs{font-size:14px;font-weight:600;opacity:.92;padding-right:38px}
 .card .ct{font:700 25px/1 "Barlow Condensed",sans-serif}
@@ -79,10 +79,12 @@ button,select{font:inherit;color:inherit}
 .card:disabled{opacity:.5;cursor:default}
 .c-daily{background:#d6335a}
 .c-ca{background:#2442d4}
-.c-mix{background:var(--mix)}
+.c-mock{background:var(--mix)}
+.c-mix{background:var(--card);color:var(--pen);box-shadow:inset 0 0 0 1.5px var(--pen)}
+.c-mix .ct{color:var(--ink)}
 .c-mis{background:var(--card);color:var(--bad);box-shadow:inset 0 0 0 1.5px var(--bad)}
 .c-mis .ct{color:var(--ink)}
-@media(max-width:760px){.cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * max(16px,4vw));padding-inline:max(16px,4vw);scroll-padding-inline:max(16px,4vw);padding-bottom:8px;scrollbar-width:none}.cards::-webkit-scrollbar{display:none}.card{flex:0 0 164px;scroll-snap-align:start}}
+@media(max-width:900px){.cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * max(16px,4vw));padding-inline:max(16px,4vw);scroll-padding-inline:max(16px,4vw);padding-bottom:8px;scrollbar-width:none}.cards::-webkit-scrollbar{display:none}.card{flex:0 0 164px;scroll-snap-align:start}}
 </style>
 <div class="wrap">
 <fieldset class="exams" id="exam">
@@ -96,6 +98,7 @@ button,select{font:inherit;color:inherit}
 <div class="cards" id="cards" role="group" aria-label="Choose a set">
 <button class="card c-daily" data-set="daily" id="b-daily"><span class="cs" id="dd">Today</span><span class="ct">Daily 10</span></button>
 <button class="card c-ca" data-set="ca7" id="b-ca7"><span class="cs" id="ca7c">Last 7 days</span><span class="ct">Current affairs</span></button>
+<button class="card c-mock" data-set="mock" id="b-mock"><span class="cs">25 Qs, 15 min</span><span class="ct">Mock test</span></button>
 <button class="card c-mix" data-set="mix" id="b-mix"><span class="cs">All topics</span><span class="ct">Mixed 25</span></button>
 <button class="card c-mis" data-set="mis" id="b-mis"><span class="cs" id="mcs">Nothing yet</span><span class="ct">Mistakes</span></button>
 </div>
@@ -133,6 +136,17 @@ button,select{font:inherit;color:inherit}
 .opt.wrong .bub{background:var(--bad);border-color:var(--bad);color:var(--card)}
 .opt.wrong em{color:var(--bad)}
 .opt.dim{opacity:.55}
+.opt.sel{border-color:var(--pen);background:var(--ps)}
+.opt.sel .bub{background:var(--pen);border-color:var(--pen);color:var(--onpen)}
+.grid.test{gap:6px}
+.grid.test .cell{width:32px;height:32px;padding:0;display:grid;place-items:center;font:600 14px "Barlow Condensed",sans-serif;color:var(--rose);background:var(--card);opacity:1;border-width:1.5px;cursor:pointer}
+.grid.test .cell.ans{background:var(--pen);border-color:var(--pen);color:var(--onpen)}
+.grid.test .cell.now{border-width:3px;border-color:var(--ink)}
+.count.low{color:var(--bad)}
+.tsub{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--mut)}
+.lnk2{background:none;border:0;padding:0 2px;min-height:44px;color:var(--pen);font-weight:700;cursor:pointer;text-decoration:underline}
+.warn{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--bs);display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.warn span{flex:1 1 200px}
 .fb{margin-top:16px;padding:14px 16px;border-radius:16px;background:var(--ps)}
 .fb.no{background:var(--bs)}
 .fb.sk{background:var(--rs)}
@@ -181,7 +195,6 @@ button,select{font:inherit;color:inherit}
 <aside class="side">
 <style>
 .side{display:grid;gap:16px}
-@media(min-width:901px){.side{position:sticky;top:16px}}
 .panel{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:18px 20px}
 .panel h3{font-size:23px;margin-bottom:12px}
 .panel p{margin:0 0 12px;color:var(--mut);font-size:15px}
@@ -191,7 +204,11 @@ button,select{font:inherit;color:inherit}
 .stat span{font-size:13px;color:var(--mut)}
 .lab{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:6px}
 select{width:100%;min-height:48px;font-size:16px;padding:0 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--card)}
-.go{width:100%;margin-top:10px;color:var(--pen);border-color:var(--pen)}
+.go{width:100%;margin-top:14px;color:var(--pen);border-color:var(--pen)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:40px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.chip small{color:var(--mut);font-weight:500;margin-left:4px}
+.chip.on{border-color:var(--pen);background:var(--ps);color:var(--pen)}
 .go:disabled{opacity:.5;cursor:default}
 @media(min-width:601px) and (max-width:900px){.side{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 </style>
@@ -204,9 +221,11 @@ select{width:100%;min-height:48px;font-size:16px;padding:0 12px;border:1.5px sol
 </div>
 </section>
 <section class="panel">
-<h3>Current affairs by day</h3>
-<label for="wk" class="lab">Day</label>
+<h3>Current affairs</h3>
+<label for="wk" class="lab">Period</label>
 <select id="wk"></select>
+<span class="lab" style="margin-top:14px">Category</span>
+<div class="chips" id="cats" role="group" aria-label="Category"></div>
 <button class="sec go" id="b-ca">Start <span id="cac"></span></button>
 </section>
 </aside>
@@ -216,8 +235,8 @@ select{width:100%;min-height:48px;font-size:16px;padding:0 12px;border:1.5px sol
 <style>
 .topics{padding-block:24px 8px}
 .topics h2{font-size:30px;margin-bottom:14px}
-.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-@media(max-width:900px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+@media(max-width:600px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tile{display:grid;align-content:space-between;gap:10px;min-height:118px;padding:14px 16px;border:1.5px solid var(--line);border-radius:18px;background:var(--card);text-align:left;cursor:pointer;transition:border-color .15s}
 .tile:hover:not(:disabled){border-color:var(--rose)}
 .tile:disabled{opacity:.5;cursor:default}
@@ -230,6 +249,39 @@ select{width:100%;min-height:48px;font-size:16px;padding:0 12px;border:1.5px sol
 </style>
 <h2 id="th">Practise by topic</h2>
 <div class="tgrid" id="topics"></div>
+</section>
+
+<section class="wrap rev" id="rev" aria-labelledby="rh">
+<style>
+.rev{padding-block:32px 8px}
+.rhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;margin-bottom:14px}
+.rev h2{font-size:30px}
+.rhead p{margin:0;color:var(--mut);max-width:60ch}
+.rctl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) auto auto;gap:10px;align-items:center}
+.rctl input[type=search]{min-height:48px;font-size:16px;padding:0 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+.tog{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);font-weight:600;cursor:pointer;white-space:nowrap}
+.tog input{width:18px;height:18px;accent-color:var(--pen)}
+.rcount{margin:14px 0 8px;font-size:14px;color:var(--mut)}
+.rlist{margin:0;padding-left:28px;columns:2 380px;column-gap:40px}
+.rlist li{break-inside:avoid;margin-bottom:12px;padding-left:2px}
+.rlist li::marker{color:var(--rose);font-weight:700;font-size:14px}
+.rlist .ra{display:block;font-weight:700;color:var(--pen);transition:filter .2s}
+.rlist .rd{font-size:13px;color:var(--mut)}
+.rlist.hide .ra{filter:blur(6px);cursor:pointer;user-select:none}
+.rlist.hide li.show .ra{filter:none}
+.rempty{color:var(--mut)}
+@media(max-width:760px){.rctl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rctl input[type=search]{grid-column:1/-1;order:-1}.rctl select{grid-column:1/-1;order:-2}}
+@media print{.band,.exams,.cards,.main,.topics,.foot,.rctl,.rhead p,.rcount{display:none!important}body{background:#fff;color:#000;font-size:11pt}.rev{padding:0;max-width:none}.rev h2::after{content:attr(data-sub);display:block;font:500 13pt Barlow,sans-serif;margin-top:4px}.rlist{columns:2;column-gap:28px}.rlist .ra{filter:none!important;color:#000}.rlist li::marker{color:#000}}
+</style>
+<div class="rhead"><h2 id="rh" data-sub="">Quick revision</h2><p>Every question as a one-liner with its answer. Hide the answers to test yourself, or save the list as a PDF.</p></div>
+<div class="rctl">
+<select id="rsrc" aria-label="What to revise"></select>
+<input id="rq" type="search" placeholder="Search questions or answers" aria-label="Search questions or answers">
+<label class="tog"><input type="checkbox" id="rhide">Hide answers</label>
+<button class="sec" id="rprint">Save as PDF</button>
+</div>
+<p class="rcount" id="rcount"></p>
+<ol class="rlist" id="rlist"></ol>
 </section>
 
 <footer class="wrap foot">
@@ -247,163 +299,242 @@ select{width:100%;min-height:48px;font-size:16px;padding:0 12px;border:1.5px sol
 </footer>
 
 <script type="application/json" id="ca-data">[
-{"id":"2026-12-08","label":"28 Nov – 8 Dec 2026","qs":[
-{"id":"ca261208-01","x":"SBRM","d":"2026-12-04","q":"In its policy announced on 4 December 2026, the RBI's Monetary Policy Committee set the repo rate at:","o":["6.00%","5.75%","6.25%","5.50%"],"a":0,"e":"A 50 basis point hike from 5.50%, the second increase in a row as retail inflation rose. The MPC met from 2 to 4 December.","s":"https://www.thestatesman.com/business/rbi-monetary-policy-december-2026-repo-rate-raised-by-50-bps-to-6-gdp-forecast-upgraded-1503670520.html"},
-{"id":"ca261208-02","x":"BM","d":"2026-12-04","q":"In December 2026 the RBI revised its GDP growth forecast for FY 2026-27 to:","o":["7.5%","7.1%","7.9%","6.8%"],"a":0,"e":"Raised from 7.1% to 7.5%, even as the RBI tightened policy to fight inflation.","s":"https://www.thestatesman.com/business/rbi-monetary-policy-december-2026-repo-rate-raised-by-50-bps-to-6-gdp-forecast-upgraded-1503670520.html"},
-{"id":"ca261208-03","x":"SBR","d":"2026-12-04","q":"Who chaired the RBI Monetary Policy Committee meeting held from 2 to 4 December 2026?","o":["Sanjay Malhotra","Shaktikanta Das","Urjit Patel","Raghuram Rajan"],"a":0,"e":"The RBI Governor chairs the six-member MPC. This was the 5th bi-monthly meeting of FY27.","s":"https://affairscloud.com/current-affairs-6-7-december-2026/"},
-{"id":"ca261208-04","x":"SBRM","d":"2026-12-01","q":"According to MoSPI, India's real GDP growth in Q2 (July–September) of FY 2026-27 was:","o":["7.9%","7.4%","8.4%","6.9%"],"a":0,"e":"Real GDP grew 7.9%; nominal GDP grew 12.5% in the same quarter.","s":"https://currentaffairs.decodecivils.com/current-affairs/2026-12/"},
-{"id":"ca261208-05","x":"BM","d":"2026-12-01","q":"India's Index of Industrial Production (IIP) grew by how much in October 2026?","o":["13.2%","9.6%","4.1%","7.8%"],"a":0,"e":"13.2% was reported as the highest growth in the current IIP series.","s":"https://cracktarget.com/current-affairs-1-december-2026/"},
-{"id":"ca261208-06","x":"SBRM","d":"2026-12-01","q":"In UNDP's Human Development Report 2026, India ranks:","o":["127th of 193","130th of 193","134th of 193","120th of 193"],"a":0,"e":"India moved into the 'high' human development category for the first time. In the 2025 report it was 130th.","s":"https://business-standard.com/india-news/india-breaks-into-high-human-development-league-for-the-first-time-126120101256_1.html"},
-{"id":"ca261208-07","x":"SBRM","d":"2026-12-01","q":"India entered UNDP's 'high human development' category for the first time with an HDI value of:","o":["0.700","0.685","0.650","0.750"],"a":0,"e":"The high category starts at 0.700; very high starts at 0.800. India's HDI rose from 0.632 in 2015 to 0.700 in 2025.","s":"https://newsonair.gov.in/india-enters-high-human-development-category-for-first-time-with-its-human-development-index-rising-11-to-0-700/"},
-{"id":"ca261208-08","x":"SRBM","d":"2026-11-28","q":"India beat China 3–1 to win a record fourth Women's Asian Champions Trophy (hockey) in which city?","o":["Bhopal","Rajgir","Ranchi","Bhubaneswar"],"a":0,"e":"India came back from 0–1 down; Deepika scored twice. The 2024 edition was in Rajgir, Bihar.","s":"https://www.outlookindia.com/sports/hockey/india-vs-china-womens-asian-champions-trophy-2026-final-match-report"},
-{"id":"ca261208-09","x":"SBRM","d":"2026-12-01","q":"The 25th Council of Ministers meeting of the Indian Ocean Rim Association (IORA) was held in:","o":["New Delhi","Colombo","Perth","Durban"],"a":0,"e":"India hosted it and the meeting adopted the Delhi Communiqué.","s":"https://affairscloud.com/current-affairs-1-december-2026/"},
-{"id":"ca261208-10","x":"SBRM","d":"2026-12-01","q":"India chairs the Kimberley Process in 2026. The Kimberley Process certification scheme deals with:","o":["Conflict diamonds","Nuclear materials","Trade in endangered species","Plastic waste"],"a":0,"e":"It aims to stop rough diamonds from financing armed conflict. India opened its plenary in New Delhi.","s":"https://cracktarget.com/current-affairs-6-december-2026/"},
-{"id":"ca261208-11","x":"SR","d":"2026-12-01","q":"RAPP-8, which achieved first criticality, is a nuclear reactor unit in which state?","o":["Rajasthan","Tamil Nadu","Gujarat","Maharashtra"],"a":0,"e":"RAPP is the Rajasthan Atomic Power Project at Rawatbhata. Kudankulam is in Tamil Nadu, Kakrapar in Gujarat and Tarapur in Maharashtra.","s":"https://www.dsguruji.com/2026/12/today-current-affairs-1-december-2026.html"},
-{"id":"ca261208-12","x":"SBRM","d":"2026-12-01","q":"The Constitution (132nd Amendment) Bill, 2026, linked to delimitation, would raise the Lok Sabha's strength to as many as:","o":["850 seats","600 seats","750 seats","1,000 seats"],"a":0,"e":"The Lok Sabha has 543 elected seats now. The government links the expansion to implementing women's reservation.","s":"https://dronaiasacademy.com/current-affairs-1-december-2026/"},
-{"id":"ca261208-13","x":"SR","d":"2026-12-01","q":"India's first museum on the Chief Justices of India, 'Guardians of the Republic', was inaugurated in:","o":["Haryana","New Delhi","Uttar Pradesh","Maharashtra"],"a":0,"e":"It is the country's first museum dedicated to the CJIs.","s":"https://affairscloud.com/current-affairs-1-december-2026/"},
-{"id":"ca261208-14","x":"BM","d":"2026-12-08","q":"India and the European Union are scheduled to sign their free trade agreement in Brussels on:","o":["16–17 December 2026","9 December 2026","1 January 2027","26 January 2027"],"a":0,"e":"The signing is planned during the Prime Minister's visit to Brussels. India is also set to join the EU's Horizon Europe research programme.","s":"https://ramanacademy.in/daily-current-affairs/8-december-2026/"}
+{"id": "2026-12-08", "label": "28 Nov – 8 Dec 2026","qs":[
+{"id": "ca261208-01", "x": "SBRM", "d": "2026-12-04", "q": "In its policy announced on 4 December 2026, the RBI's Monetary Policy Committee set the repo rate at:", "o": ["6.00%", "5.75%", "6.25%", "5.50%"], "a": 0, "e": "A 50 basis point hike from 5.50%, the second increase in a row as retail inflation rose. The MPC met from 2 to 4 December.", "s": "https://www.thestatesman.com/business/rbi-monetary-policy-december-2026-repo-rate-raised-by-50-bps-to-6-gdp-forecast-upgraded-1503670520.html", "c": "eco"},
+{"id": "ca261208-02", "x": "BM", "d": "2026-12-04", "q": "In December 2026 the RBI revised its GDP growth forecast for FY 2026-27 to:", "o": ["7.5%", "7.1%", "7.9%", "6.8%"], "a": 0, "e": "Raised from 7.1% to 7.5%, even as the RBI tightened policy to fight inflation.", "s": "https://www.thestatesman.com/business/rbi-monetary-policy-december-2026-repo-rate-raised-by-50-bps-to-6-gdp-forecast-upgraded-1503670520.html", "c": "eco"},
+{"id": "ca261208-03", "x": "SBR", "d": "2026-12-04", "q": "Who chaired the RBI Monetary Policy Committee meeting held from 2 to 4 December 2026?", "o": ["Sanjay Malhotra", "Shaktikanta Das", "Urjit Patel", "Raghuram Rajan"], "a": 0, "e": "The RBI Governor chairs the six-member MPC. This was the 5th bi-monthly meeting of FY27.", "s": "https://affairscloud.com/current-affairs-6-7-december-2026/", "c": "eco"},
+{"id": "ca261208-04", "x": "SBRM", "d": "2026-12-01", "q": "According to MoSPI, India's real GDP growth in Q2 (July–September) of FY 2026-27 was:", "o": ["7.9%", "7.4%", "8.4%", "6.9%"], "a": 0, "e": "Real GDP grew 7.9%; nominal GDP grew 12.5% in the same quarter.", "s": "https://currentaffairs.decodecivils.com/current-affairs/2026-12/", "c": "eco"},
+{"id": "ca261208-05", "x": "BM", "d": "2026-12-01", "q": "India's Index of Industrial Production (IIP) grew by how much in October 2026?", "o": ["13.2%", "9.6%", "4.1%", "7.8%"], "a": 0, "e": "13.2% was reported as the highest growth in the current IIP series.", "s": "https://cracktarget.com/current-affairs-1-december-2026/", "c": "eco"},
+{"id": "ca261208-06", "x": "SBRM", "d": "2026-12-01", "q": "In UNDP's Human Development Report 2026, India ranks:", "o": ["127th of 193", "130th of 193", "134th of 193", "120th of 193"], "a": 0, "e": "India moved into the 'high' human development category for the first time. In the 2025 report it was 130th.", "s": "https://business-standard.com/india-news/india-breaks-into-high-human-development-league-for-the-first-time-126120101256_1.html", "c": "rep"},
+{"id": "ca261208-07", "x": "SBRM", "d": "2026-12-01", "q": "India entered UNDP's 'high human development' category for the first time with an HDI value of:", "o": ["0.700", "0.685", "0.650", "0.750"], "a": 0, "e": "The high category starts at 0.700; very high starts at 0.800. India's HDI rose from 0.632 in 2015 to 0.700 in 2025.", "s": "https://newsonair.gov.in/india-enters-high-human-development-category-for-first-time-with-its-human-development-index-rising-11-to-0-700/", "c": "rep"},
+{"id": "ca261208-08", "x": "SRBM", "d": "2026-11-28", "q": "India beat China 3–1 to win a record fourth Women's Asian Champions Trophy (hockey) in which city?", "o": ["Bhopal", "Rajgir", "Ranchi", "Bhubaneswar"], "a": 0, "e": "India came back from 0–1 down; Deepika scored twice. The 2024 edition was in Rajgir, Bihar.", "s": "https://www.outlookindia.com/sports/hockey/india-vs-china-womens-asian-champions-trophy-2026-final-match-report", "c": "sport"},
+{"id": "ca261208-09", "x": "SBRM", "d": "2026-12-01", "q": "The 25th Council of Ministers meeting of the Indian Ocean Rim Association (IORA) was held in:", "o": ["New Delhi", "Colombo", "Perth", "Durban"], "a": 0, "e": "India hosted it and the meeting adopted the Delhi Communiqué.", "s": "https://affairscloud.com/current-affairs-1-december-2026/", "c": "intl"},
+{"id": "ca261208-10", "x": "SBRM", "d": "2026-12-01", "q": "India chairs the Kimberley Process in 2026. The Kimberley Process certification scheme deals with:", "o": ["Conflict diamonds", "Nuclear materials", "Trade in endangered species", "Plastic waste"], "a": 0, "e": "It aims to stop rough diamonds from financing armed conflict. India opened its plenary in New Delhi.", "s": "https://cracktarget.com/current-affairs-6-december-2026/", "c": "intl"},
+{"id": "ca261208-11", "x": "SR", "d": "2026-12-01", "q": "RAPP-8, which achieved first criticality, is a nuclear reactor unit in which state?", "o": ["Rajasthan", "Tamil Nadu", "Gujarat", "Maharashtra"], "a": 0, "e": "RAPP is the Rajasthan Atomic Power Project at Rawatbhata. Kudankulam is in Tamil Nadu, Kakrapar in Gujarat and Tarapur in Maharashtra.", "s": "https://www.dsguruji.com/2026/12/today-current-affairs-1-december-2026.html", "c": "sci"},
+{"id": "ca261208-12", "x": "SBRM", "d": "2026-12-01", "q": "The Constitution (132nd Amendment) Bill, 2026, linked to delimitation, would raise the Lok Sabha's strength to as many as:", "o": ["850 seats", "600 seats", "750 seats", "1,000 seats"], "a": 0, "e": "The Lok Sabha has 543 elected seats now. The government links the expansion to implementing women's reservation.", "s": "https://dronaiasacademy.com/current-affairs-1-december-2026/", "c": "gov"},
+{"id": "ca261208-13", "x": "SR", "d": "2026-12-01", "q": "India's first museum on the Chief Justices of India, 'Guardians of the Republic', was inaugurated in:", "o": ["Haryana", "New Delhi", "Uttar Pradesh", "Maharashtra"], "a": 0, "e": "It is the country's first museum dedicated to the CJIs.", "s": "https://affairscloud.com/current-affairs-1-december-2026/", "c": "state"},
+{"id": "ca261208-14", "x": "BM", "d": "2026-12-08", "q": "India and the European Union are scheduled to sign their free trade agreement in Brussels on:", "o": ["16–17 December 2026", "9 December 2026", "1 January 2027", "26 January 2027"], "a": 0, "e": "The signing is planned during the Prime Minister's visit to Brussels. India is also set to join the EU's Horizon Europe research programme.", "s": "https://ramanacademy.in/daily-current-affairs/8-december-2026/", "c": "intl"}
 ]}
 ]</script>
 
 <script type="application/json" id="bank">[
-{"id":"his01","t":"his","x":"SR","q":"Who founded the Maurya Empire?","o":["Chandragupta Maurya","Ashoka","Bindusara","Bimbisara"],"a":0,"e":"Founded around 322 BCE with Chanakya's help. Ashoka was his grandson; Bimbisara was a Haryanka ruler."},
-{"id":"his02","t":"his","x":"SR","q":"The Battle of Plassey was fought in:","o":["1757","1764","1761","1857"],"a":0,"e":"Robert Clive defeated Siraj-ud-Daulah. The Battle of Buxar was in 1764."},
-{"id":"his03","t":"his","x":"SBR","q":"Who gave the call 'Do or Die' during the Quit India Movement?","o":["Mahatma Gandhi","Subhas Chandra Bose","Bal Gangadhar Tilak","Jawaharlal Nehru"],"a":0,"e":"Gandhi gave it at Gowalia Tank Maidan, Bombay, in August 1942."},
-{"id":"his04","t":"his","x":"SR","q":"The Indian National Congress was founded in:","o":["1885","1905","1857","1919"],"a":0,"e":"A.O. Hume helped found it. The first session was in Bombay, presided over by W.C. Bonnerjee."},
-{"id":"his05","t":"his","x":"SR","q":"The Jallianwala Bagh massacre took place in:","o":["1919","1920","1922","1916"],"a":0,"e":"13 April 1919 in Amritsar, under General Dyer."},
-{"id":"his06","t":"his","x":"SR","q":"Who was the first Governor-General of independent India?","o":["Lord Mountbatten","C. Rajagopalachari","Lord Wavell","Lord Linlithgow"],"a":0,"e":"Mountbatten served 1947–48. C. Rajagopalachari was the first and only Indian Governor-General."},
-{"id":"his07","t":"his","x":"SR","q":"Which Mughal emperor built the Buland Darwaza?","o":["Akbar","Shah Jahan","Jahangir","Humayun"],"a":0,"e":"Built at Fatehpur Sikri to mark Akbar's victory in Gujarat."},
-{"id":"his08","t":"his","x":"SR","q":"Lothal, the Harappan site known for its dockyard, is in present-day:","o":["Gujarat","Rajasthan","Haryana","Punjab"],"a":0,"e":"Kalibangan is in Rajasthan, Rakhigarhi in Haryana."},
-{"id":"his09","t":"his","x":"SR","q":"Who wrote 'Gita Rahasya'?","o":["Bal Gangadhar Tilak","Mahatma Gandhi","Aurobindo Ghosh","Swami Vivekananda"],"a":0,"e":"Tilak wrote it while imprisoned in Mandalay jail."},
-{"id":"his10","t":"his","x":"SR","q":"The Third Battle of Panipat (1761) was fought between the Marathas and:","o":["Ahmad Shah Abdali","Nadir Shah","Babur","Akbar"],"a":0,"e":"Abdali (Durrani) defeated the Marathas led by Sadashivrao Bhau."},
-{"id":"his11","t":"his","x":"SR","q":"Gandhi's Dandi March against the salt tax began in:","o":["1930","1920","1942","1928"],"a":0,"e":"It began on 12 March 1930 from Sabarmati Ashram."},
-{"id":"his12","t":"his","x":"SR","q":"Who founded the Arya Samaj?","o":["Swami Dayanand Saraswati","Raja Ram Mohan Roy","Swami Vivekananda","Keshab Chandra Sen"],"a":0,"e":"Founded in Bombay in 1875. Raja Ram Mohan Roy founded the Brahmo Samaj."},
-{"id":"his13","t":"his","x":"SR","q":"Which Delhi Sultan introduced token currency?","o":["Muhammad bin Tughlaq","Alauddin Khalji","Iltutmish","Firoz Shah Tughlaq"],"a":0,"e":"He issued copper and brass tokens valued like silver coins; the experiment failed due to forgery."},
-{"id":"his14","t":"his","x":"SR","q":"The Partition of Bengal (1905) was carried out under which Viceroy?","o":["Lord Curzon","Lord Minto","Lord Ripon","Lord Hardinge"],"a":0,"e":"It was annulled in 1911 under Lord Hardinge."},
-{"id":"his15","t":"his","x":"SR","q":"Who was the first woman President of the Indian National Congress?","o":["Annie Besant","Sarojini Naidu","Indira Gandhi","Vijaya Lakshmi Pandit"],"a":0,"e":"Annie Besant, Calcutta session 1917. Sarojini Naidu (1925) was the first Indian woman President."},
-{"id":"pol01","t":"pol","x":"SR","q":"Which Article of the Constitution abolishes untouchability?","o":["Article 17","Article 14","Article 21","Article 32"],"a":0,"e":"Article 14 is equality before law; 21 is life and personal liberty; 32 is constitutional remedies."},
-{"id":"pol02","t":"pol","x":"SR","q":"The Right to Constitutional Remedies is in Article:","o":["32","21","19","226"],"a":0,"e":"Ambedkar called it the 'heart and soul' of the Constitution. Article 226 gives writ powers to High Courts."},
-{"id":"pol03","t":"pol","x":"SR","q":"The Directive Principles of State Policy were borrowed from the Constitution of:","o":["Ireland","USA","UK","Canada"],"a":0,"e":"Fundamental Rights draw on the USA; the parliamentary system on the UK; a strong Centre on Canada."},
-{"id":"pol04","t":"pol","x":"SR","q":"The minimum age to be elected President of India is:","o":["35 years","30 years","25 years","40 years"],"a":0,"e":"Article 58. For the Rajya Sabha it is 30, for the Lok Sabha 25."},
-{"id":"pol05","t":"pol","x":"SR","q":"Who administers the oath of office to the President of India?","o":["Chief Justice of India","Vice-President","Prime Minister","Speaker of the Lok Sabha"],"a":0,"e":"In the CJI's absence, the senior-most Supreme Court judge does it."},
-{"id":"pol06","t":"pol","x":"SBR","q":"For how long can the Rajya Sabha hold a Money Bill?","o":["14 days","30 days","6 months","7 days"],"a":0,"e":"After 14 days it is deemed passed by both Houses. Money Bills start only in the Lok Sabha."},
-{"id":"pol07","t":"pol","x":"SR","q":"Fundamental Duties were added by which Constitutional Amendment?","o":["42nd","44th","73rd","86th"],"a":0,"e":"The 42nd Amendment (1976), on the Swaran Singh Committee's advice, added Article 51A."},
-{"id":"pol08","t":"pol","x":"SR","q":"Panchayati Raj institutions got constitutional status through the:","o":["73rd Amendment","74th Amendment","61st Amendment","52nd Amendment"],"a":0,"e":"The 74th Amendment covers urban local bodies; the 61st lowered voting age to 18; the 52nd is anti-defection."},
-{"id":"pol09","t":"pol","x":"SBR","q":"Who appoints the Comptroller and Auditor General of India?","o":["The President","The Prime Minister","Parliament","The Finance Minister"],"a":0,"e":"Under Article 148. The CAG can be removed only like a Supreme Court judge."},
-{"id":"pol10","t":"pol","x":"SR","q":"How many Schedules does the Indian Constitution have?","o":["12","8","10","14"],"a":0,"e":"It began with 8; the 9th, 10th, 11th and 12th were added by amendments."},
-{"id":"pol11","t":"pol","x":"SR","q":"Article 370, made inoperative in 2019, gave special status to:","o":["Jammu and Kashmir","Nagaland","Sikkim","Mizoram"],"a":0,"e":"Article 371A covers Nagaland, 371F Sikkim, 371G Mizoram."},
-{"id":"pol12","t":"pol","x":"SBRM","q":"The Finance Commission is constituted under Article:","o":["280","324","352","148"],"a":0,"e":"Article 324 is the Election Commission; 352 national emergency; 148 the CAG."},
-{"id":"pol13","t":"pol","x":"SBR","q":"A Financial Emergency can be declared under Article:","o":["360","352","356","365"],"a":0,"e":"It has never been declared. Article 356 is President's Rule in states."},
-{"id":"pol14","t":"pol","x":"SR","q":"Who is the ex-officio Chairman of the Rajya Sabha?","o":["Vice-President","President","Speaker","Prime Minister"],"a":0,"e":"The Vice-President presides over the Rajya Sabha; the Speaker presides over the Lok Sabha."},
-{"id":"pol15","t":"pol","x":"SR","q":"The words 'Socialist' and 'Secular' were added to the Preamble by the:","o":["42nd Amendment","44th Amendment","1st Amendment","24th Amendment"],"a":0,"e":"The 42nd Amendment (1976) also added 'Integrity'."},
-{"id":"geo01","t":"geo","x":"SR","q":"Which is the longest river of peninsular India?","o":["Godavari","Krishna","Kaveri","Mahanadi"],"a":0,"e":"About 1,465 km long, it is called the 'Dakshin Ganga'."},
-{"id":"geo02","t":"geo","x":"SR","q":"The Tropic of Cancer does NOT pass through which state?","o":["Odisha","Jharkhand","Mizoram","Tripura"],"a":0,"e":"It crosses eight states: Gujarat, Rajasthan, MP, Chhattisgarh, Jharkhand, West Bengal, Tripura and Mizoram."},
-{"id":"geo03","t":"geo","x":"SR","q":"Anamudi, the highest peak in South India, is in:","o":["Kerala","Tamil Nadu","Karnataka","Andhra Pradesh"],"a":0,"e":"It rises to about 2,695 m in the Anaimalai Hills."},
-{"id":"geo04","t":"geo","x":"SR","q":"Which strait separates India and Sri Lanka?","o":["Palk Strait","Strait of Malacca","Bab-el-Mandeb","Strait of Hormuz"],"a":0,"e":"Malacca lies between Malaysia and Sumatra; Hormuz between Iran and Oman."},
-{"id":"geo05","t":"geo","x":"SR","q":"Loktak Lake, known for its floating phumdis, is in:","o":["Manipur","Assam","Meghalaya","Mizoram"],"a":0,"e":"It holds Keibul Lamjao, the only floating national park in the world."},
-{"id":"geo06","t":"geo","x":"SR","q":"Black (regur) soil is best suited to growing:","o":["Cotton","Rice","Tea","Jute"],"a":0,"e":"It holds moisture well and is found mainly on the Deccan plateau."},
-{"id":"geo07","t":"geo","x":"SR","q":"Kaziranga National Park is famous for the:","o":["One-horned rhinoceros","Asiatic lion","Snow leopard","Red panda"],"a":0,"e":"It is in Assam and is a UNESCO World Heritage Site."},
-{"id":"geo08","t":"geo","x":"SBR","q":"Which is the largest state of India by area?","o":["Rajasthan","Madhya Pradesh","Maharashtra","Uttar Pradesh"],"a":0,"e":"Uttar Pradesh is the largest by population."},
-{"id":"geo09","t":"geo","x":"SR","q":"Which is the largest ocean?","o":["Pacific","Atlantic","Indian","Arctic"],"a":0,"e":"The Arctic is the smallest."},
-{"id":"geo10","t":"geo","x":"SR","q":"Gir National Park in Gujarat is the home of the:","o":["Asiatic lion","Bengal tiger","One-horned rhinoceros","Nilgiri tahr"],"a":0,"e":"It is the last natural range of the Asiatic lion."},
-{"id":"geo11","t":"geo","x":"SR","q":"Which line marks the boundary between India and China in the east?","o":["McMahon Line","Durand Line","Radcliffe Line","38th parallel"],"a":0,"e":"The Durand Line divides Afghanistan and Pakistan; the Radcliffe Line, India from Pakistan and Bangladesh."},
-{"id":"geo12","t":"geo","x":"SR","q":"Which state has the longest coastline in India?","o":["Gujarat","Andhra Pradesh","Tamil Nadu","Maharashtra"],"a":0,"e":"Gujarat's coast is the longest; Andhra Pradesh and Tamil Nadu follow."},
-{"id":"geo13","t":"geo","x":"SR","q":"Mawsynram, among the wettest places on Earth, is in:","o":["Meghalaya","Assam","Sikkim","Arunachal Pradesh"],"a":0,"e":"Nearby Cherrapunji (Sohra) is also in Meghalaya."},
-{"id":"geo14","t":"geo","x":"SBRM","q":"What is the capital of Australia?","o":["Canberra","Sydney","Melbourne","Perth"],"a":0,"e":"Sydney is the largest city; Canberra was built as a compromise capital."},
-{"id":"geo15","t":"geo","x":"SR","q":"Hirakud Dam is built on which river?","o":["Mahanadi","Godavari","Krishna","Sutlej"],"a":0,"e":"It is in Odisha. Bhakra Nangal is on the Sutlej."},
-{"id":"eco01","t":"eco","x":"SBRM","q":"The Reserve Bank of India was established in:","o":["1935","1947","1949","1969"],"a":0,"e":"Set up on 1 April 1935 under the RBI Act, 1934; nationalised in 1949."},
-{"id":"eco02","t":"eco","x":"SBR","q":"Where is the RBI's central office?","o":["Mumbai","New Delhi","Kolkata","Chennai"],"a":0,"e":"It moved from Kolkata to Mumbai in 1937."},
-{"id":"eco03","t":"eco","x":"B","q":"NABARD was set up in:","o":["1982","1969","1990","1975"],"a":0,"e":"Established on 12 July 1982 on the recommendation of the B. Sivaraman committee (CRAFICARD)."},
-{"id":"eco04","t":"eco","x":"SBR","q":"Which bank was earlier called the Imperial Bank of India?","o":["State Bank of India","Punjab National Bank","Bank of Baroda","Canara Bank"],"a":0,"e":"It became SBI in 1955."},
-{"id":"eco05","t":"eco","x":"BM","q":"Under the Cash Reserve Ratio (CRR), banks keep a share of deposits:","o":["With the RBI","As gold in their own vaults","With SEBI","With the Finance Ministry"],"a":0,"e":"CRR balances sit with the RBI. Under SLR, banks hold liquid assets like government securities themselves."},
-{"id":"eco06","t":"eco","x":"SBRM","q":"The repo rate is the rate at which:","o":["The RBI lends to commercial banks","Banks park surplus money with the RBI","Banks lend to each other overnight","The government borrows from the public"],"a":0,"e":"Short-term loans against government securities. Money banks park with the RBI earns the SDF or reverse repo rate."},
-{"id":"eco07","t":"eco","x":"BM","q":"SEBI received statutory powers in:","o":["1992","1988","1991","1995"],"a":0,"e":"Set up in 1988; became statutory under the SEBI Act, 1992."},
-{"id":"eco08","t":"eco","x":"SBRM","q":"GST was rolled out in India from:","o":["1 July 2017","1 April 2017","8 November 2016","1 April 2018"],"a":0,"e":"Enabled by the 101st Constitutional Amendment Act, 2016."},
-{"id":"eco09","t":"eco","x":"SBR","q":"Fourteen major banks were nationalised in:","o":["1969","1980","1955","1991"],"a":0,"e":"On 19 July 1969. Six more followed in 1980."},
-{"id":"eco10","t":"eco","x":"BM","q":"Banking sector reforms of 1991 are linked to which committee?","o":["Narasimham Committee","Kelkar Committee","Rangarajan Committee","Malhotra Committee"],"a":0,"e":"Chaired by M. Narasimham; a second committee followed in 1998. The Malhotra Committee (1993) was on insurance."},
-{"id":"eco11","t":"eco","x":"B","q":"In PM Mudra Yojana, MUDRA stands for:","o":["Micro Units Development and Refinance Agency","Micro Units Development and Regulatory Authority","Medium Units Development and Refinance Agency","Micro Units Deposit and Refinance Agency"],"a":0,"e":"Launched in April 2015 to fund small non-farm businesses."},
-{"id":"eco12","t":"eco","x":"SBRM","q":"India's financial year runs from:","o":["1 April to 31 March","1 January to 31 December","1 July to 30 June","1 October to 30 September"],"a":0,"e":"So FY 2026-27 (FY27) is April 2026 to March 2027."},
-{"id":"eco13","t":"eco","x":"BM","q":"Which body releases India's official GDP estimates?","o":["National Statistics Office (MoSPI)","Reserve Bank of India","NITI Aayog","Ministry of Finance"],"a":0,"e":"The NSO works under the Ministry of Statistics and Programme Implementation."},
-{"id":"eco14","t":"eco","x":"SBRM","q":"NITI Aayog replaced the:","o":["Planning Commission","Finance Commission","National Development Council","Inter-State Council"],"a":0,"e":"From 1 January 2015. The Prime Minister is its Chairperson."},
-{"id":"eco15","t":"eco","x":"BM","q":"Which entity is India's 'bad bank' for taking over stressed loans?","o":["NARCL","NaBFID","SIDBI","IIFCL"],"a":0,"e":"National Asset Reconstruction Company Ltd, set up in 2021. NaBFID funds infrastructure."},
-{"id":"eco16","t":"eco","x":"BM","q":"One basis point equals:","o":["0.01%","0.1%","1%","0.001%"],"a":0,"e":"So a 50 basis point hike adds half a percentage point."},
-{"id":"eco17","t":"eco","x":"BM","q":"The Asian Development Bank is headquartered in:","o":["Manila","Tokyo","Beijing","Singapore"],"a":0,"e":"AIIB is in Beijing; the New Development Bank (BRICS) is in Shanghai."},
-{"id":"eco18","t":"eco","x":"B","q":"Payments banks in India are NOT allowed to:","o":["Give loans","Accept deposits","Issue debit cards","Handle remittances"],"a":0,"e":"They cannot lend or issue credit cards, and deposits per customer are capped."},
-{"id":"eco19","t":"eco","x":"BM","q":"The World Bank and IMF came out of the:","o":["Bretton Woods Conference, 1944","Paris Peace Conference, 1919","San Francisco Conference, 1945","Geneva Conference, 1947"],"a":0,"e":"Held in New Hampshire, USA. The San Francisco Conference founded the UN."},
-{"id":"eco20","t":"eco","x":"SBR","q":"Who signs the ₹1 note?","o":["Finance Secretary","RBI Governor","Finance Minister","President"],"a":0,"e":"₹1 notes are issued by the Government of India; all other notes carry the RBI Governor's signature."},
-{"id":"sci01","t":"sci","x":"SR","q":"The SI unit of electrical resistance is the:","o":["Ohm","Volt","Ampere","Watt"],"a":0,"e":"Ohm's law: V = IR."},
-{"id":"sci02","t":"sci","x":"SR","q":"Lack of vitamin C causes:","o":["Scurvy","Rickets","Beriberi","Night blindness"],"a":0,"e":"Rickets: vitamin D. Beriberi: B1. Night blindness: vitamin A."},
-{"id":"sci03","t":"sci","x":"SR","q":"The chemical formula of common salt is:","o":["NaCl","KCl","NaHCO₃","Na₂CO₃"],"a":0,"e":"NaHCO₃ is baking soda; Na₂CO₃ is washing soda."},
-{"id":"sci04","t":"sci","x":"SR","q":"Which organelle is called the powerhouse of the cell?","o":["Mitochondria","Ribosome","Nucleus","Golgi body"],"a":0,"e":"It makes ATP through cellular respiration."},
-{"id":"sci05","t":"sci","x":"SR","q":"The speed of light in a vacuum is about:","o":["3 × 10⁸ m/s","3 × 10⁶ m/s","3 × 10⁵ m/s","3 × 10¹⁰ m/s"],"a":0,"e":"About 3 lakh km per second."},
-{"id":"sci06","t":"sci","x":"SR","q":"Which gas makes up most of Earth's atmosphere?","o":["Nitrogen","Oxygen","Argon","Carbon dioxide"],"a":0,"e":"Nitrogen is about 78%, oxygen about 21%."},
-{"id":"sci07","t":"sci","x":"SR","q":"The pH of pure water at 25°C is:","o":["7","0","14","1"],"a":0,"e":"Below 7 is acidic, above 7 basic."},
-{"id":"sci08","t":"sci","x":"SR","q":"Insulin is made by the:","o":["Pancreas","Liver","Thyroid","Kidney"],"a":0,"e":"Beta cells in the islets of Langerhans."},
-{"id":"sci09","t":"sci","x":"SR","q":"The hardest natural substance is:","o":["Diamond","Graphite","Quartz","Iron"],"a":0,"e":"Both diamond and graphite are carbon; graphite is soft."},
-{"id":"sci10","t":"sci","x":"SR","q":"Which planet is called the Red Planet?","o":["Mars","Jupiter","Venus","Mercury"],"a":0,"e":"Iron oxide on its surface gives the colour."},
-{"id":"sci11","t":"sci","x":"SR","q":"The SI unit of force is the:","o":["Newton","Joule","Pascal","Watt"],"a":0,"e":"Joule is energy, pascal pressure, watt power."},
-{"id":"sci12","t":"sci","x":"SR","q":"Which blood group is the universal donor?","o":["O negative","AB positive","A positive","B negative"],"a":0,"e":"AB positive is the universal recipient."},
-{"id":"sci13","t":"sci","x":"SR","q":"Bronze is an alloy of:","o":["Copper and tin","Copper and zinc","Iron and carbon","Aluminium and copper"],"a":0,"e":"Copper and zinc make brass; iron and carbon make steel."},
-{"id":"sci14","t":"sci","x":"SR","q":"Who gave the laws of planetary motion?","o":["Johannes Kepler","Galileo Galilei","Isaac Newton","Nicolaus Copernicus"],"a":0,"e":"Kepler's three laws describe elliptical orbits."},
-{"id":"sci15","t":"sci","x":"SR","q":"The smallest bone in the human body is the:","o":["Stapes","Femur","Incus","Malleus"],"a":0,"e":"It is in the middle ear. The femur is the longest."},
-{"id":"sci16","t":"sci","x":"SR","q":"Which isotope is used in carbon dating?","o":["Carbon-14","Carbon-12","Carbon-13","Uranium-235"],"a":0,"e":"Its half-life is about 5,730 years."},
-{"id":"gk01","t":"gk","x":"SBRM","q":"The currency of Japan is the:","o":["Yen","Won","Yuan","Ringgit"],"a":0,"e":"Won: South Korea. Yuan: China. Ringgit: Malaysia."},
-{"id":"gk02","t":"gk","x":"SBM","q":"The International Monetary Fund is headquartered in:","o":["Washington, D.C.","Geneva","New York","Paris"],"a":0,"e":"The World Bank is also in Washington, D.C."},
-{"id":"gk03","t":"gk","x":"SR","q":"Kuchipudi is a classical dance of:","o":["Andhra Pradesh","Kerala","Tamil Nadu","Odisha"],"a":0,"e":"Kerala: Kathakali and Mohiniyattam. Tamil Nadu: Bharatanatyam. Odisha: Odissi."},
-{"id":"gk04","t":"gk","x":"SR","q":"National Sports Day in India is on:","o":["29 August","15 January","2 October","14 November"],"a":0,"e":"It marks the birth anniversary of hockey great Major Dhyan Chand."},
-{"id":"gk05","t":"gk","x":"SR","q":"Who wrote 'The Discovery of India'?","o":["Jawaharlal Nehru","Mahatma Gandhi","Rabindranath Tagore","Maulana Azad"],"a":0,"e":"Written in Ahmednagar Fort prison, 1942–46."},
-{"id":"gk06","t":"gk","x":"SR","q":"The Durand Cup is associated with:","o":["Football","Hockey","Cricket","Golf"],"a":0,"e":"First held in 1888, it is among the oldest football tournaments in the world."},
-{"id":"gk07","t":"gk","x":"SR","q":"Who wrote 'Gitanjali', which won the Nobel Prize in Literature?","o":["Rabindranath Tagore","Bankim Chandra Chatterjee","Sarojini Naidu","Premchand"],"a":0,"e":"Tagore won in 1913, the first non-European laureate in literature."},
-{"id":"gk08","t":"gk","x":"SBR","q":"The currency of Bangladesh is the:","o":["Taka","Rupee","Ngultrum","Kyat"],"a":0,"e":"Ngultrum: Bhutan. Kyat: Myanmar."},
-{"id":"gk09","t":"gk","x":"SBRM","q":"World Environment Day is observed on:","o":["5 June","22 April","21 March","16 September"],"a":0,"e":"22 April is Earth Day; 16 September is World Ozone Day."},
-{"id":"gk10","t":"gk","x":"SR","q":"The Bharat Ratna was first awarded in:","o":["1954","1950","1947","1962"],"a":0,"e":"First recipients: C. Rajagopalachari, S. Radhakrishnan and C.V. Raman."},
-{"id":"gk11","t":"gk","x":"SBM","q":"The World Health Organization is headquartered in:","o":["Geneva","New York","Paris","Vienna"],"a":0,"e":"UNESCO is in Paris; the IAEA is in Vienna."},
-{"id":"gk12","t":"gk","x":"SR","q":"ISRO's Satish Dhawan Space Centre is at:","o":["Sriharikota","Thumba","Bengaluru","Ahmedabad"],"a":0,"e":"Sriharikota is in Andhra Pradesh. Thumba hosts the first rocket launch station."},
-{"id":"gk13","t":"gk","x":"SR","q":"Bihu is the main festival of:","o":["Assam","Bihar","Punjab","Kerala"],"a":0,"e":"Bohag (Rongali) Bihu marks the Assamese new year."},
-{"id":"gk14","t":"gk","x":"SBRM","q":"What is the capital of Canada?","o":["Ottawa","Toronto","Vancouver","Montreal"],"a":0,"e":"Toronto is the largest city."},
-{"id":"gk15","t":"gk","x":"SR","q":"India's highest wartime gallantry award is the:","o":["Param Vir Chakra","Ashoka Chakra","Maha Vir Chakra","Kirti Chakra"],"a":0,"e":"The Ashoka Chakra is the highest peacetime gallantry award."},
-{"id":"gk16","t":"gk","x":"SR","q":"The Thomas Cup is associated with:","o":["Badminton","Tennis","Table tennis","Squash"],"a":0,"e":"India won the Thomas Cup for the first time in 2022. The Uber Cup is the women's event."},
-{"id":"gk17","t":"gk","x":"SBM","q":"SAARC's secretariat is in:","o":["Kathmandu","New Delhi","Dhaka","Colombo"],"a":0,"e":"SAARC was founded in Dhaka in 1985."},
-{"id":"gk18","t":"gk","x":"SR","q":"Which country is called the Land of the Rising Sun?","o":["Japan","China","South Korea","Thailand"],"a":0,"e":"'Nihon' roughly means 'origin of the sun'."},
-{"id":"biz01","t":"biz","x":"M","q":"Infosys was founded in 1981 in which city?","o":["Pune","Bengaluru","Mysuru","Hyderabad"],"a":0,"e":"N.R. Narayana Murthy and six others started it in Pune; it later moved to Bengaluru."},
-{"id":"biz02","t":"biz","x":"M","q":"Tata Steel (then TISCO) was set up in 1907 at:","o":["Sakchi (Jamshedpur)","Mumbai","Kolkata","Rourkela"],"a":0,"e":"Jamsetji Tata conceived it and Dorabji Tata set it up. Rourkela is a SAIL plant."},
-{"id":"biz03","t":"biz","x":"M","q":"Instagram is owned by:","o":["Meta Platforms","Alphabet","Microsoft","ByteDance"],"a":0,"e":"Facebook (now Meta) bought it in 2012. ByteDance owns TikTok."},
-{"id":"biz04","t":"biz","x":"M","q":"LinkedIn is owned by:","o":["Microsoft","Meta Platforms","Alphabet","Oracle"],"a":0,"e":"Microsoft bought it in 2016 for about $26 billion."},
-{"id":"biz05","t":"biz","x":"BM","q":"The Amul brand is owned by:","o":["Gujarat Cooperative Milk Marketing Federation","National Dairy Development Board","Mother Dairy","Nestlé India"],"a":0,"e":"GCMMF is based in Anand, Gujarat."},
-{"id":"biz06","t":"biz","x":"M","q":"Flipkart is majority-owned by:","o":["Walmart","Amazon","SoftBank","Alibaba"],"a":0,"e":"Walmart bought a majority stake in 2018."},
-{"id":"biz07","t":"biz","x":"BM","q":"NIFTY 50 is the benchmark index of the:","o":["National Stock Exchange","Bombay Stock Exchange","MCX","NCDEX"],"a":0,"e":"The BSE's benchmark is the Sensex."},
-{"id":"biz08","t":"biz","x":"BM","q":"How many companies make up the Sensex?","o":["30","50","100","500"],"a":0,"e":"NIFTY 50 has 50 companies."},
-{"id":"biz09","t":"biz","x":"M","q":"'Just Do It' is the tagline of:","o":["Nike","Adidas","Puma","Reebok"],"a":0,"e":"Used since 1988."},
-{"id":"biz10","t":"biz","x":"M","q":"Who founded the brokerage Zerodha?","o":["Nithin Kamath","Bhavish Aggarwal","Kunal Shah","Deepinder Goyal"],"a":0,"e":"With his brother Nikhil, in 2010. Aggarwal founded Ola, Shah CRED, Goyal Zomato."},
-{"id":"biz11","t":"biz","x":"M","q":"Zomato Ltd renamed itself in 2025 as:","o":["Eternal Ltd","Blinkit Ltd","Hyperpure Ltd","Zomato Global Ltd"],"a":0,"e":"Eternal is the parent of Zomato, Blinkit, District and Hyperpure."},
-{"id":"biz12","t":"biz","x":"M","q":"Hindustan Unilever's parent, Unilever, is headquartered in:","o":["United Kingdom","United States","Switzerland","Germany"],"a":0,"e":"Unilever is based in London."},
-{"id":"biz13","t":"biz","x":"M","q":"Which company is nicknamed 'Big Blue'?","o":["IBM","Intel","Microsoft","HP"],"a":0,"e":"From its blue logo and corporate style."},
-{"id":"biz14","t":"biz","x":"BM","q":"Who founded Reliance Industries?","o":["Dhirubhai Ambani","Mukesh Ambani","G.D. Birla","Jamsetji Tata"],"a":0,"e":"Dhirubhai started it as a textile and yarn trading business."},
-{"id":"biz15","t":"biz","x":"M","q":"Taj Hotels are run by Indian Hotels Company Ltd, part of the:","o":["Tata Group","ITC Group","Oberoi Group","Adani Group"],"a":0,"e":"The Taj Mahal Palace in Mumbai opened in 1903."},
-{"id":"biz16","t":"biz","x":"M","q":"Lijjat Papad is a well-known cooperative run by:","o":["Women","Farmers","Fishermen","Weavers"],"a":0,"e":"Shri Mahila Griha Udyog Lijjat Papad began in Mumbai in 1959."}
+{"id": "art01", "t": "art", "x": "SBR", "q": "Kathakali is a classical dance form of:", "o": ["Kerala", "Karnataka", "Tamil Nadu", "Odisha"], "a": 0, "e": "Known for elaborate make-up and costumes. Mohiniyattam is also from Kerala."},
+{"id": "art02", "t": "art", "x": "SBR", "q": "Odissi is a classical dance that originated in:", "o": ["Odisha", "West Bengal", "Assam", "Manipur"], "a": 0, "e": "One of India's oldest surviving dance forms, linked to temple traditions."},
+{"id": "art03", "t": "art", "x": "SBR", "q": "Sattriya, recognised as a classical dance in 2000, belongs to:", "o": ["Assam", "Manipur", "Tripura", "Odisha"], "a": 0, "e": "It grew out of the Vaishnava monasteries (sattras) founded by Srimanta Sankardev."},
+{"id": "art04", "t": "art", "x": "SBR", "q": "Madhubani painting is associated with which state?", "o": ["Bihar", "Rajasthan", "Odisha", "Gujarat"], "a": 0, "e": "It comes from the Mithila region of Bihar."},
+{"id": "art05", "t": "art", "x": "SBR", "q": "Warli painting is a tribal art form of:", "o": ["Maharashtra", "Madhya Pradesh", "Chhattisgarh", "Jharkhand"], "a": 0, "e": "Made with simple white geometric figures on a mud background."},
+{"id": "art06", "t": "art", "x": "SBR", "q": "Pongal is a harvest festival mainly celebrated in:", "o": ["Tamil Nadu", "Kerala", "Punjab", "Assam"], "a": 0, "e": "Onam is Kerala's harvest festival; Lohri is celebrated in Punjab."},
+{"id": "art07", "t": "art", "x": "SBR", "q": "The Hornbill Festival is held every December in:", "o": ["Nagaland", "Manipur", "Arunachal Pradesh", "Mizoram"], "a": 0, "e": "Named after the hornbill bird, it showcases the culture of Naga tribes."},
+{"id": "art08", "t": "art", "x": "SBR", "q": "Kalaripayattu is a traditional martial art of:", "o": ["Kerala", "Manipur", "Punjab", "Karnataka"], "a": 0, "e": "Thang-ta comes from Manipur and Gatka from Punjab."},
+{"id": "art09", "t": "art", "x": "SBR", "q": "The Sun Temple at Konark is located in:", "o": ["Odisha", "Gujarat", "Madhya Pradesh", "Andhra Pradesh"], "a": 0, "e": "Built in the 13th century by King Narasimhadeva I of the Eastern Ganga dynasty. Modhera, Gujarat, has another Sun Temple."},
+{"id": "art10", "t": "art", "x": "SBR", "q": "The Ajanta Caves, famous for Buddhist murals, are in:", "o": ["Maharashtra", "Madhya Pradesh", "Karnataka", "Odisha"], "a": 0, "e": "The Ellora Caves are also in Maharashtra; both are UNESCO World Heritage Sites."},
+{"id": "art11", "t": "art", "x": "SBR", "q": "Yakshagana is a traditional theatre form of:", "o": ["Karnataka", "Kerala", "Andhra Pradesh", "Goa"], "a": 0, "e": "It combines dance, music, dialogue and colourful costumes."},
+{"id": "book01", "t": "book", "x": "SBRM", "q": "'Wings of Fire' is the autobiography of:", "o": ["A.P.J. Abdul Kalam", "Vikram Sarabhai", "Homi J. Bhabha", "C.V. Raman"], "a": 0, "e": "Written with Arun Tiwari and published in 1999."},
+{"id": "book02", "t": "book", "x": "SBRM", "q": "Who wrote the Hindi novel 'Godan'?", "o": ["Premchand", "Jaishankar Prasad", "Harivansh Rai Bachchan", "Mahadevi Varma"], "a": 0, "e": "Published in 1936, it is Premchand's last completed novel."},
+{"id": "book03", "t": "book", "x": "SBRM", "q": "'The Story of My Experiments with Truth' is the autobiography of:", "o": ["Mahatma Gandhi", "Jawaharlal Nehru", "Bal Gangadhar Tilak", "Sardar Patel"], "a": 0, "e": "Originally written in Gujarati."},
+{"id": "book04", "t": "book", "x": "SBRM", "q": "The 'Arthashastra' is attributed to:", "o": ["Kautilya", "Kalidasa", "Banabhatta", "Megasthenes"], "a": 0, "e": "Kautilya (Chanakya) was an adviser to Chandragupta Maurya. Megasthenes wrote 'Indica'."},
+{"id": "book05", "t": "book", "x": "SBRM", "q": "Who wrote 'Abhijnanashakuntalam'?", "o": ["Kalidasa", "Bhasa", "Banabhatta", "Tulsidas"], "a": 0, "e": "A Sanskrit play based on the story of Shakuntala and Dushyanta."},
+{"id": "book06", "t": "book", "x": "SBRM", "q": "'Anandamath', which contains 'Vande Mataram', was written by:", "o": ["Bankim Chandra Chattopadhyay", "Rabindranath Tagore", "Sarat Chandra Chattopadhyay", "Muhammad Iqbal"], "a": 0, "e": "Published in 1882. Tagore wrote 'Jana Gana Mana'."},
+{"id": "book07", "t": "book", "x": "SBRM", "q": "'The God of Small Things', winner of the 1997 Booker Prize, was written by:", "o": ["Arundhati Roy", "Kiran Desai", "Jhumpa Lahiri", "Anita Desai"], "a": 0, "e": "Kiran Desai won the Booker in 2006 for 'The Inheritance of Loss'."},
+{"id": "book08", "t": "book", "x": "SBRM", "q": "'Malgudi Days' was written by:", "o": ["R.K. Narayan", "Ruskin Bond", "Mulk Raj Anand", "Vikram Seth"], "a": 0, "e": "Malgudi is a fictional South Indian town used in many of his stories."},
+{"id": "book09", "t": "book", "x": "SBRM", "q": "'Ramcharitmanas' was written by:", "o": ["Tulsidas", "Surdas", "Kabir", "Valmiki"], "a": 0, "e": "Written in Awadhi in the 16th century. Valmiki composed the Sanskrit 'Ramayana'."},
+{"id": "book10", "t": "book", "x": "SBRM", "q": "'India Wins Freedom' is the autobiography of:", "o": ["Maulana Abul Kalam Azad", "Rajendra Prasad", "Sardar Patel", "Subhas Chandra Bose"], "a": 0, "e": "Azad was India's first Education Minister."},
+{"id": "book11", "t": "book", "x": "SBRM", "q": "Who wrote 'Midnight's Children', winner of the 1981 Booker Prize?", "o": ["Salman Rushdie", "V.S. Naipaul", "Amitav Ghosh", "Vikram Seth"], "a": 0, "e": "It later won the 'Booker of Bookers' in 1993."},
+{"id": "days01", "t": "days", "x": "SBR", "q": "National Youth Day (12 January) marks the birth anniversary of:", "o": ["Swami Vivekananda", "Subhas Chandra Bose", "Bhagat Singh", "Mahatma Gandhi"], "a": 0, "e": "Bose's birth anniversary, 23 January, is observed as Parakram Diwas."},
+{"id": "days02", "t": "days", "x": "SBR", "q": "International Women's Day is observed on:", "o": ["8 March", "8 April", "5 September", "10 December"], "a": 0, "e": "5 September is Teachers' Day in India; 10 December is Human Rights Day."},
+{"id": "days03", "t": "days", "x": "SBR", "q": "Teachers' Day in India (5 September) marks the birth anniversary of:", "o": ["Dr S. Radhakrishnan", "Dr Zakir Husain", "Dr Rajendra Prasad", "Dr A.P.J. Abdul Kalam"], "a": 0, "e": "Radhakrishnan was India's first Vice-President and second President."},
+{"id": "days04", "t": "days", "x": "SBR", "q": "World Health Day is observed on:", "o": ["7 April", "1 December", "5 June", "21 June"], "a": 0, "e": "It marks the WHO's founding in 1948. 1 December is World AIDS Day."},
+{"id": "days05", "t": "days", "x": "SBR", "q": "The International Day of Yoga is observed on:", "o": ["21 June", "21 March", "22 April", "2 October"], "a": 0, "e": "First observed in 2015 after the UN General Assembly adopted it in 2014."},
+{"id": "days06", "t": "days", "x": "SBR", "q": "National Science Day (28 February) commemorates the discovery of the:", "o": ["Raman effect", "Bose–Einstein statistics", "Saha equation", "Chandrasekhar limit"], "a": 0, "e": "C.V. Raman announced the effect on 28 February 1928."},
+{"id": "days07", "t": "days", "x": "SBR", "q": "Human Rights Day is observed on:", "o": ["10 December", "1 December", "24 October", "26 November"], "a": 0, "e": "It marks the adoption of the Universal Declaration of Human Rights in 1948. 24 October is UN Day."},
+{"id": "days08", "t": "days", "x": "SBR", "q": "Constitution Day (Samvidhan Divas) in India is observed on:", "o": ["26 November", "26 January", "15 August", "2 October"], "a": 0, "e": "The Constituent Assembly adopted the Constitution on 26 November 1949; it came into force on 26 January 1950."},
+{"id": "days09", "t": "days", "x": "SBR", "q": "National Voters' Day is observed on:", "o": ["25 January", "26 January", "24 January", "30 January"], "a": 0, "e": "It marks the founding of the Election Commission on 25 January 1950. 24 January is National Girl Child Day."},
+{"id": "days10", "t": "days", "x": "SBR", "q": "World Wildlife Day is observed on:", "o": ["3 March", "5 June", "22 May", "4 October"], "a": 0, "e": "22 May is International Day for Biological Diversity."},
+{"id": "days11", "t": "days", "x": "SBR", "q": "National Farmers' Day (Kisan Diwas), 23 December, marks the birth anniversary of:", "o": ["Chaudhary Charan Singh", "Lal Bahadur Shastri", "M.S. Swaminathan", "Sardar Patel"], "a": 0, "e": "Charan Singh was India's fifth Prime Minister and a champion of farmers."},
+{"id": "award01", "t": "award", "x": "SBRM", "q": "The Dadasaheb Phalke Award is India's highest award in:", "o": ["Cinema", "Literature", "Music", "Sports"], "a": 0, "e": "First given in 1969, to actress Devika Rani."},
+{"id": "award02", "t": "award", "x": "SBRM", "q": "The Jnanpith Award is given for outstanding contribution to:", "o": ["Literature", "Cinema", "Science", "Social work"], "a": 0, "e": "First given in 1965 to Malayalam poet G. Sankara Kurup."},
+{"id": "award03", "t": "award", "x": "SBRM", "q": "C.V. Raman won the Nobel Prize in Physics in:", "o": ["1930", "1913", "1928", "1950"], "a": 0, "e": "For the Raman effect. Tagore's Nobel (Literature) was in 1913."},
+{"id": "award04", "t": "award", "x": "SBRM", "q": "The Ramon Magsaysay Award is given by a foundation based in:", "o": ["The Philippines", "Sweden", "Norway", "Japan"], "a": 0, "e": "Often called Asia's Nobel Prize, it is named after a former Philippine President."},
+{"id": "award05", "t": "award", "x": "SBRM", "q": "India's highest sporting honour is the:", "o": ["Major Dhyan Chand Khel Ratna Award", "Arjuna Award", "Dronacharya Award", "Padma Shri"], "a": 0, "e": "It was renamed from the Rajiv Gandhi Khel Ratna in 2021."},
+{"id": "award06", "t": "award", "x": "SBRM", "q": "The Dronacharya Award is given to outstanding:", "o": ["Sports coaches", "Athletes", "Sports journalists", "Sports administrators"], "a": 0, "e": "The Arjuna Award recognises sportspersons."},
+{"id": "award07", "t": "award", "x": "SBRM", "q": "The Pulitzer Prize is mainly awarded for:", "o": ["Journalism and literature", "Peace", "Physics", "Cinema"], "a": 0, "e": "Administered by Columbia University in the USA."},
+{"id": "award08", "t": "award", "x": "SBRM", "q": "The Padma awards are announced every year on the eve of:", "o": ["Republic Day", "Independence Day", "Gandhi Jayanti", "Teachers' Day"], "a": 0, "e": "The three tiers are Padma Vibhushan, Padma Bhushan and Padma Shri."},
+{"id": "award09", "t": "award", "x": "SBRM", "q": "Who was the first woman to receive the Bharat Ratna?", "o": ["Indira Gandhi", "Mother Teresa", "Lata Mangeshkar", "Sarojini Naidu"], "a": 0, "e": "Indira Gandhi received it in 1971; Mother Teresa in 1980."},
+{"id": "award10", "t": "award", "x": "SBRM", "q": "The Nobel Peace Prize is presented in:", "o": ["Oslo", "Stockholm", "Geneva", "Copenhagen"], "a": 0, "e": "The other Nobel Prizes are presented in Stockholm."},
+{"id": "sport01", "t": "sport", "x": "SBRM", "q": "The Ranji Trophy is associated with:", "o": ["Cricket", "Football", "Hockey", "Badminton"], "a": 0, "e": "India's main domestic first-class cricket tournament, named after K.S. Ranjitsinhji."},
+{"id": "sport02", "t": "sport", "x": "SBRM", "q": "The Santosh Trophy is associated with:", "o": ["Football", "Cricket", "Hockey", "Volleyball"], "a": 0, "e": "It is the national football championship for state teams."},
+{"id": "sport03", "t": "sport", "x": "SBRM", "q": "How many players does each team field in a field hockey match?", "o": ["11", "9", "7", "6"], "a": 0, "e": "Same as football and cricket."},
+{"id": "sport04", "t": "sport", "x": "SBRM", "q": "The term 'checkmate' is used in:", "o": ["Chess", "Bridge", "Billiards", "Golf"], "a": 0, "e": "It ends the game when the king is trapped."},
+{"id": "sport05", "t": "sport", "x": "SBRM", "q": "Who won India's first individual Olympic gold medal?", "o": ["Abhinav Bindra", "Neeraj Chopra", "Rajyavardhan Singh Rathore", "Leander Paes"], "a": 0, "e": "Bindra won the 10m air rifle at Beijing 2008."},
+{"id": "sport06", "t": "sport", "x": "SBRM", "q": "Neeraj Chopra won Olympic gold at Tokyo 2020 in:", "o": ["Javelin throw", "Shot put", "Discus throw", "Hammer throw"], "a": 0, "e": "India's first Olympic gold in athletics."},
+{"id": "sport07", "t": "sport", "x": "SBRM", "q": "The Wimbledon tennis championship is played on:", "o": ["Grass courts", "Clay courts", "Hard courts", "Carpet courts"], "a": 0, "e": "The French Open is played on clay."},
+{"id": "sport08", "t": "sport", "x": "SBRM", "q": "Which country won the 2022 FIFA World Cup in Qatar?", "o": ["Argentina", "France", "Brazil", "Croatia"], "a": 0, "e": "Argentina beat France on penalties in the final."},
+{"id": "sport09", "t": "sport", "x": "SBRM", "q": "The Davis Cup is associated with:", "o": ["Tennis", "Golf", "Badminton", "Table tennis"], "a": 0, "e": "It is the premier international team event in men's tennis."},
+{"id": "sport10", "t": "sport", "x": "SBRM", "q": "Which city will host the 2028 Summer Olympics?", "o": ["Los Angeles", "Paris", "Brisbane", "Tokyo"], "a": 0, "e": "Paris hosted in 2024; Brisbane will host in 2032."},
+{"id": "org01", "t": "org", "x": "SBRM", "q": "UNESCO is headquartered in:", "o": ["Paris", "Geneva", "Rome", "New York"], "a": 0, "e": "It promotes education, science and culture, and lists World Heritage Sites."},
+{"id": "org02", "t": "org", "x": "SBRM", "q": "The Food and Agriculture Organization (FAO) is headquartered in:", "o": ["Rome", "Geneva", "Paris", "Vienna"], "a": 0, "e": "The World Food Programme is also based in Rome."},
+{"id": "org03", "t": "org", "x": "SBRM", "q": "The World Trade Organization (WTO) is headquartered in:", "o": ["Geneva", "Washington, D.C.", "Brussels", "Paris"], "a": 0, "e": "It replaced GATT in 1995."},
+{"id": "org04", "t": "org", "x": "SBRM", "q": "The ASEAN Secretariat is located in:", "o": ["Jakarta", "Bangkok", "Singapore", "Manila"], "a": 0, "e": "ASEAN was founded in Bangkok in 1967."},
+{"id": "org05", "t": "org", "x": "SBRM", "q": "OPEC is headquartered in:", "o": ["Vienna", "Riyadh", "Geneva", "Kuwait City"], "a": 0, "e": "It was founded in Baghdad in 1960."},
+{"id": "org06", "t": "org", "x": "SBRM", "q": "The International Court of Justice sits in:", "o": ["The Hague", "Geneva", "New York", "Strasbourg"], "a": 0, "e": "It is the main judicial body of the United Nations."},
+{"id": "org07", "t": "org", "x": "SBRM", "q": "UNICEF is headquartered in:", "o": ["New York", "Geneva", "Paris", "Nairobi"], "a": 0, "e": "UNEP, the UN Environment Programme, is based in Nairobi."},
+{"id": "org08", "t": "org", "x": "SBRM", "q": "The African Union is headquartered in:", "o": ["Addis Ababa", "Nairobi", "Cairo", "Johannesburg"], "a": 0, "e": "Addis Ababa is the capital of Ethiopia."},
+{"id": "org09", "t": "org", "x": "SBRM", "q": "Interpol is headquartered in:", "o": ["Lyon", "Paris", "The Hague", "Brussels"], "a": 0, "e": "Lyon is in France. Europol is based in The Hague."},
+{"id": "org10", "t": "org", "x": "SBRM", "q": "Most of the European Union's main institutions are based in:", "o": ["Brussels", "Paris", "Berlin", "Luxembourg"], "a": 0, "e": "The European Parliament also meets in Strasbourg."},
+{"id": "gk19", "t": "gk", "x": "SBRM", "q": "The currency of Russia is the:", "o": ["Rouble", "Lira", "Dinar", "Rand"], "a": 0, "e": "The lira is used in Türkiye; the rand in South Africa."},
+{"id": "gk20", "t": "gk", "x": "SBRM", "q": "What is the capital of Brazil?", "o": ["Brasília", "Rio de Janeiro", "São Paulo", "Buenos Aires"], "a": 0, "e": "Brasília became the capital in 1960. Buenos Aires is Argentina's capital."},
+{"id": "gk21", "t": "gk", "x": "SBRM", "q": "The currency of South Africa is the:", "o": ["Rand", "Peso", "Shilling", "Dirham"], "a": 0, "e": "The shilling is used in Kenya, Uganda and Tanzania."},
+{"id": "gk22", "t": "gk", "x": "SBRM", "q": "What is the capital of Türkiye (Turkey)?", "o": ["Ankara", "Istanbul", "Izmir", "Baku"], "a": 0, "e": "Istanbul is the largest city. Baku is Azerbaijan's capital."},
+{"id": "gk23", "t": "gk", "x": "SBRM", "q": "The currency of the United Arab Emirates is the:", "o": ["Dirham", "Riyal", "Dinar", "Pound"], "a": 0, "e": "Saudi Arabia uses the riyal."},
+{"id": "gk24", "t": "gk", "x": "SBRM", "q": "What is the capital of Nigeria?", "o": ["Abuja", "Lagos", "Accra", "Nairobi"], "a": 0, "e": "Lagos is the largest city. Accra is Ghana's capital."},
+{"id": "gk25", "t": "gk", "x": "SBRM", "q": "Which is the largest country in the world by area?", "o": ["Russia", "Canada", "China", "United States"], "a": 0, "e": "Canada is second."},
+{"id": "gk26", "t": "gk", "x": "SBRM", "q": "Which country is called the 'Land of the Thunder Dragon'?", "o": ["Bhutan", "Nepal", "Myanmar", "Mongolia"], "a": 0, "e": "Bhutan's own name, Druk Yul, means land of the thunder dragon."},
+{"id": "gk27", "t": "gk", "x": "SBRM", "q": "The currency of Nepal is the:", "o": ["Nepalese rupee", "Taka", "Ngultrum", "Kyat"], "a": 0, "e": "Bhutan uses the ngultrum; Myanmar the kyat."},
+{"id": "his01", "t": "his", "x": "SR", "q": "Who founded the Maurya Empire?", "o": ["Chandragupta Maurya", "Ashoka", "Bindusara", "Bimbisara"], "a": 0, "e": "Founded around 322 BCE with Chanakya's help. Ashoka was his grandson; Bimbisara was a Haryanka ruler."},
+{"id": "his02", "t": "his", "x": "SR", "q": "The Battle of Plassey was fought in:", "o": ["1757", "1764", "1761", "1857"], "a": 0, "e": "Robert Clive defeated Siraj-ud-Daulah. The Battle of Buxar was in 1764."},
+{"id": "his03", "t": "his", "x": "SBR", "q": "Who gave the call 'Do or Die' during the Quit India Movement?", "o": ["Mahatma Gandhi", "Subhas Chandra Bose", "Bal Gangadhar Tilak", "Jawaharlal Nehru"], "a": 0, "e": "Gandhi gave it at Gowalia Tank Maidan, Bombay, in August 1942."},
+{"id": "his04", "t": "his", "x": "SR", "q": "The Indian National Congress was founded in:", "o": ["1885", "1905", "1857", "1919"], "a": 0, "e": "A.O. Hume helped found it. The first session was in Bombay, presided over by W.C. Bonnerjee."},
+{"id": "his05", "t": "his", "x": "SR", "q": "The Jallianwala Bagh massacre took place in:", "o": ["1919", "1920", "1922", "1916"], "a": 0, "e": "13 April 1919 in Amritsar, under General Dyer."},
+{"id": "his06", "t": "his", "x": "SR", "q": "Who was the first Governor-General of independent India?", "o": ["Lord Mountbatten", "C. Rajagopalachari", "Lord Wavell", "Lord Linlithgow"], "a": 0, "e": "Mountbatten served 1947–48. C. Rajagopalachari was the first and only Indian Governor-General."},
+{"id": "his07", "t": "his", "x": "SR", "q": "Which Mughal emperor built the Buland Darwaza?", "o": ["Akbar", "Shah Jahan", "Jahangir", "Humayun"], "a": 0, "e": "Built at Fatehpur Sikri to mark Akbar's victory in Gujarat."},
+{"id": "his08", "t": "his", "x": "SR", "q": "Lothal, the Harappan site known for its dockyard, is in present-day:", "o": ["Gujarat", "Rajasthan", "Haryana", "Punjab"], "a": 0, "e": "Kalibangan is in Rajasthan, Rakhigarhi in Haryana."},
+{"id": "his09", "t": "his", "x": "SR", "q": "Who wrote 'Gita Rahasya'?", "o": ["Bal Gangadhar Tilak", "Mahatma Gandhi", "Aurobindo Ghosh", "Swami Vivekananda"], "a": 0, "e": "Tilak wrote it while imprisoned in Mandalay jail."},
+{"id": "his10", "t": "his", "x": "SR", "q": "The Third Battle of Panipat (1761) was fought between the Marathas and:", "o": ["Ahmad Shah Abdali", "Nadir Shah", "Babur", "Akbar"], "a": 0, "e": "Abdali (Durrani) defeated the Marathas led by Sadashivrao Bhau."},
+{"id": "his11", "t": "his", "x": "SR", "q": "Gandhi's Dandi March against the salt tax began in:", "o": ["1930", "1920", "1942", "1928"], "a": 0, "e": "It began on 12 March 1930 from Sabarmati Ashram."},
+{"id": "his12", "t": "his", "x": "SR", "q": "Who founded the Arya Samaj?", "o": ["Swami Dayanand Saraswati", "Raja Ram Mohan Roy", "Swami Vivekananda", "Keshab Chandra Sen"], "a": 0, "e": "Founded in Bombay in 1875. Raja Ram Mohan Roy founded the Brahmo Samaj."},
+{"id": "his13", "t": "his", "x": "SR", "q": "Which Delhi Sultan introduced token currency?", "o": ["Muhammad bin Tughlaq", "Alauddin Khalji", "Iltutmish", "Firoz Shah Tughlaq"], "a": 0, "e": "He issued copper and brass tokens valued like silver coins; the experiment failed due to forgery."},
+{"id": "his14", "t": "his", "x": "SR", "q": "The Partition of Bengal (1905) was carried out under which Viceroy?", "o": ["Lord Curzon", "Lord Minto", "Lord Ripon", "Lord Hardinge"], "a": 0, "e": "It was annulled in 1911 under Lord Hardinge."},
+{"id": "his15", "t": "his", "x": "SR", "q": "Who was the first woman President of the Indian National Congress?", "o": ["Annie Besant", "Sarojini Naidu", "Indira Gandhi", "Vijaya Lakshmi Pandit"], "a": 0, "e": "Annie Besant, Calcutta session 1917. Sarojini Naidu (1925) was the first Indian woman President."},
+{"id": "pol01", "t": "pol", "x": "SR", "q": "Which Article of the Constitution abolishes untouchability?", "o": ["Article 17", "Article 14", "Article 21", "Article 32"], "a": 0, "e": "Article 14 is equality before law; 21 is life and personal liberty; 32 is constitutional remedies."},
+{"id": "pol02", "t": "pol", "x": "SR", "q": "The Right to Constitutional Remedies is in Article:", "o": ["32", "21", "19", "226"], "a": 0, "e": "Ambedkar called it the 'heart and soul' of the Constitution. Article 226 gives writ powers to High Courts."},
+{"id": "pol03", "t": "pol", "x": "SR", "q": "The Directive Principles of State Policy were borrowed from the Constitution of:", "o": ["Ireland", "USA", "UK", "Canada"], "a": 0, "e": "Fundamental Rights draw on the USA; the parliamentary system on the UK; a strong Centre on Canada."},
+{"id": "pol04", "t": "pol", "x": "SR", "q": "The minimum age to be elected President of India is:", "o": ["35 years", "30 years", "25 years", "40 years"], "a": 0, "e": "Article 58. For the Rajya Sabha it is 30, for the Lok Sabha 25."},
+{"id": "pol05", "t": "pol", "x": "SR", "q": "Who administers the oath of office to the President of India?", "o": ["Chief Justice of India", "Vice-President", "Prime Minister", "Speaker of the Lok Sabha"], "a": 0, "e": "In the CJI's absence, the senior-most Supreme Court judge does it."},
+{"id": "pol06", "t": "pol", "x": "SBR", "q": "For how long can the Rajya Sabha hold a Money Bill?", "o": ["14 days", "30 days", "6 months", "7 days"], "a": 0, "e": "After 14 days it is deemed passed by both Houses. Money Bills start only in the Lok Sabha."},
+{"id": "pol07", "t": "pol", "x": "SR", "q": "Fundamental Duties were added by which Constitutional Amendment?", "o": ["42nd", "44th", "73rd", "86th"], "a": 0, "e": "The 42nd Amendment (1976), on the Swaran Singh Committee's advice, added Article 51A."},
+{"id": "pol08", "t": "pol", "x": "SR", "q": "Panchayati Raj institutions got constitutional status through the:", "o": ["73rd Amendment", "74th Amendment", "61st Amendment", "52nd Amendment"], "a": 0, "e": "The 74th Amendment covers urban local bodies; the 61st lowered voting age to 18; the 52nd is anti-defection."},
+{"id": "pol09", "t": "pol", "x": "SBR", "q": "Who appoints the Comptroller and Auditor General of India?", "o": ["The President", "The Prime Minister", "Parliament", "The Finance Minister"], "a": 0, "e": "Under Article 148. The CAG can be removed only like a Supreme Court judge."},
+{"id": "pol10", "t": "pol", "x": "SR", "q": "How many Schedules does the Indian Constitution have?", "o": ["12", "8", "10", "14"], "a": 0, "e": "It began with 8; the 9th, 10th, 11th and 12th were added by amendments."},
+{"id": "pol11", "t": "pol", "x": "SR", "q": "Article 370, made inoperative in 2019, gave special status to:", "o": ["Jammu and Kashmir", "Nagaland", "Sikkim", "Mizoram"], "a": 0, "e": "Article 371A covers Nagaland, 371F Sikkim, 371G Mizoram."},
+{"id": "pol12", "t": "pol", "x": "SBRM", "q": "The Finance Commission is constituted under Article:", "o": ["280", "324", "352", "148"], "a": 0, "e": "Article 324 is the Election Commission; 352 national emergency; 148 the CAG."},
+{"id": "pol13", "t": "pol", "x": "SBR", "q": "A Financial Emergency can be declared under Article:", "o": ["360", "352", "356", "365"], "a": 0, "e": "It has never been declared. Article 356 is President's Rule in states."},
+{"id": "pol14", "t": "pol", "x": "SR", "q": "Who is the ex-officio Chairman of the Rajya Sabha?", "o": ["Vice-President", "President", "Speaker", "Prime Minister"], "a": 0, "e": "The Vice-President presides over the Rajya Sabha; the Speaker presides over the Lok Sabha."},
+{"id": "pol15", "t": "pol", "x": "SR", "q": "The words 'Socialist' and 'Secular' were added to the Preamble by the:", "o": ["42nd Amendment", "44th Amendment", "1st Amendment", "24th Amendment"], "a": 0, "e": "The 42nd Amendment (1976) also added 'Integrity'."},
+{"id": "geo01", "t": "geo", "x": "SR", "q": "Which is the longest river of peninsular India?", "o": ["Godavari", "Krishna", "Kaveri", "Mahanadi"], "a": 0, "e": "About 1,465 km long, it is called the 'Dakshin Ganga'."},
+{"id": "geo02", "t": "geo", "x": "SR", "q": "The Tropic of Cancer does NOT pass through which state?", "o": ["Odisha", "Jharkhand", "Mizoram", "Tripura"], "a": 0, "e": "It crosses eight states: Gujarat, Rajasthan, MP, Chhattisgarh, Jharkhand, West Bengal, Tripura and Mizoram."},
+{"id": "geo03", "t": "geo", "x": "SR", "q": "Anamudi, the highest peak in South India, is in:", "o": ["Kerala", "Tamil Nadu", "Karnataka", "Andhra Pradesh"], "a": 0, "e": "It rises to about 2,695 m in the Anaimalai Hills."},
+{"id": "geo04", "t": "geo", "x": "SR", "q": "Which strait separates India and Sri Lanka?", "o": ["Palk Strait", "Strait of Malacca", "Bab-el-Mandeb", "Strait of Hormuz"], "a": 0, "e": "Malacca lies between Malaysia and Sumatra; Hormuz between Iran and Oman."},
+{"id": "geo05", "t": "geo", "x": "SR", "q": "Loktak Lake, known for its floating phumdis, is in:", "o": ["Manipur", "Assam", "Meghalaya", "Mizoram"], "a": 0, "e": "It holds Keibul Lamjao, the only floating national park in the world."},
+{"id": "geo06", "t": "geo", "x": "SR", "q": "Black (regur) soil is best suited to growing:", "o": ["Cotton", "Rice", "Tea", "Jute"], "a": 0, "e": "It holds moisture well and is found mainly on the Deccan plateau."},
+{"id": "geo07", "t": "geo", "x": "SR", "q": "Kaziranga National Park is famous for the:", "o": ["One-horned rhinoceros", "Asiatic lion", "Snow leopard", "Red panda"], "a": 0, "e": "It is in Assam and is a UNESCO World Heritage Site."},
+{"id": "geo08", "t": "geo", "x": "SBR", "q": "Which is the largest state of India by area?", "o": ["Rajasthan", "Madhya Pradesh", "Maharashtra", "Uttar Pradesh"], "a": 0, "e": "Uttar Pradesh is the largest by population."},
+{"id": "geo09", "t": "geo", "x": "SR", "q": "Which is the largest ocean?", "o": ["Pacific", "Atlantic", "Indian", "Arctic"], "a": 0, "e": "The Arctic is the smallest."},
+{"id": "geo10", "t": "geo", "x": "SR", "q": "Gir National Park in Gujarat is the home of the:", "o": ["Asiatic lion", "Bengal tiger", "One-horned rhinoceros", "Nilgiri tahr"], "a": 0, "e": "It is the last natural range of the Asiatic lion."},
+{"id": "geo11", "t": "geo", "x": "SR", "q": "Which line marks the boundary between India and China in the east?", "o": ["McMahon Line", "Durand Line", "Radcliffe Line", "38th parallel"], "a": 0, "e": "The Durand Line divides Afghanistan and Pakistan; the Radcliffe Line, India from Pakistan and Bangladesh."},
+{"id": "geo12", "t": "geo", "x": "SR", "q": "Which state has the longest coastline in India?", "o": ["Gujarat", "Andhra Pradesh", "Tamil Nadu", "Maharashtra"], "a": 0, "e": "Gujarat's coast is the longest; Andhra Pradesh and Tamil Nadu follow."},
+{"id": "geo13", "t": "geo", "x": "SR", "q": "Mawsynram, among the wettest places on Earth, is in:", "o": ["Meghalaya", "Assam", "Sikkim", "Arunachal Pradesh"], "a": 0, "e": "Nearby Cherrapunji (Sohra) is also in Meghalaya."},
+{"id": "geo14", "t": "geo", "x": "SBRM", "q": "What is the capital of Australia?", "o": ["Canberra", "Sydney", "Melbourne", "Perth"], "a": 0, "e": "Sydney is the largest city; Canberra was built as a compromise capital."},
+{"id": "geo15", "t": "geo", "x": "SR", "q": "Hirakud Dam is built on which river?", "o": ["Mahanadi", "Godavari", "Krishna", "Sutlej"], "a": 0, "e": "It is in Odisha. Bhakra Nangal is on the Sutlej."},
+{"id": "eco01", "t": "eco", "x": "SBRM", "q": "The Reserve Bank of India was established in:", "o": ["1935", "1947", "1949", "1969"], "a": 0, "e": "Set up on 1 April 1935 under the RBI Act, 1934; nationalised in 1949."},
+{"id": "eco02", "t": "eco", "x": "SBR", "q": "Where is the RBI's central office?", "o": ["Mumbai", "New Delhi", "Kolkata", "Chennai"], "a": 0, "e": "It moved from Kolkata to Mumbai in 1937."},
+{"id": "eco03", "t": "eco", "x": "B", "q": "NABARD was set up in:", "o": ["1982", "1969", "1990", "1975"], "a": 0, "e": "Established on 12 July 1982 on the recommendation of the B. Sivaraman committee (CRAFICARD)."},
+{"id": "eco04", "t": "eco", "x": "SBR", "q": "Which bank was earlier called the Imperial Bank of India?", "o": ["State Bank of India", "Punjab National Bank", "Bank of Baroda", "Canara Bank"], "a": 0, "e": "It became SBI in 1955."},
+{"id": "eco05", "t": "eco", "x": "BM", "q": "Under the Cash Reserve Ratio (CRR), banks keep a share of deposits:", "o": ["With the RBI", "As gold in their own vaults", "With SEBI", "With the Finance Ministry"], "a": 0, "e": "CRR balances sit with the RBI. Under SLR, banks hold liquid assets like government securities themselves."},
+{"id": "eco06", "t": "eco", "x": "SBRM", "q": "The repo rate is the rate at which:", "o": ["The RBI lends to commercial banks", "Banks park surplus money with the RBI", "Banks lend to each other overnight", "The government borrows from the public"], "a": 0, "e": "Short-term loans against government securities. Money banks park with the RBI earns the SDF or reverse repo rate."},
+{"id": "eco07", "t": "eco", "x": "BM", "q": "SEBI received statutory powers in:", "o": ["1992", "1988", "1991", "1995"], "a": 0, "e": "Set up in 1988; became statutory under the SEBI Act, 1992."},
+{"id": "eco08", "t": "eco", "x": "SBRM", "q": "GST was rolled out in India from:", "o": ["1 July 2017", "1 April 2017", "8 November 2016", "1 April 2018"], "a": 0, "e": "Enabled by the 101st Constitutional Amendment Act, 2016."},
+{"id": "eco09", "t": "eco", "x": "SBR", "q": "Fourteen major banks were nationalised in:", "o": ["1969", "1980", "1955", "1991"], "a": 0, "e": "On 19 July 1969. Six more followed in 1980."},
+{"id": "eco10", "t": "eco", "x": "BM", "q": "Banking sector reforms of 1991 are linked to which committee?", "o": ["Narasimham Committee", "Kelkar Committee", "Rangarajan Committee", "Malhotra Committee"], "a": 0, "e": "Chaired by M. Narasimham; a second committee followed in 1998. The Malhotra Committee (1993) was on insurance."},
+{"id": "eco11", "t": "eco", "x": "B", "q": "In PM Mudra Yojana, MUDRA stands for:", "o": ["Micro Units Development and Refinance Agency", "Micro Units Development and Regulatory Authority", "Medium Units Development and Refinance Agency", "Micro Units Deposit and Refinance Agency"], "a": 0, "e": "Launched in April 2015 to fund small non-farm businesses."},
+{"id": "eco12", "t": "eco", "x": "SBRM", "q": "India's financial year runs from:", "o": ["1 April to 31 March", "1 January to 31 December", "1 July to 30 June", "1 October to 30 September"], "a": 0, "e": "So FY 2026-27 (FY27) is April 2026 to March 2027."},
+{"id": "eco13", "t": "eco", "x": "BM", "q": "Which body releases India's official GDP estimates?", "o": ["National Statistics Office (MoSPI)", "Reserve Bank of India", "NITI Aayog", "Ministry of Finance"], "a": 0, "e": "The NSO works under the Ministry of Statistics and Programme Implementation."},
+{"id": "eco14", "t": "eco", "x": "SBRM", "q": "NITI Aayog replaced the:", "o": ["Planning Commission", "Finance Commission", "National Development Council", "Inter-State Council"], "a": 0, "e": "From 1 January 2015. The Prime Minister is its Chairperson."},
+{"id": "eco15", "t": "eco", "x": "BM", "q": "Which entity is India's 'bad bank' for taking over stressed loans?", "o": ["NARCL", "NaBFID", "SIDBI", "IIFCL"], "a": 0, "e": "National Asset Reconstruction Company Ltd, set up in 2021. NaBFID funds infrastructure."},
+{"id": "eco16", "t": "eco", "x": "BM", "q": "One basis point equals:", "o": ["0.01%", "0.1%", "1%", "0.001%"], "a": 0, "e": "So a 50 basis point hike adds half a percentage point."},
+{"id": "eco17", "t": "eco", "x": "BM", "q": "The Asian Development Bank is headquartered in:", "o": ["Manila", "Tokyo", "Beijing", "Singapore"], "a": 0, "e": "AIIB is in Beijing; the New Development Bank (BRICS) is in Shanghai."},
+{"id": "eco18", "t": "eco", "x": "B", "q": "Payments banks in India are NOT allowed to:", "o": ["Give loans", "Accept deposits", "Issue debit cards", "Handle remittances"], "a": 0, "e": "They cannot lend or issue credit cards, and deposits per customer are capped."},
+{"id": "eco19", "t": "eco", "x": "BM", "q": "The World Bank and IMF came out of the:", "o": ["Bretton Woods Conference, 1944", "Paris Peace Conference, 1919", "San Francisco Conference, 1945", "Geneva Conference, 1947"], "a": 0, "e": "Held in New Hampshire, USA. The San Francisco Conference founded the UN."},
+{"id": "eco20", "t": "eco", "x": "SBR", "q": "Who signs the ₹1 note?", "o": ["Finance Secretary", "RBI Governor", "Finance Minister", "President"], "a": 0, "e": "₹1 notes are issued by the Government of India; all other notes carry the RBI Governor's signature."},
+{"id": "sci01", "t": "sci", "x": "SR", "q": "The SI unit of electrical resistance is the:", "o": ["Ohm", "Volt", "Ampere", "Watt"], "a": 0, "e": "Ohm's law: V = IR."},
+{"id": "sci02", "t": "sci", "x": "SR", "q": "Lack of vitamin C causes:", "o": ["Scurvy", "Rickets", "Beriberi", "Night blindness"], "a": 0, "e": "Rickets: vitamin D. Beriberi: B1. Night blindness: vitamin A."},
+{"id": "sci03", "t": "sci", "x": "SR", "q": "The chemical formula of common salt is:", "o": ["NaCl", "KCl", "NaHCO₃", "Na₂CO₃"], "a": 0, "e": "NaHCO₃ is baking soda; Na₂CO₃ is washing soda."},
+{"id": "sci04", "t": "sci", "x": "SR", "q": "Which organelle is called the powerhouse of the cell?", "o": ["Mitochondria", "Ribosome", "Nucleus", "Golgi body"], "a": 0, "e": "It makes ATP through cellular respiration."},
+{"id": "sci05", "t": "sci", "x": "SR", "q": "The speed of light in a vacuum is about:", "o": ["3 × 10⁸ m/s", "3 × 10⁶ m/s", "3 × 10⁵ m/s", "3 × 10¹⁰ m/s"], "a": 0, "e": "About 3 lakh km per second."},
+{"id": "sci06", "t": "sci", "x": "SR", "q": "Which gas makes up most of Earth's atmosphere?", "o": ["Nitrogen", "Oxygen", "Argon", "Carbon dioxide"], "a": 0, "e": "Nitrogen is about 78%, oxygen about 21%."},
+{"id": "sci07", "t": "sci", "x": "SR", "q": "The pH of pure water at 25°C is:", "o": ["7", "0", "14", "1"], "a": 0, "e": "Below 7 is acidic, above 7 basic."},
+{"id": "sci08", "t": "sci", "x": "SR", "q": "Insulin is made by the:", "o": ["Pancreas", "Liver", "Thyroid", "Kidney"], "a": 0, "e": "Beta cells in the islets of Langerhans."},
+{"id": "sci09", "t": "sci", "x": "SR", "q": "The hardest natural substance is:", "o": ["Diamond", "Graphite", "Quartz", "Iron"], "a": 0, "e": "Both diamond and graphite are carbon; graphite is soft."},
+{"id": "sci10", "t": "sci", "x": "SR", "q": "Which planet is called the Red Planet?", "o": ["Mars", "Jupiter", "Venus", "Mercury"], "a": 0, "e": "Iron oxide on its surface gives the colour."},
+{"id": "sci11", "t": "sci", "x": "SR", "q": "The SI unit of force is the:", "o": ["Newton", "Joule", "Pascal", "Watt"], "a": 0, "e": "Joule is energy, pascal pressure, watt power."},
+{"id": "sci12", "t": "sci", "x": "SR", "q": "Which blood group is the universal donor?", "o": ["O negative", "AB positive", "A positive", "B negative"], "a": 0, "e": "AB positive is the universal recipient."},
+{"id": "sci13", "t": "sci", "x": "SR", "q": "Bronze is an alloy of:", "o": ["Copper and tin", "Copper and zinc", "Iron and carbon", "Aluminium and copper"], "a": 0, "e": "Copper and zinc make brass; iron and carbon make steel."},
+{"id": "sci14", "t": "sci", "x": "SR", "q": "Who gave the laws of planetary motion?", "o": ["Johannes Kepler", "Galileo Galilei", "Isaac Newton", "Nicolaus Copernicus"], "a": 0, "e": "Kepler's three laws describe elliptical orbits."},
+{"id": "sci15", "t": "sci", "x": "SR", "q": "The smallest bone in the human body is the:", "o": ["Stapes", "Femur", "Incus", "Malleus"], "a": 0, "e": "It is in the middle ear. The femur is the longest."},
+{"id": "sci16", "t": "sci", "x": "SR", "q": "Which isotope is used in carbon dating?", "o": ["Carbon-14", "Carbon-12", "Carbon-13", "Uranium-235"], "a": 0, "e": "Its half-life is about 5,730 years."},
+{"id": "gk01", "t": "gk", "x": "SBRM", "q": "The currency of Japan is the:", "o": ["Yen", "Won", "Yuan", "Ringgit"], "a": 0, "e": "Won: South Korea. Yuan: China. Ringgit: Malaysia."},
+{"id": "gk02", "t": "org", "x": "SBM", "q": "The International Monetary Fund is headquartered in:", "o": ["Washington, D.C.", "Geneva", "New York", "Paris"], "a": 0, "e": "The World Bank is also in Washington, D.C."},
+{"id": "gk03", "t": "art", "x": "SBR", "q": "Kuchipudi is a classical dance of:", "o": ["Andhra Pradesh", "Kerala", "Tamil Nadu", "Odisha"], "a": 0, "e": "Kerala: Kathakali and Mohiniyattam. Tamil Nadu: Bharatanatyam. Odisha: Odissi."},
+{"id": "gk04", "t": "days", "x": "SR", "q": "National Sports Day in India is on:", "o": ["29 August", "15 January", "2 October", "14 November"], "a": 0, "e": "It marks the birth anniversary of hockey great Major Dhyan Chand."},
+{"id": "gk05", "t": "book", "x": "SBRM", "q": "Who wrote 'The Discovery of India'?", "o": ["Jawaharlal Nehru", "Mahatma Gandhi", "Rabindranath Tagore", "Maulana Azad"], "a": 0, "e": "Written in Ahmednagar Fort prison, 1942–46."},
+{"id": "gk06", "t": "sport", "x": "SBRM", "q": "The Durand Cup is associated with:", "o": ["Football", "Hockey", "Cricket", "Golf"], "a": 0, "e": "First held in 1888, it is among the oldest football tournaments in the world."},
+{"id": "gk07", "t": "book", "x": "SBRM", "q": "Who wrote 'Gitanjali', which won the Nobel Prize in Literature?", "o": ["Rabindranath Tagore", "Bankim Chandra Chatterjee", "Sarojini Naidu", "Premchand"], "a": 0, "e": "Tagore won in 1913, the first non-European laureate in literature."},
+{"id": "gk08", "t": "gk", "x": "SBR", "q": "The currency of Bangladesh is the:", "o": ["Taka", "Rupee", "Ngultrum", "Kyat"], "a": 0, "e": "Ngultrum: Bhutan. Kyat: Myanmar."},
+{"id": "gk09", "t": "days", "x": "SBRM", "q": "World Environment Day is observed on:", "o": ["5 June", "22 April", "21 March", "16 September"], "a": 0, "e": "22 April is Earth Day; 16 September is World Ozone Day."},
+{"id": "gk10", "t": "award", "x": "SBRM", "q": "The Bharat Ratna was first awarded in:", "o": ["1954", "1950", "1947", "1962"], "a": 0, "e": "First recipients: C. Rajagopalachari, S. Radhakrishnan and C.V. Raman."},
+{"id": "gk11", "t": "org", "x": "SBM", "q": "The World Health Organization is headquartered in:", "o": ["Geneva", "New York", "Paris", "Vienna"], "a": 0, "e": "UNESCO is in Paris; the IAEA is in Vienna."},
+{"id": "gk12", "t": "sci", "x": "SR", "q": "ISRO's Satish Dhawan Space Centre is at:", "o": ["Sriharikota", "Thumba", "Bengaluru", "Ahmedabad"], "a": 0, "e": "Sriharikota is in Andhra Pradesh. Thumba hosts the first rocket launch station."},
+{"id": "gk13", "t": "art", "x": "SBR", "q": "Bihu is the main festival of:", "o": ["Assam", "Bihar", "Punjab", "Kerala"], "a": 0, "e": "Bohag (Rongali) Bihu marks the Assamese new year."},
+{"id": "gk14", "t": "gk", "x": "SBRM", "q": "What is the capital of Canada?", "o": ["Ottawa", "Toronto", "Vancouver", "Montreal"], "a": 0, "e": "Toronto is the largest city."},
+{"id": "gk15", "t": "award", "x": "SBRM", "q": "India's highest wartime gallantry award is the:", "o": ["Param Vir Chakra", "Ashoka Chakra", "Maha Vir Chakra", "Kirti Chakra"], "a": 0, "e": "The Ashoka Chakra is the highest peacetime gallantry award."},
+{"id": "gk16", "t": "sport", "x": "SBRM", "q": "The Thomas Cup is associated with:", "o": ["Badminton", "Tennis", "Table tennis", "Squash"], "a": 0, "e": "India won the Thomas Cup for the first time in 2022. The Uber Cup is the women's event."},
+{"id": "gk17", "t": "org", "x": "SBM", "q": "SAARC's secretariat is in:", "o": ["Kathmandu", "New Delhi", "Dhaka", "Colombo"], "a": 0, "e": "SAARC was founded in Dhaka in 1985."},
+{"id": "gk18", "t": "gk", "x": "SR", "q": "Which country is called the Land of the Rising Sun?", "o": ["Japan", "China", "South Korea", "Thailand"], "a": 0, "e": "'Nihon' roughly means 'origin of the sun'."},
+{"id": "biz01", "t": "biz", "x": "M", "q": "Infosys was founded in 1981 in which city?", "o": ["Pune", "Bengaluru", "Mysuru", "Hyderabad"], "a": 0, "e": "N.R. Narayana Murthy and six others started it in Pune; it later moved to Bengaluru."},
+{"id": "biz02", "t": "biz", "x": "M", "q": "Tata Steel (then TISCO) was set up in 1907 at:", "o": ["Sakchi (Jamshedpur)", "Mumbai", "Kolkata", "Rourkela"], "a": 0, "e": "Jamsetji Tata conceived it and Dorabji Tata set it up. Rourkela is a SAIL plant."},
+{"id": "biz03", "t": "biz", "x": "M", "q": "Instagram is owned by:", "o": ["Meta Platforms", "Alphabet", "Microsoft", "ByteDance"], "a": 0, "e": "Facebook (now Meta) bought it in 2012. ByteDance owns TikTok."},
+{"id": "biz04", "t": "biz", "x": "M", "q": "LinkedIn is owned by:", "o": ["Microsoft", "Meta Platforms", "Alphabet", "Oracle"], "a": 0, "e": "Microsoft bought it in 2016 for about $26 billion."},
+{"id": "biz05", "t": "biz", "x": "BM", "q": "The Amul brand is owned by:", "o": ["Gujarat Cooperative Milk Marketing Federation", "National Dairy Development Board", "Mother Dairy", "Nestlé India"], "a": 0, "e": "GCMMF is based in Anand, Gujarat."},
+{"id": "biz06", "t": "biz", "x": "M", "q": "Flipkart is majority-owned by:", "o": ["Walmart", "Amazon", "SoftBank", "Alibaba"], "a": 0, "e": "Walmart bought a majority stake in 2018."},
+{"id": "biz07", "t": "biz", "x": "BM", "q": "NIFTY 50 is the benchmark index of the:", "o": ["National Stock Exchange", "Bombay Stock Exchange", "MCX", "NCDEX"], "a": 0, "e": "The BSE's benchmark is the Sensex."},
+{"id": "biz08", "t": "biz", "x": "BM", "q": "How many companies make up the Sensex?", "o": ["30", "50", "100", "500"], "a": 0, "e": "NIFTY 50 has 50 companies."},
+{"id": "biz09", "t": "biz", "x": "M", "q": "'Just Do It' is the tagline of:", "o": ["Nike", "Adidas", "Puma", "Reebok"], "a": 0, "e": "Used since 1988."},
+{"id": "biz10", "t": "biz", "x": "M", "q": "Who founded the brokerage Zerodha?", "o": ["Nithin Kamath", "Bhavish Aggarwal", "Kunal Shah", "Deepinder Goyal"], "a": 0, "e": "With his brother Nikhil, in 2010. Aggarwal founded Ola, Shah CRED, Goyal Zomato."},
+{"id": "biz11", "t": "biz", "x": "M", "q": "Zomato Ltd renamed itself in 2025 as:", "o": ["Eternal Ltd", "Blinkit Ltd", "Hyperpure Ltd", "Zomato Global Ltd"], "a": 0, "e": "Eternal is the parent of Zomato, Blinkit, District and Hyperpure."},
+{"id": "biz12", "t": "biz", "x": "M", "q": "Hindustan Unilever's parent, Unilever, is headquartered in:", "o": ["United Kingdom", "United States", "Switzerland", "Germany"], "a": 0, "e": "Unilever is based in London."},
+{"id": "biz13", "t": "biz", "x": "M", "q": "Which company is nicknamed 'Big Blue'?", "o": ["IBM", "Intel", "Microsoft", "HP"], "a": 0, "e": "From its blue logo and corporate style."},
+{"id": "biz14", "t": "biz", "x": "BM", "q": "Who founded Reliance Industries?", "o": ["Dhirubhai Ambani", "Mukesh Ambani", "G.D. Birla", "Jamsetji Tata"], "a": 0, "e": "Dhirubhai started it as a textile and yarn trading business."},
+{"id": "biz15", "t": "biz", "x": "M", "q": "Taj Hotels are run by Indian Hotels Company Ltd, part of the:", "o": ["Tata Group", "ITC Group", "Oberoi Group", "Adani Group"], "a": 0, "e": "The Taj Mahal Palace in Mumbai opened in 1903."},
+{"id": "biz16", "t": "biz", "x": "M", "q": "Lijjat Papad is a well-known cooperative run by:", "o": ["Women", "Farmers", "Fishermen", "Weavers"], "a": 0, "e": "Shri Mahila Griha Udyog Lijjat Papad began in Mumbai in 1959."}
 ]</script>
 
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const TOP={his:"History",pol:"Polity",geo:"Geography",eco:"Economy & Banking",sci:"Science",gk:"Static GK",biz:"Business (MBA)",ca:"Current affairs"};
+const TOP={his:"History",pol:"Polity",geo:"Geography",eco:"Economy & Banking",sci:"Science",biz:"Business (MBA)",art:"Art & Culture",book:"Books & Authors",days:"Important Days",award:"Awards & Honours",sport:"Sports",org:"Organisations",gk:"World GK",ca:"Current affairs"};
+const CAT={eco:"Economy & Banking",gov:"Government & Polity",intl:"International",rep:"Reports & Indices",def:"Defence",sci:"Science & Tech",sport:"Sports",award:"Awards",appt:"Appointments",state:"States",env:"Environment"};
 const EX={S:"SSC",B:"Banking",R:"RRB",M:"MBA"};
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONL=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const fmt=d=>{const p=String(d).split("-");return p.length===3?`${+p[2]} ${MON[+p[1]-1]} ${p[0]}`:String(d)};
 const pad=n=>String(n).padStart(2,"0");
 const ds=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const shift=(iso,n)=>{const p=iso.split("-").map(Number);return ds(new Date(p[0],p[1]-1,p[2]+n))};
+const mmss=ms=>{const t=Math.max(0,Math.round(ms/1000));return `${Math.floor(t/60)}:${pad(t%60)}`};
 const today=ds(new Date());
 const load=id=>{try{const v=JSON.parse(document.getElementById(id).textContent);return Array.isArray(v)?v:[]}catch(e){return []}};
 const ok4=q=>q&&q.id&&q.q&&Array.isArray(q.o)&&q.o.length===4&&q.a>=0&&q.a<4;
-const BANK=load("bank").filter(ok4);
+const BANK=load("bank").filter(ok4).filter(q=>TOP[q.t]);
 const DAYS=load("ca-data").filter(w=>w&&w.id&&Array.isArray(w.qs));
-DAYS.forEach(w=>{w.qs=w.qs.filter(ok4);w.qs.forEach(q=>{q.t="ca";q.x=q.x||"SBRM"})});
+DAYS.forEach(w=>{w.qs=w.qs.filter(ok4);w.qs.forEach(q=>{q.t="ca";q.x=q.x||"SBRM";q.w=w.id})});
 const CA=DAYS.flatMap(w=>w.qs);
 const BYID=new Map([...BANK,...CA].map(q=>[q.id,q]));
 const cutoff=DAYS[0]?shift(DAYS[0].id,-6):"9999";
 const recent=()=>DAYS.filter(w=>w.id>=cutoff).flatMap(w=>w.qs);
+const MONTHS=[...new Set(DAYS.map(w=>w.id.slice(0,7)))];
+const monthName=k=>{const p=k.split("-");return `${MONL[+p[1]-1]} ${p[0]}`};
+const caPool=p=>p==="7d"?recent():p.startsWith("m:")?DAYS.filter(w=>w.id.startsWith(p.slice(2))).flatMap(w=>w.qs):p.startsWith("d:")?((DAYS.find(w=>w.id===p.slice(2))||{qs:[]}).qs):CA;
+const periodLabel=p=>p==="7d"?"Last 7 days":p.startsWith("m:")?monthName(p.slice(2)):p.startsWith("d:")?((DAYS.find(w=>w.id===p.slice(2))||{}).label||""):"All";
 
 const KEY="gkps.v1";
 let mem={m:[],st:{},d:[]};
@@ -417,49 +548,82 @@ const rng=seed=>{let s=seed%2147483647;if(s<=0)s+=2147483646;return()=>(s=s*1680
 const hash=str=>{let h=7;for(const c of str)h=(h*31+c.charCodeAt(0))%2147483647;return h};
 const shuffle=(a,r=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const streak=()=>{const s=new Set(mem.d);let d=s.has(today)?today:shift(today,-1),n=0;while(s.has(d)){n++;d=shift(d,-1)}return n};
+const record=(q,k)=>{
+  const right=k===q.a,s=Array.isArray(mem.st[q.t])?mem.st[q.t]:(mem.st[q.t]=[0,0]);
+  s[0]++;if(right)s[1]++;
+  if(right)mem.m=mem.m.filter(id=>id!==q.id);else if(!mem.m.includes(q.id))mem.m.push(q.id);
+  if(!mem.d.includes(today)){mem.d.push(today);mem.d=mem.d.slice(-120)}
+};
 
 const sheet=$("#sheet"),body=$("#body"),grid=$("#grid"),meta=$("#meta");
-let run=null;
+let run=null,timer=null,caCat="";
+const TEST_N=25,TEST_MS=15*60*1000,NEG=0.25;
 
 const build=(kind,arg)=>{
   const st=BANK.filter(fit);
   if(kind==="daily"){const r=rng(hash(today+exam));const ca=shuffle(recent().filter(fit),r).slice(0,3);return{name:"Daily 10",sub:fmt(today),qs:shuffle([...ca,...shuffle(st,r).slice(0,10-ca.length)],r)}}
   if(kind==="mix")return{name:"Mixed 25",sub:"All topics",qs:shuffle([...st,...CA.filter(fit)]).slice(0,25)};
+  if(kind==="mock")return{name:"Mock test",sub:`${TEST_N} questions, 15 minutes`,qs:shuffle([...st,...CA.filter(fit)]).slice(0,TEST_N),test:true};
   if(kind==="ca7")return{name:"Current affairs",sub:"Last 7 days",qs:recent().filter(fit)};
-  if(kind==="ca"){const w=DAYS.find(x=>x.id===arg)||DAYS[0];return{name:"Current affairs",sub:w?w.label:"",qs:w?w.qs.filter(fit):[]}}
+  if(kind==="ca"){const a=arg||{p:"7d",c:""};return{name:"Current affairs",sub:periodLabel(a.p)+(a.c?`, ${CAT[a.c]||""}`:""),qs:caPool(a.p).filter(fit).filter(q=>!a.c||q.c===a.c)}}
   if(kind==="mis")return{name:"Revise mistakes",sub:"Until you get them right",qs:shuffle(mem.m.map(id=>BYID.get(id)).filter(Boolean))};
-  if(kind==="topic"){const pool=arg==="ca"?CA.filter(fit):st.filter(q=>q.t===arg);return{name:TOP[arg]||"Topic",sub:"10 random questions",qs:shuffle(pool).slice(0,10)}}
+  if(kind==="topic")return{name:TOP[arg]||"Topic",sub:"10 random questions",qs:shuffle(arg==="ca"?CA.filter(fit):st.filter(q=>q.t===arg)).slice(0,10)};
   return{name:"",sub:"",qs:[]};
 };
 const start=(kind,arg)=>{
   const s=build(kind,arg);
-  run={kind,arg:arg||"",name:s.name,sub:s.sub||"",ids:s.qs.map(q=>q.id),ord:s.qs.map(()=>shuffle([0,1,2,3])),i:0,picks:[]};
+  clearInterval(timer);
+  run={kind,arg:arg===undefined?"":arg,name:s.name,sub:s.sub||"",ids:s.qs.map(q=>q.id),ord:s.qs.map(()=>shuffle([0,1,2,3])),i:0,picks:[],test:!!s.test,done:false,t0:Date.now(),end:s.test?Date.now()+TEST_MS:0,confirm:false};
+  if(run.test&&run.ids.length)timer=setInterval(tick,1000);
   render();renderSide();
 };
+const tick=()=>{
+  if(!run||!run.test||run.done){clearInterval(timer);return}
+  const left=run.end-Date.now();
+  if(left<=0)return submit();
+  meta.textContent=`${mmss(left)} left`;meta.classList.toggle("low",left<60000);
+};
 
-const tagHtml=q=>`<div class="tags"><span class="tp">${esc(TOP[q.t]||"")}</span>${[...String(q.x)].filter(k=>EX[k]).map(k=>`<span>${EX[k]}</span>`).join("")}${q.d?`<span>${esc(fmt(q.d))}</span>`:""}</div>`;
+const tagHtml=q=>`<div class="tags"><span class="tp">${esc(q.t==="ca"&&q.c&&CAT[q.c]?CAT[q.c]:TOP[q.t]||"")}</span>${[...String(q.x)].filter(k=>EX[k]).map(k=>`<span>${EX[k]}</span>`).join("")}${q.d?`<span>${esc(fmt(q.d))}</span>`:""}</div>`;
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}};
+
+const renderGrid=()=>{
+  const live=run.test&&!run.done;
+  grid.className=live?"grid test":"grid";
+  grid.setAttribute("aria-hidden",live?"false":"true");
+  grid.innerHTML=run.ids.map((id,i)=>{
+    const p=run.picks[i],q=BYID.get(id);let c="cell";
+    if(live){if(p!=null)c+=" ans";if(i===run.i)c+=" now";return `<button class="${c}" data-i="${i}" aria-label="Question ${i+1}${p!=null?", answered":""}">${i+1}</button>`}
+    if(p===-1||(run.test&&p==null))c+=" sk";else if(p!=null)c+=p===q.a?" ok":" no";
+    if(i===run.i&&!run.done&&!(run.i>=run.ids.length))c+=" now";
+    return `<span class="${c}"></span>`;
+  }).join("");
+  grid.hidden=!run.ids.length;
+};
+
+const optsHtml=(q,ord,p,reveal)=>ord.map((k,pos)=>{
+  let c="opt",tag="",mark="ABCD"[pos];
+  if(reveal){if(k===q.a){c+=" right";tag="Correct";mark="✓"}else if(k===p){c+=" wrong";tag="Your answer";mark="✕"}else c+=" dim"}
+  else if(p===k)c+=" sel";
+  return `<button class="${c}" data-k="${k}" id="opt-${pos}"${reveal?" disabled":""} aria-label="Option ${"ABCD"[pos]}: ${esc(q.o[k])}${tag?", "+tag:p===k?", selected":""}"><b class="bub" aria-hidden="true">${mark}</b><span>${esc(q.o[k])}</span>${tag?`<em aria-hidden="true">${tag}</em>`:""}</button>`;
+}).join("");
 
 const render=()=>{
   $("#setname").textContent=run.name;$("#setsub").textContent=run.sub||"";
+  meta.classList.remove("low");
+  renderGrid();
   const n=run.ids.length;
-  grid.innerHTML=run.ids.map((id,i)=>{const p=run.picks[i],q=BYID.get(id);let c="cell";if(p===-1)c+=" sk";else if(p!=null)c+=p===q.a?" ok":" no";if(i===run.i)c+=" now";return `<span class="${c}"></span>`}).join("");
-  grid.hidden=!n;
   if(!n){
     meta.textContent="";
     body.innerHTML=run.kind==="mis"
       ?`<div class="empty"><strong>No mistakes saved</strong>Questions you get wrong in any set land here, and leave once you answer them right.</div><div class="act"><button class="pri" data-go="daily">Start Daily 10</button></div>`
-      :`<div class="empty"><strong>No questions here yet</strong>Try another exam or set.</div>`;
+      :`<div class="empty"><strong>No questions here yet</strong>Try another exam, period or category.</div>`;
     return;
   }
+  if(run.test)return run.done?renderTestResult():renderTest();
   if(run.i>=n)return renderResult();
   const q=BYID.get(run.ids[run.i]),p=run.picks[run.i],done=p!=null,ord=run.ord[run.i];
   meta.innerHTML=`<b>${run.i+1}</b> / ${n}`;
-  const opts=ord.map((k,pos)=>{
-    let c="opt",tag="",mark="ABCD"[pos];
-    if(done){if(k===q.a){c+=" right";tag="Correct";mark="✓"}else if(k===p){c+=" wrong";tag="Your answer";mark="✕"}else c+=" dim"}
-    return `<button class="${c}" data-k="${k}" id="opt-${pos}"${done?" disabled":""} aria-label="Option ${"ABCD"[pos]}: ${esc(q.o[k])}${tag?", "+tag:""}"><b class="bub" aria-hidden="true">${mark}</b><span>${esc(q.o[k])}</span>${tag?`<em aria-hidden="true">${tag}</em>`:""}</button>`;
-  }).join("");
   let fb="";
   if(done){
     const right=p===q.a,letter="ABCD"[ord.indexOf(q.a)];
@@ -467,69 +631,128 @@ const render=()=>{
     fb=`<div class="fb ${p===-1?"sk":right?"":"no"}"><strong>${head}</strong><p>${esc(q.e||"")}</p>${q.s?`<p class="src">Source: <a href="${esc(q.s)}" target="_blank" rel="noopener noreferrer">${esc(host(q.s)||"news report")}</a></p>`:""}</div>`;
   }
   const last=run.i===n-1;
-  body.innerHTML=`${tagHtml(q)}<p class="q">${esc(q.q)}</p><div class="opts" role="group" aria-label="Options">${opts}</div>${fb}<div class="act">${done?`<button class="pri" data-act="next" id="next">${last?"See my score":"Next question"}</button>`:`<button class="sec" data-act="skip">Skip this one</button>`}</div><p class="kb">Keys: 1–4 or A–D to answer, Enter for next.</p>`;
+  body.innerHTML=`${tagHtml(q)}<p class="q">${esc(q.q)}</p><div class="opts" role="group" aria-label="Options">${optsHtml(q,ord,p,done)}</div>${fb}<div class="act">${done?`<button class="pri" data-act="next" id="next">${last?"See my score":"Next question"}</button>`:`<button class="sec" data-act="skip">Skip this one</button>`}</div><p class="kb">Keys: 1–4 or A–D to answer, Enter for next.</p>`;
 };
 
+const renderTest=()=>{
+  const n=run.ids.length,q=BYID.get(run.ids[run.i]),p=run.picks[run.i],ord=run.ord[run.i];
+  const answered=run.picks.filter(x=>x!=null).length,left=run.end-Date.now();
+  meta.textContent=`${mmss(left)} left`;meta.classList.toggle("low",left<60000);
+  const last=run.i===n-1;
+  const warn=run.confirm?`<div class="warn"><span>${n-answered} question${n-answered===1?"":"s"} not answered. Submit anyway?</span><button class="pri" data-act="submit-yes">Submit</button><button class="sec" data-act="submit-no">Keep going</button></div>`:"";
+  body.innerHTML=`${tagHtml(q)}<p class="q"><b>Q${run.i+1}.</b> ${esc(q.q)}</p><div class="opts" role="group" aria-label="Options">${optsHtml(q,ord,p,false)}</div>${warn}<div class="act"><button class="sec" data-act="prev"${run.i===0?" disabled":""}>Previous</button><button class="pri" data-act="${last?"submit":"tnext"}" id="next">${last?"Submit test":"Next"}</button></div><div class="tsub"><span>${answered} of ${n} answered. Tap a number above to jump. Answers show after you submit.</span>${last?"":`<button class="lnk2" data-act="submit">Submit test</button>`}</div>`;
+};
+
+const submit=()=>{
+  if(!run||run.done)return;
+  run.done=true;run.confirm=false;clearInterval(timer);
+  run.took=Math.min(Date.now()-run.t0,TEST_MS);
+  run.ids.forEach((id,i)=>{const p=run.picks[i];if(p!=null&&p>=0)record(BYID.get(id),p)});
+  save();render();renderSide();toSheet();
+};
+
+const ring=(c,n)=>{const C=2*Math.PI*52,f=n?c/n:0;return `<div class="ringw"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="rt" cx="60" cy="60" r="52"/><circle class="rf" cx="60" cy="60" r="52" style="stroke-dasharray:${(C*f).toFixed(1)} ${C.toFixed(1)}"/></svg><div class="rv"><b>${c}</b><span>of ${n}</span></div></div>`};
+const tally=()=>{let c=0,w=0,s=0;const miss=[];run.ids.forEach((id,i)=>{const q=BYID.get(id),p=run.picks[i];if(p==null||p===-1){s++;if(run.test)miss.push([q,null])}else if(p===q.a)c++;else{w++;miss.push([q,p])}});return{c,w,s,miss}};
+const missHtml=miss=>miss.length?`<h4>Review</h4><ol class="miss">${miss.map(([q,p])=>`<li>${esc(q.q)}<span class="a">Answer: <b>${esc(q.o[q.a])}</b>. ${p==null?"Not answered.":`You chose ${esc(q.o[p])}.`}</span></li>`).join("")}</ol>`:"";
+
 const renderResult=()=>{
-  const n=run.ids.length;let c=0,w=0,s=0;const wrong=[];
-  run.ids.forEach((id,i)=>{const q=BYID.get(id),p=run.picks[i];if(p===-1||p==null)s++;else if(p===q.a)c++;else{w++;wrong.push([q,p])}});
-  const att=c+w,pct=att?Math.round(c/att*100):0,C=2*Math.PI*52,f=n?c/n:0;
+  const n=run.ids.length,{c,w,s,miss}=tally(),att=c+w,pct=att?Math.round(c/att*100):0;
   const head=pct>=80&&att?"Strong set":pct>=50?"Decent, keep going":"Worth another round";
   meta.textContent="Done";
-  grid.innerHTML=grid.innerHTML.replace(/ now/g,"");
-  body.innerHTML=`<div class="res"><div class="rtop"><div class="ringw"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="rt" cx="60" cy="60" r="52"/><circle class="rf" cx="60" cy="60" r="52" style="stroke-dasharray:${(C*f).toFixed(1)} ${C.toFixed(1)}"/></svg><div class="rv"><b>${c}</b><span>of ${n}</span></div></div><div class="rsum"><h3>${head}</h3><p>${c} right, ${w} wrong${s?`, ${s} skipped`:""}. Accuracy on attempted questions: ${pct}%.</p></div></div>${wrong.length?`<h4>Review your misses</h4><ol class="miss">${wrong.map(([q,p])=>`<li>${esc(q.q)}<span class="a">Answer: <b>${esc(q.o[q.a])}</b>. You chose ${esc(q.o[p])}.</span></li>`).join("")}</ol>`:""}<div class="act">${mem.m.length?`<button class="pri" data-go="mis">Revise mistakes (${mem.m.length})</button>`:""}<button class="${mem.m.length?"sec":"pri"}" data-go="again">${run.kind==="topic"?"Another 10 on this topic":"Try a mixed set"}</button></div></div>`;
+  body.innerHTML=`<div class="res"><div class="rtop">${ring(c,n)}<div class="rsum"><h3>${head}</h3><p>${c} right, ${w} wrong${s?`, ${s} skipped`:""}. Accuracy on attempted questions: ${pct}%.</p></div></div>${missHtml(miss)}<div class="act">${mem.m.length?`<button class="pri" data-go="mis">Revise mistakes (${mem.m.length})</button>`:""}<button class="${mem.m.length?"sec":"pri"}" data-go="again">${run.kind==="topic"?"Another 10 on this topic":"Try a mixed set"}</button></div></div>`;
+};
+
+const renderTestResult=()=>{
+  const n=run.ids.length,{c,w,s,miss}=tally(),score=c-NEG*w,pct=n?Math.round(score/n*100):0;
+  const head=pct>=75?"Exam-ready on this set":pct>=50?"Getting there":"Keep practising";
+  meta.textContent="Submitted";
+  body.innerHTML=`<div class="res"><div class="rtop">${ring(c,n)}<div class="rsum"><h3>${head}</h3><p><b>Score ${score%1?score.toFixed(2):score} out of ${n}</b> with ¼ mark cut for each wrong answer.</p><p>${c} right, ${w} wrong, ${s} not answered. Time taken ${mmss(run.took)}.</p></div></div>${missHtml(miss)}<div class="act">${mem.m.length?`<button class="pri" data-go="mis">Revise mistakes (${mem.m.length})</button>`:""}<button class="${mem.m.length?"sec":"pri"}" data-go="mock">New mock test</button></div></div>`;
 };
 
 const answer=k=>{
-  if(!run||run.picks[run.i]!=null)return;
-  const q=BYID.get(run.ids[run.i]);run.picks[run.i]=k;
-  const right=k===q.a,s=Array.isArray(mem.st[q.t])?mem.st[q.t]:(mem.st[q.t]=[0,0]);
-  s[0]++;if(right)s[1]++;
-  if(right)mem.m=mem.m.filter(id=>id!==q.id);else if(!mem.m.includes(q.id))mem.m.push(q.id);
-  if(!mem.d.includes(today)){mem.d.push(today);mem.d=mem.d.slice(-120)}
+  if(!run)return;
+  if(run.test){if(run.done)return;run.picks[run.i]=k;run.confirm=false;render();return}
+  if(run.picks[run.i]!=null)return;
+  run.picks[run.i]=k;record(BYID.get(run.ids[run.i]),k);
   save();render();renderSide();
   const nx=$("#next");if(nx)nx.focus({preventScroll:true});
 };
-const toSheet=()=>{if(sheet.getBoundingClientRect().top<0||sheet.getBoundingClientRect().top>window.innerHeight*.6)sheet.scrollIntoView({block:"start"})};
+const toSheet=()=>{const t=sheet.getBoundingClientRect().top;if(t<0||t>window.innerHeight*.6)sheet.scrollIntoView({block:"start"})};
 const next=()=>{if(!run)return;run.i++;render();if(sheet.getBoundingClientRect().top<0)sheet.scrollIntoView({block:"start"})};
+const go=i=>{run.i=Math.max(0,Math.min(run.ids.length-1,i));run.confirm=false;render();if(sheet.getBoundingClientRect().top<0)sheet.scrollIntoView({block:"start"})};
 
 const renderSide=()=>{
   const st=BANK.filter(fit);
   $("#sk").textContent=streak();
   if(DAYS[0])$("#upd").textContent=fmt(DAYS[0].id);
   $("#dd").textContent=fmt(today).replace(/ \d{4}$/,"");
-  const c7=recent().filter(fit).length;$("#ca7c").textContent="Last 7 days";$("#b-ca7").title=`${c7} questions`;$("#b-ca7").disabled=!c7;
+  const c7=recent().filter(fit).length;$("#b-ca7").title=`${c7} questions`;$("#b-ca7").disabled=!c7;
   $("#mcs").textContent=mem.m.length?`${mem.m.length} to revise`:"Nothing yet";$("#b-mis").disabled=!mem.m.length;
   document.querySelectorAll(".card[data-set]").forEach(b=>b.classList.toggle("on",!!run&&run.kind===b.dataset.set));
   let a=0,c=0;Object.values(mem.st).forEach(v=>{if(Array.isArray(v)){a+=v[0]||0;c+=v[1]||0}});
   $("#s-ans").textContent=a;$("#s-acc").textContent=a?Math.round(c/a*100)+"%":"–";$("#s-mis").textContent=mem.m.length;
-  const wk=$("#wk"),cur=wk.value;
-  wk.innerHTML=DAYS.map(w=>`<option value="${esc(w.id)}">${esc(w.label)}</option>`).join("")||`<option>No days yet</option>`;
-  if(cur&&DAYS.some(w=>w.id===cur))wk.value=cur;
-  const w=DAYS.find(x=>x.id===wk.value)||DAYS[0],cn=w?w.qs.filter(fit).length:0;
-  $("#cac").textContent=`(${cn} questions)`;$("#b-ca").disabled=!cn;
+  const wk=$("#wk"),cur=wk.value||"7d";
+  wk.innerHTML=`<option value="7d">Last 7 days</option>${MONTHS.length?`<optgroup label="By month">${MONTHS.map(m=>`<option value="m:${esc(m)}">${esc(monthName(m))}</option>`).join("")}</optgroup>`:""}${DAYS.length?`<optgroup label="By day">${DAYS.map(w=>`<option value="d:${esc(w.id)}">${esc(w.label)}</option>`).join("")}</optgroup>`:""}`;
+  wk.value=[...wk.options].some(o=>o.value===cur)?cur:"7d";
+  const pool=caPool(wk.value).filter(fit),counts={};pool.forEach(q=>{if(q.c&&CAT[q.c])counts[q.c]=(counts[q.c]||0)+1});
+  if(caCat&&!counts[caCat])caCat="";
+  $("#cats").innerHTML=`<button class="chip${caCat?"":" on"}" data-c="">All<small>${pool.length}</small></button>`+Object.keys(CAT).filter(k=>counts[k]).map(k=>`<button class="chip${caCat===k?" on":""}" data-c="${k}">${CAT[k]}<small>${counts[k]}</small></button>`).join("");
+  const cn=caCat?counts[caCat]:pool.length;
+  $("#cac").textContent=`(${cn||0} questions)`;$("#b-ca").disabled=!cn;
   $("#topics").innerHTML=Object.keys(TOP).map(t=>{
     const cnt=t==="ca"?CA.filter(fit).length:st.filter(q=>q.t===t).length;
     const s=Array.isArray(mem.st[t])?mem.st[t]:[0,0],pct=s[0]?Math.round(s[1]/s[0]*100):0;
     const on=run&&run.kind==="topic"&&run.arg===t;
     return `<button class="tile${on?" on":""}" data-t="${t}"${cnt?"":" disabled"}><span><span class="tn">${TOP[t]}</span><span class="tc">${cnt} question${cnt===1?"":"s"}</span></span><span class="bar"><i style="width:${pct}%"></i></span><span class="acc">${s[0]?`${pct}% of ${s[0]} right`:"Not tried yet"}</span></button>`;
   }).join("");
+  renderRev(true);
+};
+
+const rsrc=$("#rsrc"),rlist=$("#rlist");
+const renderRev=rebuild=>{
+  if(rebuild){
+    const cur=rsrc.value||"7d";
+    rsrc.innerHTML=`<optgroup label="Current affairs"><option value="7d">Current affairs: last 7 days</option>${MONTHS.map(m=>`<option value="m:${esc(m)}">Current affairs: ${esc(monthName(m))}</option>`).join("")}</optgroup><optgroup label="Topics">${Object.keys(TOP).filter(t=>t!=="ca").map(t=>`<option value="t:${t}">${TOP[t]}</option>`).join("")}</optgroup>`;
+    rsrc.value=[...rsrc.options].some(o=>o.value===cur)?cur:"7d";
+  }
+  const v=rsrc.value,term=$("#rq").value.trim().toLowerCase();
+  let pool=(v.startsWith("t:")?BANK.filter(q=>q.t===v.slice(2)):caPool(v)).filter(fit);
+  if(term)pool=pool.filter(q=>(q.q+" "+q.o[q.a]).toLowerCase().includes(term));
+  const label=v.startsWith("t:")?TOP[v.slice(2)]:`Current affairs, ${periodLabel(v)}`;
+  $("#rh").dataset.sub=`${label}${exam?` (${EX[exam]})`:""}`;
+  $("#rcount").textContent=`${pool.length} question${pool.length===1?"":"s"}${term?` matching "${$("#rq").value.trim()}"`:""}. ${$("#rhide").checked?"Tap a blurred answer to reveal it.":""}`;
+  rlist.innerHTML=pool.length?pool.map(q=>`<li><span>${esc(q.q)}</span><span class="ra">${esc(q.o[q.a])}</span>${q.d?`<span class="rd">${esc(fmt(q.d))}</span>`:""}</li>`).join(""):`<li class="rempty" style="list-style:none">Nothing matches. Try another search or list.</li>`;
 };
 
 body.addEventListener("click",e=>{
   const o=e.target.closest(".opt");if(o&&!o.disabled)return answer(+o.dataset.k);
   const a=e.target.closest("[data-act]");
-  if(a){if(a.dataset.act==="next")next();else if(a.dataset.act==="skip"){run.picks[run.i]=-1;next()}return}
+  if(a){const v=a.dataset.act;
+    if(v==="next")next();
+    else if(v==="skip"){run.picks[run.i]=-1;next()}
+    else if(v==="prev")go(run.i-1);
+    else if(v==="tnext")go(run.i+1);
+    else if(v==="submit"){const un=run.picks.filter(x=>x!=null).length<run.ids.length;if(un){run.confirm=true;render()}else submit()}
+    else if(v==="submit-yes")submit();
+    else if(v==="submit-no"){run.confirm=false;render()}
+    return}
   const g=e.target.closest("[data-go]");
   if(g){const v=g.dataset.go;if(v==="again")start(run.kind==="topic"?"topic":"mix",run.kind==="topic"?run.arg:undefined);else start(v);toSheet()}
 });
+grid.addEventListener("click",e=>{const c=e.target.closest("button.cell");if(c&&run&&run.test&&!run.done)go(+c.dataset.i)});
 $("#cards").addEventListener("click",e=>{const b=e.target.closest(".card");if(b&&!b.disabled){start(b.dataset.set);toSheet()}});
 $("#topics").addEventListener("click",e=>{const t=e.target.closest(".tile");if(t&&!t.disabled){start("topic",t.dataset.t);toSheet()}});
-$("#b-ca").addEventListener("click",()=>{start("ca",$("#wk").value);toSheet()});
-$("#wk").addEventListener("change",renderSide);
+$("#cats").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c){caCat=c.dataset.c;renderSide()}});
+$("#b-ca").addEventListener("click",()=>{start("ca",{p:$("#wk").value,c:caCat});toSheet()});
+$("#wk").addEventListener("change",()=>{caCat="";renderSide()});
+rsrc.addEventListener("change",()=>renderRev(false));
+$("#rq").addEventListener("input",()=>renderRev(false));
+$("#rhide").addEventListener("change",e=>{rlist.classList.toggle("hide",e.target.checked);renderRev(false)});
+rlist.addEventListener("click",e=>{const li=e.target.closest("li");if(li&&rlist.classList.contains("hide"))li.classList.toggle("show")});
+$("#rprint").addEventListener("click",()=>{try{window.print()}catch(e){}});
 document.querySelectorAll("#exam input").forEach(r=>{
   r.checked=r.value===exam;
-  r.addEventListener("change",()=>{exam=r.value;try{localStorage.setItem("gkps.exam",exam)}catch(e){}if(run&&run.kind!=="mis")start(run.kind,run.arg);else renderSide()});
+  r.addEventListener("change",()=>{exam=r.value;try{localStorage.setItem("gkps.exam",exam)}catch(e){}if(run&&run.kind!=="mis"&&!(run.test&&!run.done))start(run.kind,run.arg);else renderSide()});
 });
 $("#reset").addEventListener("click",()=>{$("#rconf").hidden=false;$("#reset").hidden=true;$("#ryes").focus()});
 $("#rno").addEventListener("click",()=>{$("#rconf").hidden=true;$("#reset").hidden=false});
@@ -537,8 +760,13 @@ $("#ryes").addEventListener("click",()=>{mem={m:[],st:{},d:[]};save();$("#rconf"
 document.addEventListener("keydown",e=>{
   if(!run||e.metaKey||e.ctrlKey||e.altKey)return;
   const tg=e.target.tagName;if(tg==="INPUT"||tg==="SELECT"||tg==="TEXTAREA")return;
-  const done=run.picks[run.i]!=null,k=e.key.toLowerCase();
-  const pos="1234".indexOf(k)>=0?"1234".indexOf(k):"abcd".indexOf(k);
+  const k=e.key.toLowerCase(),pos="1234".indexOf(k)>=0?"1234".indexOf(k):"abcd".indexOf(k);
+  if(run.test&&!run.done){
+    if(pos>=0){const b=$("#opt-"+pos);if(b){e.preventDefault();b.click()}}
+    else if(k==="enter"&&!e.target.closest("button")&&run.i<run.ids.length-1){e.preventDefault();go(run.i+1)}
+    return;
+  }
+  const done=run.picks[run.i]!=null;
   if(!done&&pos>=0&&run.i<run.ids.length){const b=$("#opt-"+pos);if(b){e.preventDefault();b.click()}}
   else if(done&&k==="enter"&&!e.target.closest("button")){e.preventDefault();next()}
 });
@@ -546,6 +774,7 @@ document.addEventListener("keydown",e=>{
 if(!BANK.length){body.innerHTML=`<div class="empty"><strong>Questions failed to load</strong>Please reload the page.</div>`}
 else start("daily");
 }
+
 </script>
 </body>
 </html>

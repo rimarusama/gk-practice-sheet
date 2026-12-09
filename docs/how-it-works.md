@@ -8,12 +8,24 @@ Everything runs in the visitor's browser. There's no server, database or account
 |---|---|
 | **Daily 10** | Up to 3 current affairs questions from the last 7 days of entries, plus standard GK to make 10. The pick is seeded by the date and the chosen exam, so everyone on the same exam gets the same set that day. It changes at local midnight. |
 | **Current affairs: last 7 days** | Every current affairs question from entries dated within 7 days of the newest entry. |
-| **Current affairs by day** | Every question in the chosen dated entry. |
+| **Current affairs panel** | Pick a period (last 7 days, a month, or a single day) and optionally a category; months are grouped by the date each entry was added. |
+| **Mock test** | 25 random questions from the bank and current affairs, 15 minutes. See below. |
 | **Mixed 25** | 25 random questions from the whole bank plus all current affairs. |
 | **Topic** | 10 random questions from that topic. |
 | **Mistakes** | Every question you've got wrong and not yet answered correctly, in random order. |
 
 All sets respect the **exam filter**. The one exception is Mistakes, which always shows your own mistakes. Option order is shuffled for every question, so the answer isn't always in the same position.
+
+## Mock test
+
+- Answers stay hidden until you submit. You can change answers, go back, or jump to any question using the numbered bubbles.
+- The timer counts down from 15:00 and turns red in the last minute; the test submits itself at 0:00.
+- Score = right answers − ¼ × wrong answers. Unanswered questions score zero.
+- After submitting you see the score, the time taken and every question you missed or left blank, with the right answer. Wrong answers go into Mistakes.
+
+## Quick revision
+
+A list of every question with its answer, filtered by topic or by current affairs period (last 7 days or a month), and by the exam filter. Search matches question and answer text. "Hide answers" blurs the answers; tap one to reveal it. "Save as PDF" opens the print dialog and prints only the list, in two columns, with answers visible.
 
 ## Answering
 

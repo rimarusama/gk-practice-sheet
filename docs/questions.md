@@ -37,14 +37,21 @@ Both are plain JSON arrays. The page reads them when it loads.
 | `pol` | Polity |
 | `geo` | Geography |
 | `eco` | Economy & Banking |
-| `sci` | Science |
-| `gk` | Static GK (books, days, sports, capitals, currencies, organisations) |
+| `sci` | Science (including space) |
 | `biz` | Business (MBA) |
+| `art` | Art & Culture (dances, festivals, paintings, monuments) |
+| `book` | Books & Authors |
+| `days` | Important Days |
+| `award` | Awards & Honours |
+| `sport` | Sports |
+| `org` | Organisations (headquarters of national and global bodies) |
+| `gk` | World GK (countries, capitals, currencies) |
 
 ### Exam tags
 
 - Economy, banking and business: at least `B` and `M`.
-- Sports, awards, science and textbook GK: `S` and `R`.
+- History, polity, geography and science: `S` and `R`.
+- Books, awards, sports, organisations and world GK: `SBRM`; art and culture and important days: `SBR`.
 - Broad national or international items: `SBRM`.
 
 ---
@@ -53,7 +60,7 @@ Both are plain JSON arrays. The page reads them when it loads.
 
 ```json
 {"id":"2026-12-09","label":"8 Dec 2026","qs":[
-  {"id":"ca261209-01","x":"SBRM","d":"2026-12-08","q":"…","o":["…","…","…","…"],"a":0,"e":"…","s":"https://source-link"}
+  {"id":"ca261209-01","x":"SBRM","c":"eco","d":"2026-12-08","q":"…","o":["…","…","…","…"],"a":0,"e":"…","s":"https://source-link"}
 ]}
 ```
 
@@ -64,6 +71,7 @@ Both are plain JSON arrays. The page reads them when it loads.
 | Question `id` | `ca` + entry date as `YYMMDD` + `-` + number, e.g. `ca261209-01`. |
 | `d` | Date of the event or report. |
 | `s` | Link to one of the sources the fact was checked against. |
+| `c` | Category, used by the category filter: `eco` Economy & Banking, `gov` Government & Polity, `intl` International, `rep` Reports & Indices, `def` Defence, `sci` Science & Tech, `sport` Sports, `award` Awards, `appt` Appointments, `state` States, `env` Environment. |
 
 Current affairs questions have no `t`: the page sets it to Current affairs automatically.
 

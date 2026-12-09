@@ -7,7 +7,8 @@ const vm = require("vm");
 const file = process.argv[2] || path.join(__dirname, "..", "index.html");
 const html = fs.readFileSync(file, "utf8");
 const problems = [];
-const TOPICS = new Set(["his", "pol", "geo", "eco", "sci", "gk", "biz"]);
+const TOPICS = new Set(["his", "pol", "geo", "eco", "sci", "biz", "art", "book", "days", "award", "sport", "org", "gk"]);
+const CATS = new Set(["eco", "gov", "intl", "rep", "def", "sci", "sport", "award", "appt", "state", "env"]);
 
 const block = id => {
   const marker = `<script type="application/json" id="${id}">[`;
@@ -46,6 +47,7 @@ days.forEach(d => {
   d.qs.forEach(q => {
     checkQ(q, `entry ${d.id}`);
     if (q.s && !/^https?:\/\//.test(q.s)) problems.push(`${q.id}: source must be a web link`);
+    if (!CATS.has(q.c)) problems.push(`${q.id}: current affairs category "c" must be one of ${[...CATS].join(", ")}`);
   });
 });
 for (let i = 1; i < days.length; i++) if (days[i - 1].id < days[i].id) problems.push(`Entries are not newest first near ${days[i].id}`);

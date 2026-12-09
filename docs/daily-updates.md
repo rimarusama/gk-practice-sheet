@@ -12,8 +12,8 @@ The site updates itself every morning through a **scheduled task in Claude** (na
 2. **Works out the period to cover:** from the day after the newest entry up to yesterday. Normally that's just yesterday; if a run was missed, the next one covers the gap.
 3. **Researches the news** for that period: RBI, SEBI and banking, economic data, government schemes, bills and Supreme Court rulings, appointments, summits and international organisations, reports and rankings, defence and space, sports, awards and important days.
 4. **Verifies every fact.** A fact goes in only if **at least two independent sources** agree on the exact detail being tested. Preferred sources: PIB, All India Radio (newsonair.gov.in), RBI, ministry websites and major newspapers. Coaching sites count only as a second source. Anything single-sourced, disputed or with conflicting numbers is skipped.
-5. **Writes 6–10 current affairs questions** in its own words, each with an explanation and a source link, as one dated entry.
-6. **Writes 3 new standard GK questions**, rotating topics so the bank stays balanced. Only stable textbook facts; nothing that changes, like current office-holders.
+5. **Writes 6–10 current affairs questions** in its own words, each with an explanation, a source link and a category, as one dated entry.
+6. **Writes 3 new standard GK questions**, rotating across the 13 topics so the bank stays balanced. Only stable textbook facts; nothing that changes, like current office-holders.
 7. **Validates the file:** JSON parses, every question has 4 distinct options, IDs are unique, exam tags are valid, and the page script has no syntax errors.
 8. **Commits and pushes** to `main`. GitHub Pages republishes within a few minutes, and the "last update" date on the site updates itself.
 9. **Sends a short summary:** how many questions were added, the date covered, and any notable stories left out for lack of a second source.
