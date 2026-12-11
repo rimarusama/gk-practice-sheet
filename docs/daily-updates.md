@@ -9,7 +9,7 @@ The site updates itself every morning through a **scheduled task in Claude** (na
 ## What each run does
 
 1. **Gets the repository** and reads every existing question so nothing is repeated.
-2. **Works out the period to cover:** from the day after the newest entry up to yesterday. Normally that's just yesterday; if a run was missed, the next one covers the gap.
+2. **Works out the period to cover:** each entry is dated the day it was added and covers the days before it, so a run covers from the newest entry's date up to yesterday. Normally that's just yesterday; if a run was missed, the next one covers the gap.
 3. **Researches the news** for that period: RBI, SEBI and banking, economic data, government schemes, bills and Supreme Court rulings, appointments, summits and international organisations, reports and rankings, defence and space, sports, awards and important days.
 4. **Verifies every fact.** A fact goes in only if **at least two independent sources** agree on the exact detail being tested. Preferred sources: PIB, All India Radio (newsonair.gov.in), RBI, ministry websites and major newspapers. Coaching sites count only as a second source. Anything single-sourced, disputed or with conflicting numbers is skipped.
 5. **Writes 6–10 current affairs questions** in its own words, each with an explanation, a source link and a category, as one dated entry.
