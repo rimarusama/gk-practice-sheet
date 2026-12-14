@@ -163,7 +163,7 @@ button,select{font:inherit;color:inherit}
 .sec:hover{border-color:var(--pen);color:var(--pen)}
 .kb{display:none;margin:14px 0 0;font-size:13px;color:var(--mut)}
 @media(min-width:901px){.kb{display:block}}
-@media(max-width:600px){.sheet{padding:16px 16px 0;border-radius:20px}.act{position:sticky;bottom:0;margin:16px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);border-radius:0 0 20px 20px}.sec{flex:1 1 auto}.opt{gap:12px;padding:9px 12px}.empty,.res{padding-bottom:16px}}
+@media(max-width:600px){.sheet{padding:16px 16px 0;border-radius:20px}.act.stk{position:sticky;bottom:0}.act{margin:16px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);border-radius:0 0 20px 20px}.sec{flex:1 1 auto}.opt{gap:12px;padding:9px 12px}.empty,.res{padding-bottom:16px}}
 .res{display:grid;gap:4px}
 .rtop{display:flex;flex-wrap:wrap;align-items:center;gap:18px 24px}
 .ringw{position:relative;width:148px;height:148px;flex:none}
@@ -651,7 +651,7 @@ const render=()=>{
     fb=`<div class="fb ${p===-1?"sk":right?"":"no"}"><strong>${head}</strong><p>${esc(q.e||"")}</p>${q.s?`<p class="src">Source: <a href="${esc(q.s)}" target="_blank" rel="noopener noreferrer">${esc(host(q.s)||"news report")}</a></p>`:""}</div>`;
   }
   const last=run.i===n-1;
-  body.innerHTML=`${tagHtml(q)}<p class="q">${esc(q.q)}</p><div class="opts" role="group" aria-label="Options">${optsHtml(q,ord,p,done)}</div>${fb}<div class="act">${done?`<button class="pri" data-act="next" id="next">${last?"See my score":"Next question"}</button>`:`<button class="sec" data-act="skip">Skip this one</button>`}</div><p class="kb">Keys: 1–4 or A–D to answer, Enter for next.</p>`;
+  body.innerHTML=`${tagHtml(q)}<p class="q">${esc(q.q)}</p><div class="opts" role="group" aria-label="Options">${optsHtml(q,ord,p,done)}</div>${fb}<div class="act${done?" stk":""}">${done?`<button class="pri" data-act="next" id="next">${last?"See my score":"Next question"}</button>`:`<button class="sec" data-act="skip">Skip this one</button>`}</div><p class="kb">Keys: 1–4 or A–D to answer, Enter for next.</p>`;
 };
 
 const renderTest=()=>{
