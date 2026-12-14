@@ -16,7 +16,7 @@ Both are plain JSON arrays. The page reads them when it loads.
 ## Static GK question
 
 ```json
-{"id":"pol07","t":"pol","x":"SR","l":1,"q":"Fundamental Duties were added by which Constitutional Amendment?","o":["42nd","44th","73rd","86th"],"a":0,"e":"The 42nd Amendment (1976), on the Swaran Singh Committee's advice, added Article 51A."}
+{"id":"pol07","t":"pol","x":"SBRM","l":1,"q":"Fundamental Duties were added by which Constitutional Amendment?","o":["42nd","44th","73rd","86th"],"a":0,"e":"The 42nd Amendment (1976), on the Swaran Singh Committee's advice, added Article 51A."}
 ```
 
 | Field | Meaning |
@@ -61,10 +61,8 @@ Hard questions often use the formats seen in real papers:
 
 ### Exam tags
 
-- Economy, banking and business: at least `B` and `M`.
-- History, polity, geography and science: `S` and `R`.
-- Books, awards, sports, organisations and world GK: `SBRM`; art and culture and important days: `SBR`.
-- Broad national or international items: `SBRM`.
+- Static GK questions: always `SBRM`, since standard GK comes up in all four kinds of exam.
+- Current affairs: economy, banking and business items at least `B` and `M`; sports, awards and science at least `S` and `R`; broad national or international items `SBRM`.
 
 ---
 
