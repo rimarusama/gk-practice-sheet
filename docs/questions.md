@@ -16,7 +16,7 @@ Both are plain JSON arrays. The page reads them when it loads.
 ## Static GK question
 
 ```json
-{"id":"pol07","t":"pol","x":"SR","q":"Fundamental Duties were added by which Constitutional Amendment?","o":["42nd","44th","73rd","86th"],"a":0,"e":"The 42nd Amendment (1976), on the Swaran Singh Committee's advice, added Article 51A."}
+{"id":"pol07","t":"pol","x":"SR","l":1,"q":"Fundamental Duties were added by which Constitutional Amendment?","o":["42nd","44th","73rd","86th"],"a":0,"e":"The 42nd Amendment (1976), on the Swaran Singh Committee's advice, added Article 51A."}
 ```
 
 | Field | Meaning |
@@ -24,10 +24,22 @@ Both are plain JSON arrays. The page reads them when it loads.
 | `id` | Unique ID: topic code plus a number, e.g. `pol07`. Never reuse an ID: saved mistakes refer to it. |
 | `t` | Topic code (see below). |
 | `x` | Exams it suits: any mix of `S` (SSC), `B` (Banking), `R` (RRB), `M` (MBA). |
-| `q` | The question. |
+| `l` | Level: `1` easy, `2` medium, `3` hard. Required for static questions; optional for current affairs. |
+| `q` | The question. Use `\n` for line breaks, e.g. to list numbered statements. |
 | `o` | Exactly **4** different options. |
 | `a` | Position of the correct option in `o`, from `0` to `3`. The site shuffles options on screen, so keeping the answer first (`"a":0`) is fine. |
 | `e` | Explanation shown after answering: one or two sentences, ideally with a related fact. |
+
+### Hard, exam-style formats
+
+Hard questions often use the formats seen in real papers:
+
+- **Statements:** "Consider the following statements:\n1. …\n2. …\nWhich of the statements given above is/are correct?" with options such as `1 only`, `2 only`, `Both 1 and 2`, `Neither 1 nor 2`.
+- **Match the following:** list A–D and 1–4 on separate lines; options like `A-2, B-4, C-1, D-3`.
+- **Assertion–reason:** "Assertion (A): …\nReason (R): …" with the four standard options.
+- **NOT correctly matched:** four pairs as options, one of them wrong.
+
+`node scripts/check.js` rejects a static question with no level, or with the same question text as another one, so make stems specific.
 
 ### Topic codes
 

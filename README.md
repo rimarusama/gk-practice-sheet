@@ -4,7 +4,7 @@ A free, mobile-first GK and current affairs quiz for Indian competitive exams: *
 
 **Live site:** https://rimarusama.github.io/gk-practice-sheet/
 
-New current affairs questions are added **every morning**. Each fact is checked against at least two news reports, and every question links to one of its sources.
+Nearly **1,000 standard GK questions** at three levels (easy, medium and hard, including exam-style statement, match-the-following and assertion–reason questions), and new current affairs questions **every morning**. Each fact is checked against at least two news reports, and every question links to one of its sources.
 
 ---
 
@@ -13,6 +13,9 @@ New current affairs questions are added **every morning**. Each fact is checked 
 | Feature | What it does |
 |---|---|
 | **Exam filter** | Show only questions relevant to SSC, Banking, RRB or MBA, or all of them. |
+| **Level filter** | Practise only easy, medium or hard questions, or all levels. |
+| **Once-a-week repeats** | A question you have seen does not come back for 7 days, so sets stay fresh. |
+| **Weekly review** | Questions you last saw a week or more ago come back for revision, your mistakes first. |
 | **Daily 10** | A fresh set every day: up to 3 recent current affairs plus standard GK. Everyone taking the same exam gets the same set that day. |
 | **Current affairs** | Practise the last 7 days, a whole month or a single day, all together or by category (Economy & Banking, Government & Polity, International, Reports & Indices, Defence, Science & Tech, Sports, Awards, Appointments, States, Environment). |
 | **Mock test** | 25 questions in 15 minutes, exam-style: answers stay hidden until you submit, you can jump between questions, and each wrong answer costs ¼ mark. |

@@ -12,9 +12,12 @@ Everything runs in the visitor's browser. There's no server, database or account
 | **Mock test** | 25 random questions from the bank and current affairs, 15 minutes. See below. |
 | **Mixed 25** | 25 random questions from the whole bank plus all current affairs. |
 | **Topic** | 10 random questions from that topic. |
+| **Weekly review** | Up to 20 questions you last answered 7 or more days ago, mistakes first, then the oldest. Answering one starts its 7-day wait again. |
 | **Mistakes** | Every question you've got wrong and not yet answered correctly, in random order. |
 
-All sets respect the **exam filter**. The one exception is Mistakes, which always shows your own mistakes. Option order is shuffled for every question, so the answer isn't always in the same position.
+All sets respect the **exam filter** and the **level filter** (current affairs questions have no level, so they always show). The one exception is Mistakes, which always shows your own mistakes.
+
+**Once a week:** Daily 10, Mixed 25, the mock test and topic sets pick questions you have not answered in the last 7 days first. Only if there aren't enough do they add the ones you saw longest ago. Questions answered today still count as fresh, so a set stays the same when you reload. Option order is shuffled for every question, so the answer isn't always in the same position.
 
 ## Mock test
 
@@ -49,7 +52,8 @@ Progress is stored in the browser's `localStorage`, so it stays on that device a
 
 | Key | Contents |
 |---|---|
-| `gkps.v1` | `m`: IDs of questions in Mistakes; `st`: per-topic `[answered, correct]`; `d`: dates practised (last 120) |
+| `gkps.v1` | `m`: IDs of questions in Mistakes; `st`: per-topic `[answered, correct]`; `d`: dates practised (last 120); `s`: the date each question was last answered |
+| `gkps.lv` | The chosen level filter (`1`, `2`, `3`, or empty for all) |
 | `gkps.exam` | The chosen exam filter (`S`, `B`, `R`, `M`, or empty for all) |
 
 **Reset my progress**, at the bottom of the page, clears all of it after a confirmation. Because saved mistakes refer to question IDs, an existing question's ID must never be changed or reused.

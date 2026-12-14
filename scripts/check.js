@@ -36,9 +36,13 @@ const checkQ = (q, where) => {
   if (JSON.stringify(q).includes("</")) problems.push(`${tag}: text must not contain "</"`);
 };
 
+const seenQ = new Map();
 bank.forEach(q => {
   checkQ(q, "bank");
   if (!TOPICS.has(q.t)) problems.push(`${q.id}: unknown topic "${q.t}"`);
+  if (![1, 2, 3].includes(q.l)) problems.push(`${q.id}: level "l" must be 1 (easy), 2 (medium) or 3 (hard)`);
+  const key = String(q.q).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  if (seenQ.has(key)) problems.push(`${q.id}: same question text as ${seenQ.get(key)}`); else seenQ.set(key, q.id);
 });
 days.forEach(d => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d.id || "")) problems.push(`Current affairs entry has a bad date id: ${d.id}`);
@@ -47,6 +51,7 @@ days.forEach(d => {
   d.qs.forEach(q => {
     checkQ(q, `entry ${d.id}`);
     if (q.s && !/^https?:\/\//.test(q.s)) problems.push(`${q.id}: source must be a web link`);
+    if (q.l !== undefined && ![1, 2, 3].includes(q.l)) problems.push(`${q.id}: level "l" must be 1, 2 or 3 if given`);
     if (!CATS.has(q.c)) problems.push(`${q.id}: current affairs category "c" must be one of ${[...CATS].join(", ")}`);
   });
 });
@@ -58,7 +63,9 @@ scripts.forEach((code, i) => { try { new vm.Script(code); } catch (e) { problems
 const perTopic = {};
 bank.forEach(q => { perTopic[q.t] = (perTopic[q.t] || 0) + 1; });
 const caCount = days.reduce((n, d) => n + (Array.isArray(d.qs) ? d.qs.length : 0), 0);
-console.log(`Static questions: ${bank.length}`, perTopic);
+const perLevel = {};
+bank.forEach(q => { perLevel[q.l] = (perLevel[q.l] || 0) + 1; });
+console.log(`Static questions: ${bank.length}`, perTopic, "by level", perLevel);
 console.log(`Current affairs: ${caCount} questions in ${days.length} entries (newest: ${days[0] ? days[0].label : "none"})`);
 
 if (problems.length) {
