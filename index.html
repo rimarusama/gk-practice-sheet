@@ -54,7 +54,7 @@ button,select{font:inherit;color:inherit}
 <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#fff"/><circle cx="13" cy="13" r="5.5" fill="none" stroke="#d6335a" stroke-width="2.2"/><circle cx="27" cy="13" r="6" fill="#2442d4"/><circle cx="13" cy="27" r="5.5" fill="none" stroke="#d6335a" stroke-width="2.2"/><circle cx="27" cy="27" r="5.5" fill="none" stroke="#d6335a" stroke-width="2.2"/></svg>
 <div>
 <h1>GK Practice Sheet</h1>
-<p><span class="long">GK and current affairs for SSC, Banking, RRB and MBA. </span>New questions every morning; last update <span id="upd">8 Dec 2026</span>.</p>
+<p><span class="long">GK and current affairs for SSC, Banking, RRB and MBA. </span><b id="qt">1,000+</b> questions, new ones every morning; last update <span id="upd">8 Dec 2026</span>.</p>
 </div>
 </div>
 <div class="streak" title="Days in a row you have practised"><b id="sk">0</b><span>day streak</span></div>
@@ -1495,7 +1495,7 @@ const go=i=>{run.i=Math.max(0,Math.min(run.ids.length-1,i));run.confirm=false;re
 const renderSide=()=>{
   const st=BANK.filter(fit);
   $("#sk").textContent=streak();
-  $("#th").textContent=`Practise by topic · ${(st.length+CA.filter(fit).length).toLocaleString("en-IN")} questions`;
+  const tot=(st.length+CA.filter(fit).length).toLocaleString("en-IN");$("#qt").textContent=tot;$("#th").textContent=`Practise by topic · ${tot} questions`;
   if(DAYS[0])$("#upd").textContent=fmt(DAYS[0].id);
   $("#dd").textContent=fmt(today).replace(/ \d{4}$/,"");
   const c7=recent().filter(fit).length;$("#b-ca7").title=`${c7} questions`;$("#b-ca7").disabled=!c7;
@@ -1525,13 +1525,13 @@ const rsrc=$("#rsrc"),rlist=$("#rlist");
 const renderRev=rebuild=>{
   if(rebuild){
     const cur=rsrc.value||"7d";
-    rsrc.innerHTML=`<optgroup label="Current affairs"><option value="7d">Current affairs: last 7 days</option>${MONTHS.map(m=>`<option value="m:${esc(m)}">Current affairs: ${esc(monthName(m))}</option>`).join("")}</optgroup><optgroup label="Topics">${Object.keys(TOP).filter(t=>t!=="ca").map(t=>`<option value="t:${t}">${TOP[t]}</option>`).join("")}</optgroup>`;
+    rsrc.innerHTML=`<option value="all">All questions</option><optgroup label="Current affairs"><option value="7d">Current affairs: last 7 days</option>${MONTHS.map(m=>`<option value="m:${esc(m)}">Current affairs: ${esc(monthName(m))}</option>`).join("")}</optgroup><optgroup label="Topics">${Object.keys(TOP).filter(t=>t!=="ca").map(t=>`<option value="t:${t}">${TOP[t]}</option>`).join("")}</optgroup>`;
     rsrc.value=[...rsrc.options].some(o=>o.value===cur)?cur:"7d";
   }
   const v=rsrc.value,term=$("#rq").value.trim().toLowerCase();
-  let pool=(v.startsWith("t:")?BANK.filter(q=>q.t===v.slice(2)):caPool(v)).filter(fit);
+  let pool=(v==="all"?[...BANK,...CA]:v.startsWith("t:")?BANK.filter(q=>q.t===v.slice(2)):caPool(v)).filter(fit);
   if(term)pool=pool.filter(q=>(q.q+" "+q.o[q.a]).toLowerCase().includes(term));
-  const label=v.startsWith("t:")?TOP[v.slice(2)]:`Current affairs, ${periodLabel(v)}`;
+  const label=v==="all"?"All questions":v.startsWith("t:")?TOP[v.slice(2)]:`Current affairs, ${periodLabel(v)}`;
   $("#rh").dataset.sub=`${label}${exam?` (${EX[exam]})`:""}`;
   $("#rcount").textContent=`${pool.length} question${pool.length===1?"":"s"}${term?` matching "${$("#rq").value.trim()}"`:""}. ${$("#rhide").checked?"Tap a blurred answer to reveal it.":""}`;
   rlist.innerHTML=pool.length?pool.map(q=>`<li><span>${esc(q.q)}</span><span class="ra">${esc(q.o[q.a])}</span>${q.d?`<span class="rd">${esc(fmt(q.d))}</span>`:""}</li>`).join(""):`<li class="rempty" style="list-style:none">Nothing matches. Try another search or list.</li>`;
