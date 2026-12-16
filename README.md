@@ -4,8 +4,6 @@ A free, mobile-first GK and current affairs quiz for Indian competitive exams: *
 
 **Live site:** https://rimarusama.github.io/gk-practice-sheet/
 
-**CAT practice:** https://rimarusama.github.io/gk-practice-sheet/cat/ — timed VARC, DILR and QA sections in the CAT pattern (+3/−1 MCQ, TITA), with worked solutions. Questions are original, in `cat/index.html`.
-
 Nearly **1,000 standard GK questions** at three levels (easy, medium and hard, including exam-style statement, match-the-following and assertion–reason questions), and new current affairs questions **every morning**. Each fact is checked against at least two news reports, and every question links to one of its sources.
 
 ---
