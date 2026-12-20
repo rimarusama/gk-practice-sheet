@@ -123,6 +123,12 @@ button,select{font:inherit;color:inherit}
 .kick{display:block;font-size:14px;font-weight:600;color:var(--rose);margin-bottom:2px}
 .sh h2{font-size:clamp(26px,3.2vw,32px)}
 .count{font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--mut);white-space:nowrap}
+.clk{font-size:17px;margin-left:8px;font-variant-numeric:tabular-nums}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.log li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-bottom:1px dashed var(--line,#e5d5da)}
+.log b{font-variant-numeric:tabular-nums}
+.log small{grid-column:1/-1;color:var(--mut)}
+.log .none{display:block;color:var(--mut);border:0}
 .count b{color:var(--ink)}
 .grid{display:flex;flex-wrap:wrap;gap:7px;padding:14px 0 16px;margin-bottom:16px;border-bottom:1.5px dashed var(--line)}
 .cell{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--rose);opacity:.5;transition:background .25s,border-color .25s,opacity .25s}
@@ -232,6 +238,10 @@ select{width:100%;min-height:48px;font-size:16px;padding:0 12px;border:1.5px sol
 </div>
 </section>
 <section class="panel">
+<h3>Recent sets</h3>
+<ol class="log" id="log"></ol>
+</section>
+<section class="panel">
 <h3>Current affairs</h3>
 <label for="wk" class="lab">Period</label>
 <select id="wk"></select>
@@ -306,7 +316,7 @@ select{width:100%;min-height:48px;font-size:16px;padding:0 12px;border:1.5px sol
 .conf button+button{background:transparent;color:var(--ink);border-color:var(--line)}
 </style>
 <p>Current affairs questions are checked against at least two news reports and link to one of them. Your streak, scores and mistakes are saved on this device only.</p>
-<div><button class="lnk" id="reset">Reset my progress</button><div class="conf" id="rconf" hidden>Erase streak, scores and mistakes? <button id="ryes">Erase</button><button id="rno">Keep</button></div></div>
+<div><button class="lnk" id="reset">Reset my progress</button><div class="conf" id="rconf" hidden>Erase streak, scores, mistakes and log? <button id="ryes">Erase</button><button id="rno">Keep</button></div></div>
 </footer>
 
 <script type="application/json" id="ca-data">[
@@ -1361,8 +1371,8 @@ const caPool=p=>p==="7d"?recent():p.startsWith("m:")?DAYS.filter(w=>w.id.startsW
 const periodLabel=p=>p==="7d"?"Last 7 days":p.startsWith("m:")?monthName(p.slice(2)):p.startsWith("d:")?((DAYS.find(w=>w.id===p.slice(2))||{}).label||""):"All";
 
 const KEY="gkps.v1";
-let mem={m:[],st:{},d:[],s:{}};
-try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&Array.isArray(r.m))mem={m:r.m,st:r.st&&typeof r.st==="object"?r.st:{},d:Array.isArray(r.d)?r.d:[],s:r.s&&typeof r.s==="object"?r.s:{}}}catch(e){}
+let mem={m:[],st:{},d:[],s:{},lg:[]};
+try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&Array.isArray(r.m))mem={m:r.m,st:r.st&&typeof r.st==="object"?r.st:{},d:Array.isArray(r.d)?r.d:[],s:r.s&&typeof r.s==="object"?r.s:{},lg:Array.isArray(r.lg)?r.lg:[]}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}};
 let exam="";
 try{exam=localStorage.getItem("gkps.exam")||""}catch(e){}
@@ -1409,11 +1419,12 @@ const start=(kind,arg)=>{
   const s=build(kind,arg);
   clearInterval(timer);
   run={kind,arg:arg===undefined?"":arg,name:s.name,sub:s.sub||"",ids:s.qs.map(q=>q.id),ord:s.qs.map(()=>shuffle([0,1,2,3])),i:0,picks:[],test:!!s.test,done:false,t0:Date.now(),end:s.test?Date.now()+TEST_MS:0,confirm:false};
-  if(run.test&&run.ids.length)timer=setInterval(tick,1000);
+  if(run.ids.length)timer=setInterval(tick,1000);
   render();renderSide();
 };
 const tick=()=>{
-  if(!run||!run.test||run.done){clearInterval(timer);return}
+  if(!run||run.done||(!run.test&&run.i>=run.ids.length)){clearInterval(timer);return}
+  if(!run.test){const el=$("#clk");if(el)el.textContent=mmss(Date.now()-run.t0);return}
   const left=run.end-Date.now();
   if(left<=0)return submit();
   meta.textContent=`${mmss(left)} left`;meta.classList.toggle("low",left<60000);
@@ -1458,7 +1469,7 @@ const render=()=>{
   if(run.test)return run.done?renderTestResult():renderTest();
   if(run.i>=n)return renderResult();
   const q=BYID.get(run.ids[run.i]),p=run.picks[run.i],done=p!=null,ord=run.ord[run.i];
-  meta.innerHTML=`<b>${run.i+1}</b> / ${n}`;
+  meta.innerHTML=`<b>${run.i+1}</b> / ${n} <span class="clk" id="clk" aria-label="Time on this set">${mmss(Date.now()-run.t0)}</span>`;
   let fb="";
   if(done){
     const right=p===q.a,letter="ABCD"[ord.indexOf(q.a)];
@@ -1490,15 +1501,19 @@ const ring=(c,n)=>{const C=2*Math.PI*52,f=n?c/n:0;return `<div class="ringw"><sv
 const tally=()=>{let c=0,w=0,s=0;const miss=[];run.ids.forEach((id,i)=>{const q=BYID.get(id),p=run.picks[i];if(p==null||p===-1){s++;if(run.test)miss.push([q,null])}else if(p===q.a)c++;else{w++;miss.push([q,p])}});return{c,w,s,miss}};
 const missHtml=miss=>miss.length?`<h4>Review</h4><ol class="miss">${miss.map(([q,p])=>`<li>${esc(q.q)}<span class="a">Answer: <b>${esc(q.o[q.a])}</b>. ${p==null?"Not answered.":`You chose ${esc(q.o[p])}.`}</span></li>`).join("")}</ol>`:"";
 
+// Saves one line per finished set (last 50) to the progress log.
+const logRun=(c,w,s)=>{if(run.logged||!(c+w))return;run.logged=true;mem.lg.unshift({at:Date.now(),n:run.name,c,w,s,q:run.ids.length,t:run.took});mem.lg=mem.lg.slice(0,50);save();renderSide()};
 const renderResult=()=>{
   const n=run.ids.length,{c,w,s,miss}=tally(),att=c+w,pct=att?Math.round(c/att*100):0;
+  if(!run.took)run.took=Date.now()-run.t0;logRun(c,w,s);
   const head=pct>=80&&att?"Strong set":pct>=50?"Decent, keep going":"Worth another round";
   meta.textContent="Done";
-  body.innerHTML=`<div class="res"><div class="rtop">${ring(c,n)}<div class="rsum"><h3>${head}</h3><p>${c} right, ${w} wrong${s?`, ${s} skipped`:""}. Accuracy on attempted questions: ${pct}%.</p></div></div>${missHtml(miss)}<div class="act">${mem.m.length?`<button class="pri" data-go="mis">Revise mistakes (${mem.m.length})</button>`:""}<button class="${mem.m.length?"sec":"pri"}" data-go="again">${run.kind==="topic"?"Another 10 on this topic":"Try a mixed set"}</button></div></div>`;
+  body.innerHTML=`<div class="res"><div class="rtop">${ring(c,n)}<div class="rsum"><h3>${head}</h3><p>${c} right, ${w} wrong${s?`, ${s} skipped`:""}. Accuracy on attempted questions: ${pct}%. Time taken ${mmss(run.took)}.</p></div></div>${missHtml(miss)}<div class="act">${mem.m.length?`<button class="pri" data-go="mis">Revise mistakes (${mem.m.length})</button>`:""}<button class="${mem.m.length?"sec":"pri"}" data-go="again">${run.kind==="topic"?"Another 10 on this topic":"Try a mixed set"}</button></div></div>`;
 };
 
 const renderTestResult=()=>{
   const n=run.ids.length,{c,w,s,miss}=tally(),score=c-NEG*w,pct=n?Math.round(score/n*100):0;
+  logRun(c,w,s);
   const head=pct>=75?"Exam-ready on this set":pct>=50?"Getting there":"Keep practising";
   meta.textContent="Submitted";
   body.innerHTML=`<div class="res"><div class="rtop">${ring(c,n)}<div class="rsum"><h3>${head}</h3><p><b>Score ${score%1?score.toFixed(2):score} out of ${n}</b> with ¼ mark cut for each wrong answer.</p><p>${c} right, ${w} wrong, ${s} not answered. Time taken ${mmss(run.took)}.</p></div></div>${missHtml(miss)}<div class="act">${mem.m.length?`<button class="pri" data-go="mis">Revise mistakes (${mem.m.length})</button>`:""}<button class="${mem.m.length?"sec":"pri"}" data-go="mock">New mock test</button></div></div>`;
@@ -1527,6 +1542,7 @@ const renderSide=()=>{
   const dn=due().length;$("#wcs").textContent=dn?`${dn} due`:"Nothing due";$("#b-due").disabled=!dn;
   document.querySelectorAll(".card[data-set]").forEach(b=>b.classList.toggle("on",!!run&&run.kind===b.dataset.set));
   let a=0,c=0;Object.values(mem.st).forEach(v=>{if(Array.isArray(v)){a+=v[0]||0;c+=v[1]||0}});
+  $("#log").innerHTML=mem.lg.length?mem.lg.slice(0,10).map(e=>`<li><span>${esc(e.n)}</span><b>${e.c}/${e.q}</b><small>${new Date(e.at).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})} · ${e.w} wrong${e.s?`, ${e.s} skipped`:""} · ${mmss(e.t)}</small></li>`).join(""):`<li class="none">Finish a set and it shows up here.</li>`;
   $("#s-ans").textContent=a;$("#s-acc").textContent=a?Math.round(c/a*100)+"%":"–";$("#s-mis").textContent=mem.m.length;
   const wk=$("#wk"),cur=wk.value||"7d";
   wk.innerHTML=`<option value="7d">Last 7 days</option>${MONTHS.length?`<optgroup label="By month">${MONTHS.map(m=>`<option value="m:${esc(m)}">${esc(monthName(m))}</option>`).join("")}</optgroup>`:""}${DAYS.length?`<optgroup label="By day">${DAYS.map(w=>`<option value="d:${esc(w.id)}">${esc(w.label)}</option>`).join("")}</optgroup>`:""}`;
@@ -1597,7 +1613,7 @@ document.querySelectorAll("#lvl input").forEach(r=>{
 });
 $("#reset").addEventListener("click",()=>{$("#rconf").hidden=false;$("#reset").hidden=true;$("#ryes").focus()});
 $("#rno").addEventListener("click",()=>{$("#rconf").hidden=true;$("#reset").hidden=false});
-$("#ryes").addEventListener("click",()=>{mem={m:[],st:{},d:[],s:{}};save();$("#rconf").hidden=true;$("#reset").hidden=false;if(run&&run.kind==="mis")start("daily");else{render();renderSide()}});
+$("#ryes").addEventListener("click",()=>{mem={m:[],st:{},d:[],s:{},lg:[]};save();$("#rconf").hidden=true;$("#reset").hidden=false;if(run&&run.kind==="mis")start("daily");else{render();renderSide()}});
 document.addEventListener("keydown",e=>{
   if(!run||e.metaKey||e.ctrlKey||e.altKey)return;
   const tg=e.target.tagName;if(tg==="INPUT"||tg==="SELECT"||tg==="TEXTAREA")return;

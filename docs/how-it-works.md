@@ -52,7 +52,7 @@ Progress is stored in the browser's `localStorage`, so it stays on that device a
 
 | Key | Contents |
 |---|---|
-| `gkps.v1` | `m`: IDs of questions in Mistakes; `st`: per-topic `[answered, correct]`; `d`: dates practised (last 120); `s`: the date each question was last answered |
+| `gkps.v1` | `m`: IDs of questions in Mistakes; `st`: per-topic `[answered, correct]`; `d`: dates practised (last 120); `s`: the date each question was last answered; `lg`: log of the last 50 finished sets (time, set name, right, wrong, skipped, total, time taken) |
 | `gkps.lv` | The chosen level filter (`1`, `2`, `3`, or empty for all) |
 | `gkps.exam` | The chosen exam filter (`S`, `B`, `R`, `M`, or empty for all) |
 
@@ -65,3 +65,8 @@ Progress is stored in the browser's `localStorage`, so it stays on that device a
 - Dark mode follows the device setting.
 - All controls work with a keyboard. On a computer, `1`–`4` or `A`–`D` answer and `Enter` moves on.
 - Animations are turned off when the device asks for reduced motion.
+
+
+## Timer and log
+
+Every set shows a running clock next to the question count; the mock test keeps its 15-minute countdown. The score screen shows the time taken. Each finished set with at least one answer is added to **Recent sets** in the side panel (the 10 latest are shown, 50 are kept). Reset my progress clears the log too.

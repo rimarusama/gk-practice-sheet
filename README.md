@@ -24,6 +24,7 @@ Nearly **1,000 standard GK questions** at three levels (easy, medium and hard, i
 | **Quick revision** | Every question as a one-liner with its answer, filtered by topic or current affairs month, with search. Hide the answers to test yourself, or save the list as a PDF. |
 | **Mistakes list** | Every wrong answer is saved and comes back until you get it right. |
 | **Instant explanations** | Each answer shows why it's right, plus a related fact. Current affairs questions link to their source. |
+| **Timer and log** | A clock on every set, time taken on the score screen, and a Recent sets log of your finished sets with score and time. |
 | **Day streak and progress** | Tracks consecutive practice days, total answered, accuracy and accuracy per topic. |
 | **Score review** | A score ring at the end of each set, plus a list of what you missed and the right answers. |
 | **Keyboard shortcuts** | On a computer: `1`–`4` or `A`–`D` to answer, `Enter` for the next question. |
