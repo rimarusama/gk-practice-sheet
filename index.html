@@ -128,6 +128,10 @@ button,select{font:inherit;color:inherit}
 .log li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-bottom:1px dashed var(--line,#e5d5da)}
 .log b{font-variant-numeric:tabular-nums}
 .log small{grid-column:1/-1;color:var(--mut)}
+.sect{width:100%;border-collapse:collapse;margin:4px 0 14px;font-variant-numeric:tabular-nums}
+.sect th,.sect td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line,#e5d5da)}
+.sect th{color:var(--mut);font-weight:600}
+.sect td+td,.sect th+th{text-align:right}
 .log .none{display:block;color:var(--mut);border:0}
 .count b{color:var(--ink)}
 .grid{display:flex;flex-wrap:wrap;gap:7px;padding:14px 0 16px;margin-bottom:16px;border-bottom:1.5px dashed var(--line)}
@@ -1469,6 +1473,7 @@ const render=()=>{
   if(run.test)return run.done?renderTestResult():renderTest();
   if(run.i>=n)return renderResult();
   const q=BYID.get(run.ids[run.i]),p=run.picks[run.i],done=p!=null,ord=run.ord[run.i];
+  if(run.shown!==run.i){run.shown=run.i;run.lt=Date.now()}
   meta.innerHTML=`<b>${run.i+1}</b> / ${n} <span class="clk" id="clk" aria-label="Time on this set">${mmss(Date.now()-run.t0)}</span>`;
   let fb="";
   if(done){
@@ -1501,14 +1506,17 @@ const ring=(c,n)=>{const C=2*Math.PI*52,f=n?c/n:0;return `<div class="ringw"><sv
 const tally=()=>{let c=0,w=0,s=0;const miss=[];run.ids.forEach((id,i)=>{const q=BYID.get(id),p=run.picks[i];if(p==null||p===-1){s++;if(run.test)miss.push([q,null])}else if(p===q.a)c++;else{w++;miss.push([q,p])}});return{c,w,s,miss}};
 const missHtml=miss=>miss.length?`<h4>Review</h4><ol class="miss">${miss.map(([q,p])=>`<li>${esc(q.q)}<span class="a">Answer: <b>${esc(q.o[q.a])}</b>. ${p==null?"Not answered.":`You chose ${esc(q.o[p])}.`}</span></li>`).join("")}</ol>`:"";
 
+const secName=q=>q.t==="ca"?"Current affairs":TOP[q.t]||"Other";
+const sections=()=>{const m=new Map();run.ids.forEach((id,i)=>{const q=BYID.get(id),k=secName(q),r=m.get(k)||[k,0,0,0];r[2]++;if(run.picks[i]===q.a)r[1]++;r[3]+=(run.tq&&run.tq[i])||0;m.set(k,r)});return [...m.values()].sort((a,b)=>b[2]-a[2])};
+const secHtml=sec=>sec.length>1?`<h4>By section</h4><table class="sect"><thead><tr><th>Section</th><th>Score</th>${run.test?"":"<th>Time</th>"}</tr></thead><tbody>${sec.map(([n,c,q,t])=>`<tr><td>${esc(n)}</td><td>${c}/${q}</td>${run.test?"":`<td>${mmss(t)}</td>`}</tr>`).join("")}</tbody></table>`:"";
 // Saves one line per finished set (last 50) to the progress log.
-const logRun=(c,w,s)=>{if(run.logged||!(c+w))return;run.logged=true;mem.lg.unshift({at:Date.now(),n:run.name,c,w,s,q:run.ids.length,t:run.took});mem.lg=mem.lg.slice(0,50);save();renderSide()};
+const logRun=(c,w,s)=>{if(run.logged||!(c+w))return;run.logged=true;mem.lg.unshift({at:Date.now(),n:run.name,c,w,s,q:run.ids.length,t:run.took,sec:sections().map(r=>r.slice(0,3))});mem.lg=mem.lg.slice(0,50);save();renderSide()};
 const renderResult=()=>{
   const n=run.ids.length,{c,w,s,miss}=tally(),att=c+w,pct=att?Math.round(c/att*100):0;
   if(!run.took)run.took=Date.now()-run.t0;logRun(c,w,s);
   const head=pct>=80&&att?"Strong set":pct>=50?"Decent, keep going":"Worth another round";
   meta.textContent="Done";
-  body.innerHTML=`<div class="res"><div class="rtop">${ring(c,n)}<div class="rsum"><h3>${head}</h3><p>${c} right, ${w} wrong${s?`, ${s} skipped`:""}. Accuracy on attempted questions: ${pct}%. Time taken ${mmss(run.took)}.</p></div></div>${missHtml(miss)}<div class="act">${mem.m.length?`<button class="pri" data-go="mis">Revise mistakes (${mem.m.length})</button>`:""}<button class="${mem.m.length?"sec":"pri"}" data-go="again">${run.kind==="topic"?"Another 10 on this topic":"Try a mixed set"}</button></div></div>`;
+  body.innerHTML=`<div class="res"><div class="rtop">${ring(c,n)}<div class="rsum"><h3>${head}</h3><p>${c} right, ${w} wrong${s?`, ${s} skipped`:""}. Accuracy on attempted questions: ${pct}%. Time taken ${mmss(run.took)}.</p></div></div>${secHtml(sections())}${missHtml(miss)}<div class="act">${mem.m.length?`<button class="pri" data-go="mis">Revise mistakes (${mem.m.length})</button>`:""}<button class="${mem.m.length?"sec":"pri"}" data-go="again">${run.kind==="topic"?"Another 10 on this topic":"Try a mixed set"}</button></div></div>`;
 };
 
 const renderTestResult=()=>{
@@ -1516,14 +1524,14 @@ const renderTestResult=()=>{
   logRun(c,w,s);
   const head=pct>=75?"Exam-ready on this set":pct>=50?"Getting there":"Keep practising";
   meta.textContent="Submitted";
-  body.innerHTML=`<div class="res"><div class="rtop">${ring(c,n)}<div class="rsum"><h3>${head}</h3><p><b>Score ${score%1?score.toFixed(2):score} out of ${n}</b> with ¼ mark cut for each wrong answer.</p><p>${c} right, ${w} wrong, ${s} not answered. Time taken ${mmss(run.took)}.</p></div></div>${missHtml(miss)}<div class="act">${mem.m.length?`<button class="pri" data-go="mis">Revise mistakes (${mem.m.length})</button>`:""}<button class="${mem.m.length?"sec":"pri"}" data-go="mock">New mock test</button></div></div>`;
+  body.innerHTML=`<div class="res"><div class="rtop">${ring(c,n)}<div class="rsum"><h3>${head}</h3><p><b>Score ${score%1?score.toFixed(2):score} out of ${n}</b> with ¼ mark cut for each wrong answer.</p><p>${c} right, ${w} wrong, ${s} not answered. Time taken ${mmss(run.took)}.</p></div></div>${secHtml(sections())}${missHtml(miss)}<div class="act">${mem.m.length?`<button class="pri" data-go="mis">Revise mistakes (${mem.m.length})</button>`:""}<button class="${mem.m.length?"sec":"pri"}" data-go="mock">New mock test</button></div></div>`;
 };
 
 const answer=k=>{
   if(!run)return;
   if(run.test){if(run.done)return;run.picks[run.i]=k;run.confirm=false;render();return}
   if(run.picks[run.i]!=null)return;
-  run.picks[run.i]=k;record(BYID.get(run.ids[run.i]),k);
+  run.picks[run.i]=k;(run.tq=run.tq||[])[run.i]=Date.now()-run.lt;record(BYID.get(run.ids[run.i]),k);
   save();render();renderSide();
   const nx=$("#next");if(nx)nx.focus({preventScroll:true});
 };
@@ -1542,7 +1550,7 @@ const renderSide=()=>{
   const dn=due().length;$("#wcs").textContent=dn?`${dn} due`:"Nothing due";$("#b-due").disabled=!dn;
   document.querySelectorAll(".card[data-set]").forEach(b=>b.classList.toggle("on",!!run&&run.kind===b.dataset.set));
   let a=0,c=0;Object.values(mem.st).forEach(v=>{if(Array.isArray(v)){a+=v[0]||0;c+=v[1]||0}});
-  $("#log").innerHTML=mem.lg.length?mem.lg.slice(0,10).map(e=>`<li><span>${esc(e.n)}</span><b>${e.c}/${e.q}</b><small>${new Date(e.at).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})} · ${e.w} wrong${e.s?`, ${e.s} skipped`:""} · ${mmss(e.t)}</small></li>`).join(""):`<li class="none">Finish a set and it shows up here.</li>`;
+  $("#log").innerHTML=mem.lg.length?mem.lg.slice(0,10).map(e=>`<li><span>${esc(e.n)}</span><b>${e.c}/${e.q}</b><small>${new Date(e.at).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})} · ${e.w} wrong${e.s?`, ${e.s} skipped`:""} · ${mmss(e.t)}${e.sec&&e.sec.length>1?`<br>${e.sec.map(r=>`${esc(r[0])} ${r[1]}/${r[2]}`).join(" · ")}`:""}</small></li>`).join(""):`<li class="none">Finish a set and it shows up here.</li>`;
   $("#s-ans").textContent=a;$("#s-acc").textContent=a?Math.round(c/a*100)+"%":"–";$("#s-mis").textContent=mem.m.length;
   const wk=$("#wk"),cur=wk.value||"7d";
   wk.innerHTML=`<option value="7d">Last 7 days</option>${MONTHS.length?`<optgroup label="By month">${MONTHS.map(m=>`<option value="m:${esc(m)}">${esc(monthName(m))}</option>`).join("")}</optgroup>`:""}${DAYS.length?`<optgroup label="By day">${DAYS.map(w=>`<option value="d:${esc(w.id)}">${esc(w.label)}</option>`).join("")}</optgroup>`:""}`;
@@ -1582,7 +1590,7 @@ body.addEventListener("click",e=>{
   const a=e.target.closest("[data-act]");
   if(a){const v=a.dataset.act;
     if(v==="next")next();
-    else if(v==="skip"){run.picks[run.i]=-1;next()}
+    else if(v==="skip"){run.picks[run.i]=-1;if(!run.test)(run.tq=run.tq||[])[run.i]=Date.now()-run.lt;next()}
     else if(v==="prev")go(run.i-1);
     else if(v==="tnext")go(run.i+1);
     else if(v==="submit"){const un=run.picks.filter(x=>x!=null).length<run.ids.length;if(un){run.confirm=true;render()}else submit()}

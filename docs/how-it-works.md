@@ -70,3 +70,5 @@ Progress is stored in the browser's `localStorage`, so it stays on that device a
 ## Timer and log
 
 Every set shows a running clock next to the question count; the mock test keeps its 15-minute countdown. The score screen shows the time taken. Each finished set with at least one answer is added to **Recent sets** in the side panel (the 10 latest are shown, 50 are kept). Reset my progress clears the log too.
+
+When a set mixes topics, the score screen adds a **By section** table: score and time for each section (Science, Economy & Banking, Current affairs and so on). Time per question runs from when it appears to when you answer or skip. The mock test shows section scores only, since you can jump between questions. The log line for each set lists the section scores too.
