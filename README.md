@@ -4,7 +4,7 @@ A free, mobile-first GK and current affairs quiz for Indian competitive exams: *
 
 **Live site:** https://rimarusama.github.io/gk-practice-sheet/
 
-Nearly **1,000 standard GK questions** at three levels (easy, medium and hard, including exam-style statement, match-the-following and assertion–reason questions), and new current affairs questions **every morning**. Each fact is checked against at least two news reports, and every question links to one of its sources.
+About **3,000 standard GK questions** at three levels (easy, medium and hard, including exam-style statement, match-the-following and assertion–reason questions), and new current affairs questions **every morning**. Each fact is checked against at least two news reports, and every question links to one of its sources.
 
 ---
 
